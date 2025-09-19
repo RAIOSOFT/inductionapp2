@@ -1,0 +1,92 @@
+
+<div class="container">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header" style="color: #961726;">
+            <strong>Induction Video</strong> 
+          </div>
+          <div class="card-body">
+            <iframe
+              [src]="videoUrl"
+              width="540"
+              height="415"
+              frameborder="0"
+              webkitallowfullscreen mozallowfullscreen
+              allowfullscreen>
+            </iframe>
+            
+            <br/>
+            <br/>
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+               <div class="custom-control custom-checkbox">
+                <input type="checkbox"
+                  class="custom-control-input"
+                  id="viewConform"
+                  name="viewConform"
+                  [required]="formrequired"
+                  #viewConform="ngModel"
+                  [(ngModel)]="inductionVideo.viewConform">
+                <label class="custom-control-label text-b-check" for="viewConform">
+                  I have watched and understood the induction video
+                </label>
+                
+                <div class="row" *ngIf="viewConform.invalid && (viewConform.touched || viewConform.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label" for="videoSignUrl">
+                    Employee Signature
+                  </label>
+                  <div class="col-md-7">
+                    <button class="btn btn-pill btn-small btn-outline-primary"
+                      *ngIf="!inductionVideo.videoSignUrl; else addSign"
+                      (click)="onSignPad()" type="button"> Add signature
+                      <i class="fa fa-plus fa-lg"></i>
+                    </button>
+
+                    <ng-template #addSign>
+                      <div class="sign-pad" *ngIf="inductionVideo.videoSignUrl != undefined">
+                        <img [src]="inductionVideo.videoSignUrl"
+                        alt="inducion sign" height="70px;" >
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+                <div class="row" *ngIf="!inductionVideo.videoSignUrl && extraValidate == false">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required signature to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-4 col-md-6 col-xl mb-3 text-right"
+               style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border"
+                  type="submit">
+                    Save<span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+

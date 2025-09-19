@@ -1,0 +1,52 @@
+<!-- <div *ngIf="div1">
+  <div class="text-truncate font-weight-bold">Lorem ipsum</div>
+  <small class="text-muted">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt...</small>
+  <hr/>
+</div> -->
+
+<div class="card" *ngIf="div2" >
+    <div class="card-header">
+      <div class="form-group" style="margin-bottom:0px">
+        <div class="input-group"><div class="input-group-append">
+          <span class="input-group-text">
+            <i class="icon-magnifier"></i>
+          </span></div>
+          <input type="text"
+          placeholder="Search by name"
+          class="form-control"
+          [(ngModel)]="searchText"
+          >
+          <!-- [(ngModel)]="newuser.title" -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- | search: {title: searchText} let i=index;; -->
+   <div style="
+   color: #2f353a;
+   height: calc(90vh);
+   overflow: scroll;">
+   <div class="row" *ngFor="let employee of employer | search: {title: searchText} let i=index;  " >  
+        <div class="col sm-12 list" style="margin: 10px" *ngIf="events=='Employed by'">
+            <h6 >{{employee.title}}</h6>
+        </div>
+    </div>
+    <div class="row" *ngFor="let employee of managers | search: {displayName: searchText} let i=index;  " >  
+      <div class="col sm-12 list" style="margin: 10px" *ngIf="events=='Line Manager / Supervisor'">
+          <h6 >{{employee.displayName}}</h6>
+      </div>
+  </div>
+    <div class="row" *ngFor="let employee of managers | search: {displayName: searchText} let i=index; " >  
+      <div class="col sm-12 list" style="margin: 10px" *ngIf="events=='Induction Provided by'">
+          <h6>{{employee.displayName}}</h6>
+      </div>
+    </div>
+    <!-- <ul class="list"*ngFor="let employee of managers " >  
+            <li  style="margin: 15px" (click)="select(employee.title)">
+                <h6 >{{employee.displayName}}</h6>
+            </li>
+       </ul> -->
+   </div>
+    
+</div>
+

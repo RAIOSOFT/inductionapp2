@@ -1,0 +1,578 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">DRUG AND ALCOHOL TEST</strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 style="text-align: center;">For Office Use Only</h5>
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+              <h5 class="text-center" style="color: #971826;text-decoration: underline;">DRUG INFORMED CONSENT TO TEST FORM</h5> <br>
+
+              <div class="form-group">
+                <label for="company">Date</label>
+                <div class="form-control" id="cdate" >{{ starter.drugTestDt | date: 'dd/MM/yyyy'}}</div>
+              </div>
+              <div class="form-group required">
+                <label class="control-label" >Name</label>
+                  <div class="form-control"  >{{starter.displayName}}</div>
+              </div>
+              <!-- <div class="form-group">
+                <label for="displayName"> Name</label>
+                <input type="text"
+                  class="form-control"
+                  [disabled]="true"
+                  id="displayName"
+                  name="displayName"
+                  [(ngModel)]="starter.displayName"
+                  [required]="true"
+                  #displayName="ngModel"
+                  placeholder="First Name">
+              </div> -->
+
+              <div class="form-group">
+                <label for="purposeofTest">Purpose of test</label>
+                <input [disabled]="true"
+                type="text"
+                class="form-control"
+                id="purposeofTest"
+                name="purposeofTest"
+                [(ngModel)]="starter.purposeofTest"
+                [required]="true"
+                #purposeofTest="ngModel"
+                placeholder="Purpose of test">
+              </div>
+
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox"
+                  class="custom-control-input"
+                  id="drugConsent1"
+                  name="drugConsent1"
+                  [required]="true"
+                  #drugConsent1="ngModel"
+                  [(ngModel)]="starter.drugConsent1">
+                <label class="custom-control-label text-b-check" for="drugConsent1">
+                  I consent to be tested for drugs.  I understand that should the initial sample fail the in house test a further
+                  sample will be required and that chemical analysis of this sample will be conducted by a qualified laboratory
+                  and that the results of the analysis will be evaluated by a Medical Officer.
+                </label>
+                <div class="row" *ngIf="drugConsent1.invalid && (drugConsent1.touched || drugConsent1.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox"
+                  class="custom-control-input"
+                  id="drugConsent2"
+                  name="drugConsent2"
+                  [required]="true"
+                  #drugConsent2="ngModel"
+                  [(ngModel)]="starter.drugConsent2">
+                <label class="custom-control-label text-b-check" for="drugConsent2">
+                  The purpose of these procedures is to identify or exclude alcohol or drug abuse and to assess fitness for the job.
+                  I understand and consent to the medical staff reporting results of the tests to the appropriate management,
+                  in compliance with the Marlborough Highways Drug and Alcohol Policy.
+                </label>
+                <div class="row" *ngIf="drugConsent2.invalid && (drugConsent2.touched || drugConsent2.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox"
+                  class="custom-control-input"
+                  id="drugConsent3"
+                  name="drugConsent3"
+                  [required]="true"
+                  #drugConsent3="ngModel"
+                  [(ngModel)]="starter.drugConsent3">
+                <label class="custom-control-label text-b-check" for="drugConsent3">
+                  I understand the importance of accurately providing the medication list below so that the results may be appropriately interpreted.
+                </label>
+                <div class="row" *ngIf="drugConsent3.invalid && (drugConsent3.touched || drugConsent3.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <h5 class="text-center" style="color: #971826;text-decoration: underline;">ALCOHOL BREATH TEST PROCEDURE</h5> <br>
+
+
+              <div class="form-group" style="font-style: italic;">
+                <label>
+                  1) Insert a new mouth-piece into the holder.
+                </label>
+              </div>
+
+              <div class="form-group" style="font-style: italic;">
+                <label>
+                  2) Switch Breath Alcohol Monitor on.  After ten to around thirty seconds the ‘ready light’ is lit and a short signal tone sounds.
+                  This means that the Breath Alcohol Monitor is ready.
+                </label>
+              </div>
+
+              <div class="form-group" style="font-style: italic;">
+                <label>
+                  3) Ask the subject to breathe in deeply and blow hard and evenly into the Breath Alcohol Monitor.
+                  Correct blowing is indicated by a continuous tone.  (A valid test is terminated by ceasing of ‘ready light’ and continuous signal tone).
+                </label>
+              </div>
+
+              <div class="form-group" style="font-style: italic;">
+                <label>
+                  4) After five to twenty five seconds the measured value will be displayed.  Record the result below and switch off the Breath Alcohol Monitor.
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label for="testResult">
+                  Drug test status
+                </label>
+                <select id="testResult"
+                  name="testResult"
+                  [ngClass]="{'form-error-border':testResult.dirty && testResult.invalid,
+                  'selector-holder': !starter.testResult}"
+                  class="form-control"
+                  [(ngModel)]="starter.testResult"
+                  [required]="true"
+                  (change)="changeTestResult(starter.testResult)"
+                  #testResult="ngModel"
+                 >
+                  <option *ngIf="!starter.testResult" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                </select>
+                <div class="row" *ngIf="testResult.invalid && (testResult.touched || testResult.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span >
+                      Required fieled!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+            <ng-container *ngIf="starter.testResult === 'Yes'" >
+              <div class="form-group required row">
+                <label class="col-md-4 col-form-label control-label" for="drugTestResult">Drug test result </label>
+                <div class="col-md-8">
+                  <select id="drugTestResult"
+                    name="drugTestResult"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': drugTestResult.dirty && drugTestResult.invalid}"
+                    [(ngModel)]="starter.drugTestResult"
+                    [required]="true"
+                    [ngClass]="{'selector-holder': starter.drugTestResult == undefined }"
+                    #drugTestResult="ngModel">
+                    <option *ngIf="starter.drugTestResult == undefined" [ngValue]="undefined" disabled  selected>Select result type</option>
+                    <option value="Positive"> Positive</option>
+                    <option value="Negative"> Negative</option>
+                    <option value="Declined Test"> Declined Test</option>
+                  </select>
+                  <div class="row" *ngIf="drugTestResult.invalid && (drugTestResult.touched || drugTestResult.dirty)">
+                    <div class="col-sm-12 form-validate-error">
+                      <span>
+                        Required fieled!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group required row">
+                <label class="col-md-4 col-form-label control-label" for="alcoholTestResult">Alcohol test result</label>
+                <div class="col-md-8">
+                  <select id="alcoholTestResult"
+                    name="alcoholTestResult"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': alcoholTestResult.dirty && alcoholTestResult.invalid}"
+                    [(ngModel)]="starter.alcoholTestResult"
+                    [required]="true"
+                    [ngClass]="{'selector-holder': starter.alcoholTestResult == undefined }"
+                    #alcoholTestResult="ngModel">
+                    <option *ngIf="starter.alcoholTestResult == undefined" [ngValue]="undefined" disabled  selected>Select result type</option>
+                    <option value="Positive"> Positive</option>
+                    <option value="Negative"> Negative</option>
+                    <option value="Declined Test"> Declined Test</option>
+                  </select>
+                  <div class="row" *ngIf="alcoholTestResult.invalid && (alcoholTestResult.touched || alcoholTestResult.dirty)">
+                    <div class="col-sm-12 form-validate-error">
+                      <span>
+                        Required fieled!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group required row ">
+                <label class="col-md-4 col-form-label control-label" for="alcoholBreathResult"> Alcohol result mg/L</label>
+                <div class="col-md-8">
+                  <input
+                  type="text"
+                  class="form-control"
+                  id="alcoholBreathResult"
+                  name="alcoholBreathResult"
+                  class="form-control"
+                  [ngClass]="{'form-error-border': alcoholBreathResult.dirty && alcoholBreathResult.invalid}"
+                  [(ngModel)]="starter.alcoholBreathResult"
+                  [required]="true"
+                  #alcoholBreathResult="ngModel"
+                  placeholder="Result">
+                  <div class="row" *ngIf="alcoholBreathResult.invalid && (alcoholBreathResult.touched || alcoholBreathResult.dirty)">
+                    <div class="col-sm-12 form-validate-error">
+                      <span>
+                        Required fieled!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-4 col-form-label control-label" for="alcoholConsent">Subjects's Consent</label>
+                  <div class="col-md-8">
+                    <div class="custom-control custom-checkbox">
+                      <input type="checkbox"
+                        class="custom-control-input"
+                        id="alcoholConsent"
+                        name="alcoholConsent"
+                        [required]="true"
+                        #alcoholConsent="ngModel"
+                        [(ngModel)]="starter.alcoholConsent">
+                      <label class="custom-control-label text-b-check" for="alcoholConsent">
+                        I read and understood this form.
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row" *ngIf="alcoholConsent.invalid && (alcoholConsent.touched || alcoholConsent.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-4 col-form-label control-label" for="employeeSignUrl">Employees Signature</label>
+                  <div class="col-md-8">
+                    <button class="btn btn-pill btn-small btn-outline-primary"
+                      *ngIf="!starter.employeeSignUrl; else addSign"
+                      (click)="onSignPad('emp')" type="button"> Add signature
+                      <i class="fa fa-plus fa-lg"></i>
+                    </button>
+
+
+                    <ng-template #addSign>
+                      <div class="sign-pad" *ngIf="starter.employeeSignUrl != undefined">
+                        <img [src]="starter.employeeSignUrl"
+                        alt="inducion sign" height="70px;" >
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+                <div class="row" *ngIf="!starter.employeeSignUrl && extraValidate == false">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required signature to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required row">
+                <label class="col-md-4 col-form-label control-label" for="alcoholTestCarriedBy">Test Carried out by</label>
+                <div class="col-md-8">
+                  <div class="form-control text-left"
+                    style="cursor: pointer;
+                    line-height: 2;
+                    height: 40px!important;
+                    font-size: 14px!important;
+                    border: 1px solid #ccd0d4;" (click)="presentModal()">
+                    <span style="font-size:13px !important;color: #acb5bc;"
+                      *ngIf="starter.alcoholTestCarriedBy == undefined"> Select Test Carried out by</span>
+                      {{starter.alcoholTestCarriedBy}}
+                      <i class="fa fa-sort-desc" style="float: right;
+                      cursor: pointer;
+                      font-size: 20px;"></i>
+                  </div>
+                  <div class="row" *ngIf="!starter.alcoholTestCarriedBy">
+                    <div class="col-sm-12 form-validate-error">
+                      <span>
+                        Required fieled!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-4 col-form-label control-label" for="alcoholTestCarriedSignUrl">Signature</label>
+                  <div class="col-md-8">
+                    <button class="btn btn-pill btn-small btn-outline-primary"
+                      *ngIf="!starter.alcoholTestCarriedSignUrl; else addCariedSign"
+                      (click)="onSignPad('testby')" type="button"> Add signature
+                      <i class="fa fa-plus fa-lg"></i>
+                    </button>
+
+                    <ng-template #addCariedSign>
+                      <div class="sign-pad" *ngIf="starter.alcoholTestCarriedSignUrl != undefined">
+                        <img [src]="starter.alcoholTestCarriedSignUrl"
+                        alt="inducion sign" height="70px;" >
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+                <div class="row" *ngIf="!starter.alcoholTestCarriedSignUrl && extraValidate == false">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required signature to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+              <div class="col-6 col-sm-4 col-md-6 col-xl mb-3 text-right"
+               style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border"
+                  type="submit">
+                    Save <span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 
+<div class="modal-body second-body" *ngIf="items.length !== 0">
+
+  <ul class="list-group">
+    <li class="list-group-item list-group-item-action"
+      *ngFor="let item of items | search: {displayName: searchText, role:searchText,  contactNo: searchText}; let i=index;">
+
+      <div class="img-avtar">
+        <img class="img-circle" [src]="item.photoURL" onError="this.src='assets/img/avatars/avatar.png';">
+      </div>
+
+      <div class="custom-control custom-radio">
+        <input type="radio"
+          class="custom-control-input"
+          id="{{ item.uid }}"
+          name="radio-stacked"
+          (change)="selectSingleItem(item)">
+        <label class="custom-control-label"
+          for="{{ item.uid }}">{{ item.displayName }}
+        </label>
+      </div>
+
+      <small class="text-muted role-style"> {{ item.role }} <span
+        *ngIf="item.employer != '' ">({{ item.employer }})</span>
+      </small>
+    </li>
+  </ul>
+</div> -->
+<div class="print">
+  <div class="row" >
+   <div class="col-md-12">
+   <div class="card" style="border-radius: 10px;">
+     <div class="card-header trans-bg text-center">
+       <strong> <span style="color: #971826">DRUG AND ALCOHOL TEST </span> </strong>
+     </div>      
+     <div class="card-body" style="height:320mm;">
+      <h5 class="text-center" style="color: #971826;text-decoration: underline;">DRUG INFORMED CONSENT TO TEST FORM</h5> <br>
+      <div class="form-group required"  >
+        <label class="control-label" >Date</label>
+        <div class="form-control"  >{{starter.drugTestDt | date: 'dd/MM/yyyy'}}</div>
+      </div>
+      <div class="form-group required">
+        <label class="control-label" >Name</label>
+          <div class="form-control"  >{{starter.displayName}}</div>
+      </div>
+
+         <div class="form-group required">
+          <label class="control-label" >Purpose of test</label>
+          <div class="form-control"  >{{starter.purposeofTest}}</div>
+        </div>
+
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox"
+            class="custom-control-input"
+            [(ngModel)]="starter.drugConsent1">
+          <label class="custom-control-label text-b-check" for="drugConsent1">
+            I consent to be tested for drugs.  I understand that should the initial sample fail the in house test a further
+            sample will be required and that chemical analysis of this sample will be conducted by a qualified laboratory
+            and that the results of the analysis will be evaluated by a Medical Officer.
+          </label>
+        </div> <br>
+
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox"
+            class="custom-control-input"
+            [(ngModel)]="starter.drugConsent2">
+          <label class="custom-control-label text-b-check" for="drugConsent2">
+            The purpose of these procedures is to identify or exclude alcohol or drug abuse and to assess fitness for the job.
+            I understand and consent to the medical staff reporting results of the tests to the appropriate management,
+            in compliance with the Marlborough Highways Drug and Alcohol Policy.
+          </label>
+        </div> <br>
+
+        <div class="custom-control custom-checkbox">
+          <input type="checkbox"
+            class="custom-control-input"
+            [(ngModel)]="starter.drugConsent3">
+          <label class="custom-control-label text-b-check" for="drugConsent3">
+            I understand the importance of accurately providing the medication list below so that the results may be appropriately interpreted.
+          </label>
+        </div> <br>
+        <h5 class="text-center" style="color: #971826;text-decoration: underline;">ALCOHOL BREATH TEST PROCEDURE</h5> <br>
+
+
+        <div class="form-group" style="font-style: italic;">
+          <label>
+            1) Insert a new mouth-piece into the holder.
+          </label>
+        </div>
+
+        <div class="form-group" style="font-style: italic;">
+          <label>
+            2) Switch Breath Alcohol Monitor on.  After ten to around thirty seconds the ‘ready light’ is lit and a short signal tone sounds.
+            This means that the Breath Alcohol Monitor is ready.
+          </label>
+        </div>
+
+        <div class="form-group" style="font-style: italic;">
+          <label>
+            3) Ask the subject to breathe in deeply and blow hard and evenly into the Breath Alcohol Monitor.
+            Correct blowing is indicated by a continuous tone.  (A valid test is terminated by ceasing of ‘ready light’ and continuous signal tone).
+          </label>
+        </div>
+
+        <div class="form-group" style="font-style: italic;">
+          <label>
+            4) After five to twenty five seconds the measured value will be displayed.  Record the result below and switch off the Breath Alcohol Monitor.
+          </label>
+        </div>
+        <ng-container *ngIf="starter.testResult === 'Yes'" >
+          <div class="form-group required row">
+            <label class="col-md-4 col-form-label control-label" for="drugTestResult">Drug test result</label>
+            <div class="col-md-8">
+              <div class="form-control"  >{{starter.drugTestResult}}</div>
+            </div>
+          </div>
+          <div class="form-group required row">
+            <label class="col-md-4 col-form-label control-label" for="alcoholTestResult">Alcohol test result</label>
+            <div class="col-md-8">
+              <div class="form-control"  >{{starter.alcoholTestResult}}</div>
+            </div>
+          </div>
+          
+        <div class="form-group required row ">
+          <label class="col-md-4 col-form-label control-label" for="alcoholBreathResult"> Alcohol result mg/L</label>
+          <div class="col-md-8">
+            <div class="form-control"  >{{starter.alcoholBreathResult}}</div>
+          </div>
+        </div>
+
+        
+      </ng-container>
+   </div>
+ </div>
+ </div>
+ <div class="row" style="margin-top: 100px; width: 990px;" *ngIf="starter.testResult === 'Yes'">
+  <div class="col-md-12">
+  <div class="card" style="border-radius: 10px;">
+    <div class="card-header trans-bg text-center">
+      <strong> <span style="color: #971826">DRUG AND ALCOHOL TEST </span> </strong>
+    </div>
+    <div class="card-body" style="height:320mm;">
+      <h5 class="text-center" style="color: #971826;text-decoration: underline;">DRUG INFORMED CONSENT TO TEST FORM</h5> <br>
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-4 col-form-label control-label" for="alcoholConsent">Subjects's Consent</label>
+          <div class="col-md-8">
+            <div class="custom-control custom-checkbox">
+              <input type="checkbox"
+                class="custom-control-input"
+                [(ngModel)]="starter.alcoholConsent">
+              <label class="custom-control-label text-b-check" for="alcoholConsent">
+                I read and understood this form.
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-4 col-form-label control-label" for="employeeSignUrl">Employees Signature</label>
+          <div class="col-md-8">
+              <div class="sign-pad" >
+                <img [src]="starter.employeeSignUrl"
+                alt="inducion sign" height="70px;" >
+              </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-group required row">
+        <label class="col-md-4 col-form-label control-label" for="alcoholTestCarriedBy">Test Carried out by</label>
+        <div class="col-md-8">
+          <div class="form-control"  >{{starter.alcoholTestCarriedBy}}</div>
+        </div>
+      </div>
+      
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-4 col-form-label control-label" for="alcoholTestCarriedSignUrl">Signature</label>
+          <div class="col-md-8">
+              <div class="sign-pad" >
+                <img [src]="starter.alcoholTestCarriedSignUrl"
+                alt="inducion sign" height="70px;" >
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+
+
+

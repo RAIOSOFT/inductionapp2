@@ -1,0 +1,175 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong> <span style="color: #971826">REFERENCE  </span></strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div><br>
+            <div class="text-left">
+              <small>Please provide your current/most recent employer details for reference.</small>
+            </div>
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+              <div class="form-group">
+                <label class="control-label" for="refrenceCompanyName">Company Name</label>
+                <input type="text"
+                  class="form-control"
+                  id="refrenceCompanyName"
+                  name="refrenceCompanyName"
+                  class="form-control"
+                  [(ngModel)]="starter.refrenceCompanyName"
+                  #refrenceCompanyName="ngModel"
+                  [ngClass]="{'form-error-border': refrenceCompanyName.dirty && refrenceCompanyName.invalid}"
+                  placeholder="Company name (References)">
+                  <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="refrenceCompanyName.invalid && (refrenceCompanyName.touched || refrenceCompanyName.dirty)">
+                       field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label"  for="refrenceName">Contact person Name</label>
+                <input type="text"
+                  class="form-control"
+                  id="refrenceName"
+                  name="refrenceName"
+                  class="form-control"
+                  [(ngModel)]="starter.refrenceName"
+                  [ngClass]="{'form-error-border': refrenceName.dirty && refrenceName.invalid}"
+                  #refrenceName="ngModel"
+                  placeholder="Name (References)">
+                  <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="refrenceName.invalid && (refrenceName.touched || refrenceName.dirty)">
+                       field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="control-label"  for="refrenceDesignation">Contact Person Designation</label>
+                <input type="text"
+                  class="form-control"
+                  id="refrenceDesignation"
+                  name="refrenceDesignation"
+                  class="form-control"
+                  [(ngModel)]="starter.refrenceDesignation"
+                  [ngClass]="{'form-error-border': refrenceDesignation.dirty && refrenceDesignation.invalid}"
+                  #refrenceDesignation="ngModel"
+                  placeholder="Designation (References)">
+                  <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="refrenceDesignation.invalid && (refrenceDesignation.touched || refrenceDesignation.dirty)">
+                       field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label" for="refrenceContactno">Contact Number</label>
+                <input type="text"
+                  class="form-control"
+                  id="refrenceContactno"
+                  name="refrenceContactno"
+                  class="form-control"
+                  [(ngModel)]="starter.refrenceContactno"
+                  [ngClass]="{'form-error-border': refrenceContactno.dirty && refrenceContactno.invalid}"
+                  #refrenceContactno="ngModel"
+                  placeholder="Contact no (References)">
+                  <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="refrenceContactno.invalid && (refrenceContactno.touched || refrenceContactno.dirty)">
+                       field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label" for="refrenceEmail">Email</label>
+                <input type="email"
+                  class="form-control"
+                  id="refrenceEmail"
+                  name="refrenceEmail"
+                  class="form-control"
+                  [ngClass]="{'form-error-border': refrenceEmail.dirty && refrenceEmail.invalid}"
+                  [(ngModel)]="starter.refrenceEmail"
+                  pattern=".+@.+\..+"
+                  #refrenceEmail="ngModel"
+                  placeholder="Email (References)">
+                  <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="refrenceEmail.invalid && (refrenceEmail.touched || refrenceEmail.dirty)">
+                       field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-12 col-sm-6 col-md-6 col-xl-6 mb-3 text-right"
+               style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border"
+                  type="submit">
+                    Save <span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div><!--/.col-->
+    </div><!--/.row-->
+  </div>
+</div>
+
+<div class="print" >
+  <div class="row" >
+    <div class="col-md-12">
+    <div class="card" style="border-radius: 10px;">
+      <div class="card-header trans-bg text-center">
+        <strong> <span style="color: #971826">REFRENCE</span></strong>
+
+      </div>      
+      <div class="card-body" style="height:320mm;">
+          <div class="form-group " >
+            <label class="control-label" >Company Name</label>
+            <div class="form-control"  >{{starter.refrenceCompanyName}}</div>
+          </div>
+          <div class="form-group " >
+            <label class="control-label" >Contact person Name</label>
+            <div class="form-control"  >{{starter.refrenceName}}</div>
+          </div>
+          <div class="form-group " >
+            <label class="control-label" >contact person designation</label>
+            <div class="form-control"  >{{starter.refrenceDesignation}}</div>
+          </div>
+          <div class="form-group " >
+            <label class="control-label" >Contact Number</label>
+            <div class="form-control"  >{{starter.refrenceContactno}}</div>
+          </div>
+          <div class="form-group " >
+            <label class="control-label" >Email</label>
+            <div class="form-control"  >{{starter.refrenceEmail}}</div>
+          </div>
+    </div>
+  </div>
+  </div>
+   
+ </div>
+</div>

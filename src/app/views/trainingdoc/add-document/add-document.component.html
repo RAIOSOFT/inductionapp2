@@ -1,0 +1,58 @@
+
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">Add Document</h4>
+    <button type="button" class="close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-sm-6" style="padding-right:15px;cursor: pointer;">
+      </div>
+    </div>
+    <form (ngSubmit)="onSubmit(addForm)" #addForm="ngForm" autocomplete="off"
+      style="padding:20px;">
+
+      <div class="form-group">
+        <label for="" class="col-md-12 col-form-label pl-0">Certificate Name</label>
+        <div class="input-group">
+          <div class="input-group-append">
+            <span class="input-group-text">
+              <i class="fa fa-tags"></i>
+            </span>
+          </div>
+          <input type="text"
+          placeholder="Document name"
+          name="title"
+          class="form-control"
+          #title="ngModel"
+          [required]="true"
+          [(ngModel)]="document.title"
+          style="line-height: 3;font-size: 14px;height: 50px;">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-4 offset-4">
+          <div class="form-group form-actions"
+          style="text-align: center; margin-top: 1rem;padding-top: 16px;">
+          <button class="btn btn-block ad-btn-submit"
+          
+          type="submit">
+            <span *ngIf="isUpdate; else AddItem">Update Certificate</span>
+            <ng-template #AddItem>
+              <span>Add Certificate</span>
+            </ng-template>
+            <span><i  class="fa  fa-lg"></i></span>
+          </button>
+        </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+
+
+
+
+

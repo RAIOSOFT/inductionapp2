@@ -1,0 +1,33 @@
+<div class="modal-header">
+  <h4 class="modal-title pull-left">Signature Pad</h4>
+  <button type="button" class="close pull-right" aria-label="Close"
+    (click)="modalRef.hide()"
+    [disabled]="isClosebtndisabled">
+    <span aria-hidden="true">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <div style="border: 1px dashed #acb5bc;margin-left: 20%;max-width: 264px;">
+    <signature-pad
+      [options]="signaturePadOptions"
+      class="custom-canvas"
+      (onBeginEvent)="drawStart()"
+      (onEndEvent)="drawComplete()"
+      id="signatureCanvas">
+    </signature-pad>
+  </div>
+</div>
+
+<div class="modal-footer">
+
+  <button type="button" class="btn btn-md btn-secondary pull-right"
+    (click)="onRemoveSign()" [disabled]="!isSignatureComplete || isClosebtndisabled">
+    Clear
+  </button>
+  <button type="button" class="btn btn-md btn-primary pull-right"
+    (click)="onSaveSignature()" [disabled]="!isSignatureComplete || utilityService._loading"
+    style="color: #fff;background-color: #ea203a;border-color: #ea203a;">
+    Save <span><i *ngIf="utilityService._loading" class="fa fa-spinner fa-spin"></i></span>
+  </button>
+</div>

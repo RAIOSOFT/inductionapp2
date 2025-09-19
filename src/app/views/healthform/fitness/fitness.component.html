@@ -1,0 +1,297 @@
+<ng-container *ngIf="!loading">
+  <ng-container *ngIf="!newfitnessform">
+    <div class="container noprint">
+      <div class="animated fadeIn">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card" style="border-radius: 10px;">
+              <div class="card-header trans-bg">
+                <strong style="color: #971826;">
+                  HEALTH MONITORING FORM - FITNESS FOR WORK EVALUATION (ALL SECTIONS MUST BE COMPLETED)
+                </strong>
+                <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+                  <a class="btn" (click)="printPage()">
+                    <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                    <span style="font-size: 16px;padding-left: 5px;">Print</span>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body" style="padding-top: 10px;">
+                <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+                  <div style="font-size: 12px;padding-bottom: 10px;">
+                    Reasonable physical fitness is necessary on a construction site. It is therefore important to be
+                    accurate with your answers.
+                    This form is designed to help assess your ability to perform the work you are asked to undertake at
+                    any time.
+                  </div>
+                  <table class="table table-responsive-sm table-bordered" style="font-size: 13px;">
+                    <thead class="thead-light">
+                      <th class="tble-head-todo text-left" colspan="2">DO YOU SUFFER FROM ANY OF THE FOLLOWING MEDICAL
+                        CONDITIONS?</th>
+                      <th class="tble-head-todo text-center" width="100">Yes / No</th>
+                    </thead>
+
+                    <tbody style="background-color:#FFFFFF;">
+                      <tr *ngFor="let medical of starter.medicalConditions; let k = index">
+                        <td [ngStyle]="{'background-color':medical.option === 'Yes' ? 'rgb(255, 153, 0)' : '#FFFFFF' }"
+                          class="text-center">{{ k + 1}}</td>
+                        <td class="table-todo-tr-other text-left td-text">{{medical.condition}}</td>
+
+                        <td class="td-text">
+                          <select id="option{{k+1}}" name="option{{k+1}}" class="form-control" style="padding: 0px 0px"
+                            [(ngModel)]="medical.option" [required]="true" #option="ngModel">
+                            <option value="Yes">Yes</option>
+                            <option value="No" selected>No</option>
+                          </select>
+                          <ng-container *ngIf="k === 10">
+                            <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                              <div class="form-group required">
+                                <label class="control-label" for="units">Units</label>
+                                <input type="text" class="form-control" id="units" name="units"
+                                  [(ngModel)]="medical.units" [required]="formrequired" #units="ngModel"
+                                  [ngClass]="{'form-error-border':units.dirty && units.invalid}" placeholder="Units">
+                                <div class="row">
+                                  <div class="col-sm-12 form-validate-error">
+                                    <span *ngIf="units.invalid && (units.touched || units.dirty)">
+                                      Required field!
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                          </ng-container>
+                          <ng-container *ngIf="k === 12">
+                            <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                              <div class="form-group required">
+                                <label class="control-label" for="surname">Units</label>
+                                <input type="text" class="form-control" id="times" name="times"
+                                  [(ngModel)]="medical.times" [required]="formrequired" #times="ngModel"
+                                  [ngClass]="{'form-error-border':times.dirty && times.invalid}" placeholder="Units">
+                                <div class="row">
+                                  <div class="col-sm-12 form-validate-error">
+                                    <span *ngIf="times.invalid && (times.touched || times.dirty)">
+                                      Required field!
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </ng-container>
+                          <!-- <ng-container *ngIf="k === 12 " >
+                        <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                          <div class="form-group required">
+                            <label class="control-label" for="surname">Units</label>
+                            <input
+                              type="text"
+                              class="form-control"
+                              id="units"
+                              name="units"
+                              [(ngModel)]="medical.units"
+                              [required]="formrequired"
+                              #units="ngModel"
+                              [ngClass]="{'form-error-border':units.dirty && units.invalid}"
+                              placeholder="Units">
+                            <div class="row">
+                              <div class="col-sm-12 form-validate-error">
+                                <span *ngIf="units.invalid && (units.touched || units.dirty)">
+                                  Required field!
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container> -->
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+
+                  <small style="font-size: 90%;display: block;font-weight: 600;">You must declare any prescribed or over
+                    the counter medications to the work Supervisor prior to commencing work.</small> <br>
+
+                  <small style="font-size: 90%;display: block;font-weight: 600">Please Note: If answering YES to any of
+                    the above questions, please give details below:</small> <br>
+
+                  <small style="font-size: 90%;display: block;font-weight: 600">If yes is answered to any of the above
+                    the
+                    Management will undertake further investigation and subsequently actions as appropriate. </small>
+                  <br>
+
+                  <div class="form-group">
+                    <textarea type="text" style="min-height: 110px;" class="form-control" id="fitnessDescription"
+                      name="fitnessDescription"
+                      [ngClass]="{'form-error-border': fitnessDescription.dirty && fitnessDescription.invalid}"
+                      class="form-control" [(ngModel)]="starter.fitnessDescription" [required]="formrequired"
+                      #fitnessDescription="ngModel" placeholder="Further details">
+                </textarea>
+                    <div class="row">
+                      <div class="col-sm-12 form-validate-error">
+                        <span
+                          *ngIf="fitnessDescription.invalid && (fitnessDescription.touched || fitnessDescription.dirty)">
+                          Required field!
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="text-center">
+                    <small style="font-size: 98%;display: block;font-weight: 600;">THE INFORMATION ON THIS SHEET WILL BE
+                      TREATED AS PRIVATE AND CONFIDENTIAL</small>
+                    <small style="font-size: 98%;display: block;font-weight: 600;">IT IS KEPT IN CASE OF EMERGENCY FOR
+                      YOUR BENEFIT</small> <br>
+                  </div>
+
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" id="fitnessConsent" name="fitnessConsent"
+                      [required]="formrequired" #fitnessConsent="ngModel" [(ngModel)]="starter.fitnessConsent">
+                    <label class="custom-control-label text-b-check" for="fitnessConsent">
+                      I confirm that to the best of my knowledge and belief the information stated above is true and
+                      I further confirm that I will adhere to my company’s Method Statements and the requirements of the
+                      company as detailed in the Site Induction. I will report to work supervisor if I am feeling unwell
+                      when
+                      at work or come across unsafe conditions.
+                    </label>
+                    <div class="row" *ngIf="fitnessConsent.invalid && (fitnessConsent.touched || fitnessConsent.dirty)">
+                      <div class="col-sm-12 form-validate-error">
+                        <span>
+                          Required to tick to proceed!
+                        </span>
+                      </div>
+                    </div>
+                  </div> <br>
+
+                  <div class="col-6 col-sm-6 col-md-6 col-xl mb-3 text-right" style="padding-top: 1rem;">
+                    <button class="btn btn-danger ui-gl-btn danger-border" type="submit">
+                      Save <span>
+                        <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                      </span>
+                    </button>
+                  </div>
+
+
+                </form>
+              </div>
+            </div>
+          </div><!--/.col-->
+        </div><!--/.row-->
+      </div>
+    </div>
+
+    <div class="print">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card" style="border-radius: 10px;">
+            <div class="card-header trans-bg text-center">
+              <strong> <span style="color: #971826">HEALTH MONITORING FORM - FITNESS FOR WORK EVALUATION (ALL SECTIONS
+                  MUST BE COMPLETED) </span></strong>
+            </div>
+            <div class="card-body">
+              <div style="font-size: 12px;padding-bottom: 10px;">
+                Reasonable physical fitness is necessary on a construction site. It is therefore important to be
+                accurate
+                with your answers.
+                This form is designed to help assess your ability to perform the work you are asked to undertake at any
+                time.
+              </div>
+              <table class="table table-responsive-sm table-bordered" style="font-size: 13px;">
+                <thead class="thead-light">
+                  <th class="tble-head-todo text-left" colspan="2">DO YOU SUFFER FROM ANY OF THE FOLLOWING MEDICAL
+                    CONDITIONS?</th>
+                  <th class="tble-head-todo text-center" style="width: 12%;">Yes / No</th>
+                </thead>
+
+                <tbody style="background-color:#FFFFFF;">
+                  <tr *ngFor="let medical of starter.medicalConditions; let k = index">
+                    <td [ngStyle]="{'background-color':medical.option === 'Yes' ? 'rgb(255, 153, 0)' : '#FFFFFF' }"
+                      class="text-center">{{ k + 1}}</td>
+                    <td class="table-todo-tr-other text-left td-text">{{medical.condition}}</td>
+                    <td class="td-text">
+                      <div class="form-control">{{medical.option}}</div>
+                      <ng-container *ngIf="k === 10">
+                        <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                          <div class="form-group required">
+                            <label class="control-label" for="units">Units</label>
+                            <input type="text" class="form-control" id="units" name="units" [(ngModel)]="medical.units"
+                              [required]="formrequired" #units="ngModel"
+                              [ngClass]="{'form-error-border':units.dirty && units.invalid}" placeholder="Units">
+                            <div class="row">
+                              <div class="col-sm-12 form-validate-error">
+                                <span *ngIf="units.invalid && (units.touched || units.dirty)">
+                                  Required fieled!
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </ng-container>
+                      <ng-container *ngIf="k === 12">
+                        <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                          <div class="form-group required">
+                            <label class="control-label" for="surname">Units</label>
+                            <input type="text" class="form-control" id="times" name="times" [(ngModel)]="medical.times"
+                              [required]="formrequired" #times="ngModel"
+                              [ngClass]="{'form-error-border':times.dirty && times.invalid}" placeholder="Units">
+                            <div class="row">
+                              <div class="col-sm-12 form-validate-error">
+                                <span *ngIf="times.invalid && (times.touched || times.dirty)">
+                                  Required fieled!
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <small style="font-size: 90%;display: block;font-weight: 600;">You must declare any prescribed or over the
+                counter medications to the work Supervisor prior to commencing work.</small> <br>
+
+              <small style="font-size: 90%;display: block;font-weight: 600">Please Note: If answering YES to any of the
+                above questions, please give details below:</small> <br>
+
+              <small style="font-size: 90%;display: block;font-weight: 600">If yes is answered to any of the above the
+                Management will undertake further investigation and subsequently actions as appropriate. </small> <br>
+
+              <div class="form-group">
+                <textarea style="min-height: 110px;" class="form-control" [(ngModel)]="starter.fitnessDescription">
+        </textarea>
+              </div>
+
+              <div class="text-center">
+                <small style="font-size: 98%;display: block;font-weight: 600;">THE INFORMATION ON THIS SHEET WILL BE
+                  TREATED AS PRIVATE AND CONFIDENTIAL</small>
+                <small style="font-size: 98%;display: block;font-weight: 600;">IT IS KEPT IN CASE OF EMERGENCY FOR YOUR
+                  BENEFIT</small> <br>
+              </div>
+
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.fitnessConsent">
+                <label class="custom-control-label text-b-check" for="fitnessConsent">
+                  I confirm that to the best of my knowledge and belief the information stated above is true and
+                  I further confirm that I will adhere to my company’s Method Statements and the requirements of the
+                  company as detailed in the Site Induction. I will report to work supervisor if I am feeling unwell
+                  when
+                  at work or come across unsafe conditions.
+                </label>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </ng-container>
+
+
+  <ng-container *ngIf="newfitnessform">
+    <app-fitness-v2></app-fitness-v2>
+  </ng-container>
+</ng-container>

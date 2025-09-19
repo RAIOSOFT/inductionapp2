@@ -1,0 +1,246 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="card">
+      <div class="card-header trans-bg text-center">
+        <strong style="color: #971826">PERSONNEL INDIVIDUAL QUALIFICATIONS/ CERTIFICATES</strong>
+        <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+          <a class="btn" (click)="printPage()">
+            <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+            <span style="font-size: 16px;padding-left: 5px;">Print</span>
+          </a>
+        </div><br>
+        <div class="text-left">
+          <small>Please provide any relevant/training qualifications if applicable for the role.</small>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-10">
+        <div class="form-group">
+          <div class="form-control text-left" style="cursor: pointer;
+            line-height: 2;
+            height: 40px!important;
+            font-size: 14px!important;
+            border: 1px solid #ccd0d4;" (click)="presentModal()">
+            <span style="font-size:13px !important;color: #acb5bc;" *ngIf="training.document.title == undefined"> Select
+              Document Name</span>
+            {{training.document.title}}
+            <i class="fa fa-sort-desc" style="float: right;
+              cursor: pointer;
+              font-size: 20px;"></i>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-sm-2">
+        <div class="form-group">
+          <button class="btn btn-square btn-block btn-danger" (click)="onAddItem()" type="button"
+            style="background-color: #971826; color: #ffffff;">Add
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row">
+      <div class="col-sm-12">
+        <table class="table table-responsive-sm table-bordered table-responsive "
+          style="border: none;display: table;background-color: #ffffff;">
+
+          <thead class="thead-light">
+            <tr>
+              <th style="width:7%">SL</th>
+              <th>Certificate Name</th>
+              <th style="width:16%">Certificates</th>
+              <th style="width:16%">Expiry Date</th>
+              <th style="width:8%">Upload</th>
+              <th style="width:8%">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="userdocs.length != 0; else nullarray">
+              <tr *ngFor="let doc of userdocs; let i = index;">
+
+                <td class="text-center" style="vertical-align: middle;">
+                  <div> {{ i+1 }} </div>
+                </td>
+
+                <td class="text-left" style="vertical-align: middle;">
+                  <div> {{ doc.title }} </div>
+                </td>
+
+                <td class="tble-center tbl" style="text-align: center;">
+                  <ng-container *ngIf="doc.imageURL; else nullImg">
+                    <div *ngFor="let img of doc.imageURL; let i = index" style="display: inline;">
+                      <i class="fa fa-file-pdf-o fa-lg"
+                        style="color: red;font-size: 1.6rem !important;cursor: pointer;margin-right: 1rem;margin-top: -10px"
+                        (click)="onPdfSelect(img)"></i>
+                    </div>
+                  </ng-container>
+                  <ng-template #nullImg>
+                    <div>No image available</div>
+                  </ng-template>
+                </td>
+
+                <td class="tble-center tbl">
+                  <div>
+                    <span *ngIf="doc.exdate;" [ngClass]="{'text-danger': doc.exdate < currentdt}"> {{ doc.exdate | date:
+                      'MMM d, y'}} </span>
+                    <i class="icon-calendar" (click)="exdate.toggle()" style="cursor: pointer;"
+                      [style.font-size.px]="doc.exdate ? '14' : '20'">
+                    </i>
+                    <span name="exdate" #exdate="bsDatepicker" (bsValueChange)="startDateChange($event, doc.docid, i)"
+                      bsDatepicker placement="right"
+                      [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers:false }"
+                      [bsValue]="newdate.exdate">
+                    </span>
+                  </div>
+                </td>
+
+                <td class="tble-center tbl" style="vertical-align: middle;" (click)="onAddImage(doc, i)">
+                  <i class="cui-cloud-upload" style="font-size: 1.2rem;padding: 10px;float: right;"></i>
+                </td>
+
+                <td class="tble-center tbl" style="vertical-align: middle;" (click)="onRemoveItem(doc.docid)">
+                  <i class="cui-circle-x" style="font-size: 1.2rem;padding: 10px;float: left;"></i>
+                </td>
+              </tr>
+
+            </ng-container>
+            <ng-template #nullarray>
+              <tr class="text-left">
+                <td colspan="6">
+                  No items to show
+                </td>
+              </tr>
+            </ng-template>
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div bsModal #myModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Expiry date</h4>
+        <button type="button" class="close" (click)="myModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="text"
+              class="form-control"
+              placeholder="Expiry (dd/mm/yyyy)"
+              (bsValueChange)="onsetExpirdt($event)"
+              bsDatepicker [bsValue]="start_date"
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers:false }">
+      </div>
+      <div class="modal-footer">
+
+        <button type="button" (click)="dateView()"  class="btn btn-danger ui-gl-btn danger-border">Save</button>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- <td class="tble-center tbl" style="vertical-align: middle;"
+              (click)="shows(doc.docid)">
+                <div>{{doc.exdate | date: 'MMM d, y'}}</div>
+                <i class="cui-calendar "
+                  style="font-size: 1.2rem;
+                  float: right; margin-top: -10px"
+
+
+                 ></i>
+              </td> -->
+
+<!-- <div class="col-sm-3">
+        <div class="form-group">
+          <div class="input-group">
+            <a class="card-header-action btn-setting"
+              class="header-action-bucket-active-btn"
+              style="display: inline-flex;">
+              <input type="text"
+              class="form-control"
+              placeholder="Expiry (dd/mm/yyyy)"
+              (bsValueChange)="onsetExpirdt($event)"
+              bsDatepicker [bsValue]="start_date"
+              [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers:false }">
+            </a>
+          </div>
+        </div>
+      </div> -->
+
+<div class="print">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">PERSONNEL INDIVIDUAL QUALIFICATIONS/ CERTIFICATES</span></strong>
+          <br>
+          <div class="text-left">
+            <small>Please provide any relevant/training qualifications if applicable for the role.</small>
+          </div>
+        </div>
+        <div class="card-body" style="height:350mm;">
+          <table class="table table-responsive-sm table-bordered table-responsive table-hover"
+            style="border: none;display: table;background-color: #ffffff;">
+
+            <thead class="thead-light">
+              <tr>
+                <th style="width:7%">SL</th>
+                <th>Certificate Name</th>
+                <th style="width:15%">Certificates</th>
+                <th style="width:15%">Expiry Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="userdocs.length != 0; else nullarray2">
+                <tr *ngFor="let doc of userdocs; let i = index;">
+
+                  <td class="text-center" style="vertical-align: middle;">
+                    <div>{{i+1}}</div>
+                  </td>
+
+                  <td class="text-left" style="vertical-align: middle;">
+                    <div>{{doc.title}}</div>
+                  </td>
+                  <td style="text-align: center;">
+                    <ng-container *ngIf="doc.imageURL; else nullImg">
+                      <div *ngFor="let img of doc.imageURL; let i = index" style="display: inline;">
+                        <i class="fa fa-file-pdf-o fa-lg"
+                          style="color: red;font-size: 1.6rem !important;cursor: pointer;margin-right: 1rem;margin-top: -10px"></i>
+                      </div>
+                    </ng-container>
+                    <ng-template #nullImg>
+                      <div>No image available</div>
+                    </ng-template>
+                  </td>
+                  <td class="tble-center" style="vertical-align: middle;">
+                    <div>{{doc.exdate | date: 'MMM d, y'}}</div>
+                  </td>
+                </tr>
+
+              </ng-container>
+              <ng-template #nullarray2>
+                <tr class="text-left">
+                  <td colspan="4">
+                    No items to show
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

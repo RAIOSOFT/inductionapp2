@@ -1,0 +1,27 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <h4>{{title}} </h4>
+    <i class="icon-close" style="font-size:16px;cursor:pointer;" (click)="modalHide()"></i>
+  </div>
+
+
+  <div class="modal-body">
+    <input type="file"
+    (change)="fileChangeEvent($event)">
+    <img *ngIf="url != ''" [src]="domSanitizer.bypassSecurityTrustUrl(url)" style="width:100%"
+    onError="this.src='assets/img/avatars/pdf.jpg';">
+  </div>
+
+  <div *ngIf="currentUpload" class="progress" style="margin-bottom:10px;">
+    <div class="progress-bar progress-bar-striped bg-danger"
+      role="progressbar" attr.aria-valuenow="{{progress.percentage}}"
+      aria-valuemin="0" aria-valuemax="100"
+      [ngStyle]="{width:progress.percentage+'%'}">
+      {{progress.percentage}}%
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button [disabled]=" url == '' || isuploadbtndisabled " class="btn btn-md btn-primary" (click)="onSaveimgtoserver()" style="color: #fff;background-color: #ea203a;border-color: #ea203a;">Save</button>
+  </div>
+</div>

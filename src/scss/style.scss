@@ -1,0 +1,66 @@
+// If you want to override variables do it here
+@import "variables";
+
+// Import styles
+@import "~@coreui/coreui/scss/coreui";
+
+// If you want to add something do it here
+@import "custom";
+
+
+
+
+app-print {
+  /* hide the printing component from @media screen */
+  display: none;
+}
+@page {
+  size: auto;
+  margin: 0;
+}
+@media print {
+  /* invert the display (show/hide) properties of the main */
+  /* aplication component and the printing component       */
+ 
+  
+  // app-print {
+  //   display: block;
+  
+  // }
+
+  // app-psec1 {
+  //   display: none;
+  // }
+  // app-psec2 {
+  //   display: none;
+  // }
+  // app-psec3 {
+  //   display: none;
+  // }
+  // app-psec4 {
+  //   display: none;
+  // }
+  // app-psec5 {
+  //   display: none;
+  // }
+  // app-psec6 {
+  //   display: none;
+  // }
+
+  // app-workingagreement {
+  //   display: none;
+  // }
+  // app-drugform {
+  //   display: none;
+  // }
+  // app-fitness {
+  //   display: none;
+  // }
+  // app-pform {
+  //   display: none;
+  // }
+  // app-trainingsheet {
+  //   display: none;
+  // }
+
+}

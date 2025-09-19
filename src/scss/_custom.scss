@@ -1,0 +1,196 @@
+// Here you can add other styles
+.trans-bg{
+  background-color: transparent !important;
+}
+
+.text-center{
+  vertical-align: middle;
+  text-align: center;
+}
+
+.form-group.required .control-label:after{
+  content: " *";
+  color: #ff5b57
+}
+
+.form-validate-error{
+  color: rgb(254, 0, 14);
+  text-align: right;
+  margin-top: 0.4rem;
+  font-size: 11px;
+}
+
+.form-error-border{
+  border-color: rgb(254, 0, 14) !important;
+}
+
+.form-error-concent {
+  color: rgb(254, 0, 14);
+}
+
+.card-title {
+  text-align: center;
+  display: block;
+}
+
+.sign-pad{
+  border: 1px dotted #ddd;
+  background: #eee;
+  border-radius: 10px;
+}
+
+
+
+.form-control{
+  // font-size: 13px;
+  border: 1px solid #ccd0d4;
+  line-height: 1.42857143;
+  // color: #555;
+  display: block;
+  width: 100%;
+  height: 40px;
+  font-weight: 500;
+  padding: 6px 12px;
+  background-color: #fff;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075) !important;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075) !important;
+  -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s !important;
+  -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s !important;
+  transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s !important;
+}
+
+::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+  font-size: 12px;
+  color: #acb5bc;
+  text-transform: initial;
+}
+::-moz-placeholder { /* Firefox 19+ */
+  font-size: 12px;
+  color: #acb5bc;
+  text-transform: initial;
+}
+:-ms-input-placeholder { /* IE 10+ */
+  font-size: 12px;
+  color: #acb5bc;
+  text-transform: initial;
+}
+:-moz-placeholder { /* Firefox 18- */
+  font-size: 12px;
+  color: #acb5bc;
+  text-transform: initial;
+}
+
+.selector-holder {
+  color: #acb5bc !important;
+  // opacity: 0.6 !important;
+}
+
+.custom-btn-model{
+  background: #eee;
+  padding: 6px 16px 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.sidebar .nav-title {
+  padding: $sidebar-nav-title-padding-y $sidebar-nav-title-padding-x;
+  // font-size: 16px;
+  font-weight: 600;
+  color: $sidebar-nav-title-color;
+  text-transform:uppercase;
+}
+
+.sidebar .nav-link.active {
+  font-weight: bold;
+}
+.nav-link {
+  display: block;
+  padding: $sidebar-nav-link-padding-y $sidebar-nav-link-padding-x;
+  color: $sidebar-nav-link-color;
+  text-decoration: none;
+  background: $sidebar-nav-link-bg;
+  @include borders($sidebar-nav-link-borders);
+  @if $enable-sidebar-nav-rounded {
+    border-radius: $border-radius;
+  }
+
+  .nav-icon {
+    display: inline-block;
+    width: ($font-size-base * 1.25);
+    margin: 0 ($sidebar-nav-link-padding-x / 2) 0 0;
+    font-size: $font-size-base;
+    color: $sidebar-nav-link-icon-color;
+    text-align: center;
+  }
+
+  .badge {
+    float: right;
+    margin-top: 2px;
+  }
+
+  &.active {
+    color: $sidebar-nav-link-active-color;
+    background: $sidebar-nav-link-active-bg;
+    font-weight: bold;
+    @include borders($sidebar-nav-link-active-borders);
+
+    .nav-icon {
+      color: $sidebar-nav-link-active-icon-color;
+    }
+  }
+
+  &:hover {
+    color: $sidebar-nav-link-hover-color;
+    background: $sidebar-nav-link-hover-bg;
+    @include borders($sidebar-nav-link-hover-borders);
+
+    .nav-icon {
+      color: $sidebar-nav-link-hover-icon-color;
+    }
+
+    &.nav-dropdown-toggle::before {
+      background-image: $sidebar-nav-dropdown-indicator-hover;
+    }
+  }
+
+  &.disabled {
+    color: $sidebar-nav-link-disabled-color;
+    cursor: $cursor-disabled;
+    background: transparent;
+    @include borders($sidebar-nav-link-disabled-borders);
+
+    .nav-icon {
+      color: $sidebar-nav-link-disabled-icon-color;
+    }
+
+    &:hover {
+      color: $sidebar-nav-link-disabled-color;
+      @include borders($sidebar-nav-link-hover-borders);
+
+      .nav-icon {
+        color: $sidebar-nav-link-disabled-icon-color;
+      }
+
+      &.nav-dropdown-toggle::before {
+        background-image: $sidebar-nav-dropdown-indicator-hover;
+      }
+    }
+  }
+
+  @each $color, $value in $theme-colors {
+    &.nav-link-#{$color} {
+      background: $value;
+      .nav-icon {
+        color: rgba(255, 255, 255, .7);
+      }
+      &:hover {
+        background: darken($value, 5%);
+        i {
+          color: #fff;
+        }
+      }
+    }
+  }
+}

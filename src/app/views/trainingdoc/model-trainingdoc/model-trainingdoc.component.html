@@ -1,0 +1,140 @@
+<div *ngIf="modeltype === 'certificate list'">
+<div class="container-fluid">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-sm-12" style="padding:0px;">
+        <div class="card" style="border-bottom-color: transparent;
+        margin-bottom: 0px;">
+
+          <div class="card-header" style="padding:5px;">
+            <button class="btn"
+            style="background: transparent;color:#4dbd74;position: absolute;left: 0;">
+             <i class="icon-close ui-pop-hdr-icn-close"  style="font-size: 18px;" (click)="modalHide()"></i>
+           </button>
+
+            <div class="ui-pop-hdr-text">{{title}}</div>
+            <div class="card-header-actions">
+              <button class="btn" [disabled]="selectedTypeObj.title == ''"
+              (click)="onSelctedItem()" style="background: transparent;color:#4dbd74">
+                <i class="icon-check ui-pop-hdr-icn-ok" style="font-size: 18px;"></i>
+              </button>
+            </div>
+
+              <div class="form-group" style="margin-bottom:0px">
+              <div class="input-group">
+                <div class="input-group-append">
+                  <span class="input-group-text">
+                    <i class="icon-magnifier"></i>
+                  </span>
+                </div>
+                <input type="text"
+                placeholder="Search by document name"
+                class="form-control"
+                [(ngModel)]="searchText">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="card-body">
+            <ul class="list-group">
+              <li class="list-group-item list-group-item-action"
+                style="cursor: pointer;" (click)="openModal(false)">
+                <i class="fa fa-plus-circle fa-lg bar-icn text-primary"
+                  style="font-size: 20px;">
+                </i>
+                <label
+                  style="margin-bottom: 0;padding-left: 0.5rem;cursor: pointer;">
+                    If other please add the details
+                </label>
+               </li>
+              <li class="list-group-item list-group-item-action"
+               *ngFor="let doc of documents | search: {title: searchText} let i=index;" >
+                <div class="custom-control custom-radio">
+                  <input type="radio" class="custom-control-input" id="{{doc.title}}"
+                  name="radio-stacked"  (change)="onItemChange(doc)" required>
+                  <label class="custom-control-label" for="{{doc.title}}">{{doc.title}}</label>
+                  
+                </div>
+              </li>
+              
+              <!-- <button 
+                 type="button">
+                   If other please add the details
+                <i class="fa fa-plus-circle fa-lg"></i>
+             </button> -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div *ngIf="modeltype === 'new certificate'" >
+  <div class="container-fluid">
+    <div class="animated fadeIn">
+      <div class="row">
+        <div class="col-sm-12" style="padding:0px;">
+          <div class="card" style="border-bottom-color: transparent;
+          margin-bottom: 0px;">
+  
+            <div class="card-header" style="padding: 13px;">
+              <button class="btn"
+              style="background: transparent;color:#4dbd74;position: absolute;left: 0;">
+               <i class="icon-close ui-pop-hdr-icn-close"  style="font-size: 18px;margin-bottom: 11px;" (click)="modalHide()"></i>
+             </button>
+  
+              <div class="ui-pop-hdr-text">Add Document</div>
+              <!-- <div class="card-header-actions">
+                <button class="btn" [disabled]="selectedTypeObj.title == ''"
+                (click)="onSelctedItem()" style="background: transparent;color:#4dbd74">
+                  <i class="icon-check ui-pop-hdr-icn-ok" style="font-size: 18px;"></i>
+                </button>
+              </div> -->
+            </div>
+            <div class="card-body">
+            <form (ngSubmit)="onSubmit(addForm)" #addForm="ngForm" autocomplete="off"
+              style="padding:20px;">
+        
+              <div class="form-group">
+                <label for="" class="col-md-12 col-form-label pl-0">Certificate Name</label>
+                <div class="input-group">
+                  <div class="input-group-append">
+                    <span class="input-group-text">
+                      <i class="fa fa-tags"></i>
+                    </span>
+                  </div>
+                  <input type="text"
+                  placeholder="Document name"
+                  name="title"
+                  class="form-control"
+                  #title="ngModel"
+                  [required]="true"
+                  [(ngModel)]="document.title"
+                  style="line-height: 3;font-size: 14px;height: 50px;">
+                </div>
+              </div>
+        
+              <div class="row">
+                <div class="col-sm-4 offset-4">
+                  <div class="form-group form-actions"
+                  style="text-align: center; margin-top: 1rem;padding-top: 16px;">
+                  <button class="btn btn-square btn-block btn-danger"
+                  
+                  type="submit">
+                    <span>Add Certificate</span>
+                    <span><i  class="fa  fa-lg"></i></span>
+                  </button>
+                </div>
+                </div>
+              </div>
+            </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

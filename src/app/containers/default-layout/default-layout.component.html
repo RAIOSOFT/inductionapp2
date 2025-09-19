@@ -1,0 +1,392 @@
+<app-header [navbarBrandRouterLink]="[]" [fixed]="true"
+  [navbarBrandFull]="{src: 'assets/img/brand/quest_logo.svg', width: 90, height: 40, alt: 'CoreUI Logo'}"
+  [navbarBrandMinimized]="{src: 'assets/img/brand/quest_logo.svg', width: 30, height: 30, alt: 'CoreUI Logo'}"
+  [sidebarToggler]="false" [asideMenuToggler]="false" [mobileAsideMenuToggler]="false">
+
+  <ul class="nav navbar-nav d-md-down-none" style="margin-left: auto;margin-right: auto;">
+    <li class="nav-item px-3">
+      <div style="color:#961726;font-size: 1.1rem;">Marlborough Highways - Personal File</div>
+    </li>
+  </ul>
+  <ul class="nav navbar-nav d-md-down-none d-flex flex-row" style="max-width: 335px;">
+    <li class="nav-item d-flex justify-content-center">
+      <div *ngIf="completeStatus === true">
+        <button (click)="successform.show()" style="font-size: 14px;padding: 8px 14px;"
+          class="btn btn-danger btn-sm ui-gl-btn danger-border" type="submit">
+          Save and Submit<span>
+          </span>
+        </button>
+      </div>
+    </li>
+    <li class="nav-item d-md-down-none">
+      <a class="dropdown-item" style="color: black;font-weight: 600" (click)="tryLogout()">
+        <i class="fa fa-fw fa-sign-out"></i> Logout
+      </a>
+    </li>
+  </ul>
+</app-header>
+
+<app-print></app-print>
+
+<div class="app-body">
+  <app-sidebar [fixed]="true" [display]="'lg'">
+    <nav class="sidebar-nav">
+      <p class="nav-title" style="font-size: 13px">
+        PERSONAL File
+      </p>
+      <ul class="nav" style="height: calc(120vh);overflow: scroll;width: 265px;">
+        <li class="nav-item" *ngFor="let item of navItems">
+          <div *ngIf="item.class=='style'">
+            <a class="nav-link" routerLinkActive="active" [routerLink]="item.url"
+              (click)="nameSelector(item.newName,item.url)">
+              {{item.name}}
+              <i *ngIf="item.status" class="cui-circle-check icons text-success"
+                style="float: right;margin-top: 0.3rem;"></i>
+              <i *ngIf="!item.status" class="fa fa-exclamation-circle text-warning"
+                style="float: right;margin-top: 0.3rem;"></i>
+            </a>
+          </div>
+
+          <div *ngIf="item.class!='style'">
+
+            <!-- <ng-container *ngIf="item.name === 'Drug and Alcohol Test'" >
+              <div *ngIf="inductionRole === 'QHSE'" >
+                <a class="nav-link"
+                routerLinkActive="active"
+                [routerLink]="item.url"
+                (click)="nameSelector(item.name,item.url)">
+                {{item.name}}
+                <i *ngIf="item.status" class="cui-circle-check icons text-success" style="float: right;margin-top: 0.3rem;"></i>
+                <i *ngIf="!item.status" class="fa fa-exclamation-circle text-warning" style="float: right;margin-top: 0.3rem;"></i>
+              </a>
+              </div>
+            </ng-container>
+            <ng-container ng-container *ngIf="item.name !== 'Drug and Alcohol Test'"> -->
+            <a class="nav-link" routerLinkActive="active" [routerLink]="item.url"
+              (click)="nameSelector(item.name,item.url)">
+              {{item.name}}
+
+              <i *ngIf="item.status" class="cui-circle-check icons text-success"
+                style="float: right;margin-top: 0.3rem;"></i>
+              <i *ngIf="!item.status" class="fa fa-exclamation-circle text-warning"
+                style="float: right;margin-top: 0.3rem;"></i>
+
+            </a>
+            <!-- </ng-container> -->
+
+          </div>
+        </li>
+
+        <!-- <li class="nav-item" *ngIf="starter.status === 'Filled and completed'">
+          <div>
+            <a class="nav-link" routerLinkActive="active" routerLink="/inductioncertificate"
+              (click)="nameSelector('Induction Certificate','/inductioncertificate')">
+              Induction Certificate
+            </a>
+          </div>
+        </li> -->
+        <!-- <li class="nav-item">
+          <div>
+            <a class="nav-link"
+              routerLinkActive="active"
+              routerLink="/contractfile/section1"
+              (click)="nameSelector('Contract File','/contractfile/section1')">
+              Personal Files
+            </a>
+          </div>
+        </li> -->
+        <li class="nav-item">
+          <div>
+            <a class="nav-link" routerLinkActive="active" routerLink="/printall"
+              (click)="nameSelector('Print All Pages','/printall')">
+              Print All Pages
+            </a>
+          </div>
+        </li>
+
+
+
+        <!-- <li class="nav-item" style="margin-left: 50px;margin-top: 10px">
+          <div>
+            <button (click)="print()"  class="btn btn-danger btn-sm ui-gl-btn danger-border"
+            type="submit">
+            Print All <span>
+            </span>
+          </button>
+          </div>
+        </li> -->
+
+      </ul>
+    </nav>
+  </app-sidebar>
+
+
+
+  <main class="main">
+    <div class="container-fluid" style="margin-top: 1.5rem;">
+      <div class="card statusbanner" *ngIf="starter.status === 'Filled and completed'" style="border-radius: 10px;">
+        <div class="trans-bg text-center">
+          <div class="card-body">
+            <!-- <a href='https://marlboroughquest.firebaseapp.com'>Quest</a> -->
+            <h6 style="color: #961726;">You have completed the induction process. Welcome to Marlborough Highways. </h6>
+            <div class="col-12 col-sm-4 col-md-6 col-xl mb-3 ">
+              <button (click)="questNavigation()" class="btn btn-danger btn-sm ui-gl-btn danger-border mt-2"
+                type="submit">
+                Proceed to Quest <span>
+                </span>
+              </button>
+            </div>
+            <!-- <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage('printall')" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print All</span>
+              </a>
+            </div> -->
+          </div>
+        </div>
+      </div>
+
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+  <app-aside [fixed]="true" [display]="'lg'">
+    <div class="p-3">
+      <div>
+        <div class="text-truncate font-weight-bold">Instructions</div>
+        <small class="text-muted">{{navnames}}</small>
+        <hr>
+        <ng-container *ngIf="navnames === 'Induction Video'">
+          <app-videolist></app-videolist>
+        </ng-container>
+
+        <!-- <ng-container *ngIf="navnames === 'Equal Opportunities Monitoring'" >
+        <P>We want to meet the aims and commitments set out in our equality policy. This includes not
+          discriminating under the Equality Act 2010, and building an accurate picture of the make-up of
+          the workforce in encouraging equality and diversity.</P>
+        <p>The organisation needs your help and co-operation to enable it to do this but filling in this form is
+          voluntary.</p>
+      </ng-container> -->
+
+        <!-- planselection -->
+        <!-- <div *ngIf="this.plandetail === 'Yes'" style="height: calc(75vh);overflow: scroll;">
+        <p style="font-weight: bold">Types of Student Loan</p>
+        <h6>You have Plan 1 if any of the following apply:</h6>
+        <div>
+         <li>you lived in Northern Ireland when you started your course</li>
+         <li>you lived in England or Wales and started your course before 1 September 2012</li>
+        </div>
+        <br>
+        <h6>You have a Plan 2 if:</h6>
+        <div>
+         <p>You lived in England or Wales and started your course on or after 1 September 2012.</p>
+        </div>
+        <br>
+        <h6>You have a Plan 4 if:</h6>
+        <div>
+         <p>You lived in Scotland and applied through the Students Award Agency Scotland (SAAS) when you started your course.</p>
+        </div>
+        <br>
+        <h6>You have a Postgraduate Loan if any of the following apply:</h6>
+        <div>
+         <li>you lived in England and started your Postgraduate Master’s course on or after 1 August 2016</li>
+         <li>you lived in Wales and started your Postgraduate Master’s course on or after 1 August 2017</li>
+         <li> you lived in England or Wales and started your Postgraduate Doctoral course on or after 1 August 2018</li>
+
+        </div>
+      </div> -->
+      </div>
+    </div>
+  </app-aside>
+</div>
+
+
+
+
+<div bsModal #myModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Induction Conducted By</h5>
+        <button type="button" class="close" (click)="myModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ng-container *ngIf="employeesearch">
+          <div class="row">
+            <div class="col-sm-12 form-group" style="margin-bottom: 0;">
+              <div class="input-group">
+                <input type="text" placeholder="Search by Name" class="form-control search-style"
+                  (ngModelChange)="onChangeWord($event)" [(ngModel)]="searchText">
+              </div>
+            </div>
+          </div>
+          <div class="modal-body second-body" *ngIf="items.length !== 0">
+
+            <ul class="list-group">
+              <li class="list-group-item list-group-item-action"
+                *ngFor="let item of items | search: {displayName: searchText, role:searchText,  contactNo: searchText}; let i=index;"
+                (click)="selecteemployee(item)">
+
+                <div class="img-avtar">
+                  <img class="img-circle" [src]="item.photoURL" onError="this.src='assets/img/avatars/avatar.png';">
+                </div>
+                <div style="margin-left: 50px">
+                  <p style="margin-bottom: 0px;">{{ item.displayName }}</p>
+                  <p> {{ item.role }} <span *ngIf="item.employer != '' ">({{ item.employer }})</span>
+                  </p>
+
+                </div>
+
+              </li>
+            </ul>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="!employeesearch">
+
+          <div class="form-group">
+            <label class="control-label" for="inductionbyname1"> Induction Conducted By </label>
+            <div class="form-control">{{starter.inductionconductedbyname}}</div>
+            <p class="mt-2">I confirm that I have reviewed the contents of this induction.</p>
+          </div>
+
+
+          <div class="form-group">
+            <label class="control-label" for="reviewcode"> Enter Pass Code</label>
+            <div class="input-group">
+              <input type="password" placeholder="Please enter the review code" class="form-control" [required]="true"
+                [(ngModel)]="confirmationcode" (ngModelChange)="checkcode($event)"
+                style="line-height: 3;font-size: 14px;height: 50px;">
+            </div>
+          </div>
+
+        </ng-container>
+        <small style="color: #971826;font-size: 90%; margin-top: 10px;">*If you are not the authorised person please
+          ignore this alert and
+          click cancel</small>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;" *ngIf="!employeesearch">
+        <!-- <button type="button" class="btn btn-danger style="margin-right: 285px;" (click)="myModal.hide()">Back</button> -->
+        <h4 (click)="goback()" style="color: #faa09f;">Back</h4>
+        <button [disabled]="!valid" type="button" class="btn btn-danger" (click)="statusUpdate()">
+          <span *ngIf="utilityService._loading == false">OK</span>
+          <div *ngIf="utilityService._loading">
+            <i class="fa fa-spinner fa-spin"></i> OK
+          </div>
+        </button>
+
+
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+
+<div bsModal #successModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Induction Completed</h5>
+        <button type="button" class="close" (click)="successModal.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+
+        <h6 style="margin-bottom:12px;align-items: center; display: flex; justify-content: center;">
+          <i style="color: green; font-size: 25px;margin-right: 7px;" class="fa fa-check-circle-o success"
+            aria-hidden="true"></i>
+          Induction Completed
+        </h6>
+
+        <div class="card-body p-0">
+          <div class="row">
+            <div class="col-sm-12">
+              <img class="w-100" src="./../../../assets/img/certificatebg.jpg" alt="">
+            </div>
+          </div>
+          <div class="row" style=" position: absolute;top: 295px;">
+            <div class="col-sm-5">
+              <h6 style="color: black;padding-left: 148px;">{{ starter.inductioncompletetime | date: 'dd/MM/yyyy'}}
+              </h6>
+            </div>
+            <div class="col-sm-7">
+              <h6 style="color: black;padding-left: 2.5rem;font-style: italic;">{{ starter.displayName}}</h6>
+            </div>
+
+          </div>
+          <div class="row" style="top: 220px;position: absolute;width: 100%;">
+            <div class="col-sm-12" style="text-align: center;">
+              <p style="color: rgb(145, 77, 77);font-style: italic;
+                    font-family: Georgia ;font-size: 22px;" *ngIf="starter.firstname">{{ starter.firstname }} {{
+                starter?.surname }}</p>
+
+              <p style="color: rgb(145, 77, 77);font-style: italic;
+                    font-family: Georgia ;font-size: 22px;" *ngIf="!starter.firstname">{{ starter.displayName }} {{
+                starter?.surname }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="col-12 mb-3 ">
+          <button (click)="questNavigation()" class="btn btn-danger btn-sm ui-gl-btn danger-border mt-2" type="submit">
+            Proceed to Quest <span>
+            </span>
+          </button>
+        </div> -->
+
+        <!-- <small style="color: #971826;font-size: 90%;">*If you are not the authorised person please ignore this alert and
+          click cancel</small> -->
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn btn-danger" style="margin-right: 285px;"
+          (click)="successModal.hide()">Back</button>
+        <!-- <h4 (click)="goback()" style="color: #faa09f;">Back</h4> -->
+        <button [disabled]="!valid" type="button" class="btn btn-danger btn-sm ui-gl-btn danger-border"
+          (click)="questNavigation()">
+          <span *ngIf="utilityService._loading == false">Proceed to Quest</span>
+          <div *ngIf="utilityService._loading">
+            <i class="fa fa-spinner fa-spin"></i> Proceed to Quest
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div bsModal #successform="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Success</h5>
+        <button type="button" class="close" (click)="successform.hide()" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+
+        <h6 style="margin-bottom:12px;align-items: center; display: flex; justify-content: center;">
+          <i style="color: green; font-size: 25px;margin-right: 7px;" class="fa fa-check-circle-o success"
+            aria-hidden="true"></i>
+          Thankyou {{starter.displayName}}, for submitting all the forms!!!
+        </h6>
+
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" class="btn btn-danger" (click)="successform.hide()">Ok</button>
+        <!-- <h4 (click)="goback()" style="color: #faa09f;">Back</h4> -->
+        <!-- <button [disabled]="!valid" type="button" class="btn btn-danger btn-sm ui-gl-btn danger-border"
+          (click)="questNavigation()">
+          <span *ngIf="utilityService._loading == false">Proceed to Quest</span>
+          <div *ngIf="utilityService._loading">
+            <i class="fa fa-spinner fa-spin"></i> Proceed to Quest
+          </div>
+        </button> -->
+      </div>
+    </div>
+  </div>
+</div>

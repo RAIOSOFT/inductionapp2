@@ -1,0 +1,53 @@
+.noprint {
+    display: block;
+}
+
+.print {
+    display: none;
+}
+
+@media print {
+    .statusbanner {
+        display: none;
+    }
+
+    .main {
+        background: white;
+    }
+
+    .noprint {
+        display: none;
+    }
+
+    .print {
+        display: block;
+    }
+}
+
+.list-group-item {
+    border-bottom: 2px solid rgba(0, 0, 0, 0.125);
+    height: 65px;
+}
+
+.img-avtar {
+    width: 35px;
+    height: 35px;
+    position: absolute;
+    top: 15px;
+}
+
+.img-circle {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.certificate {
+    background-image: url(assets/img/certificatebg.jpg);
+    background-repeat: no-repeat;
+    background-size: 940px 500px;
+    height: 500px;
+}

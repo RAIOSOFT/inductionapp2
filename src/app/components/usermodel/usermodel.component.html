@@ -1,0 +1,41 @@
+<div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">Employee list</h5>
+      <button type="button" class="close" (click)="modalHide()" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-12 form-group" style="margin-bottom: 0;">
+            <div class="input-group">
+              <input type="text"
+              placeholder="Search by Name"
+              class="form-control search-style"
+              (ngModelChange)="onChangeWord($event)"
+              [(ngModel)]="searchText">
+            </div>
+          </div>
+        </div>  
+        <div class="modal-body second-body" *ngIf="items.length !== 0">
+
+          <ul class="list-group">
+            <li class="list-group-item list-group-item-action"
+              *ngFor="let item of items | search: {displayName: searchText, role:searchText,  contactNo: searchText}; let i=index;" (click)="selecteemployee(item)">
+      
+              <div class="img-avtar">
+                <img class="img-circle" [src]="item.photoURL" onError="this.src='assets/img/avatars/avatar.png';">
+              </div>
+              <div style="margin-left: 50px">
+                <p style="margin-bottom: 0px;">{{ item.displayName }}</p>
+                <p> {{ item.role }} <span
+                  *ngIf="item.employer != '' ">({{ item.employer }})</span>
+                </p>
+                
+              </div>
+
+            </li>
+          </ul>
+        </div>
+    </div>
+</div><!-- /.modal-content -->

@@ -1,0 +1,501 @@
+<div class="container noprint">
+    <div class="animated fadeIn">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card" style="border-radius: 10px;">
+                    <div class="card-header trans-bg text-center">
+                        <strong style="color: #971826;">
+                            CRIMINAL CONVICTIONS DISCLOSURE FORM
+                        </strong>
+                        <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+                            <a class="btn" (click)="printPage()">
+                                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group required">
+                                        <label class="control-label" for="applicantName">Applicant Name</label>
+                                        <input type="text" class="form-control" id="applicantName" name="applicantName"
+                                            [ngClass]="{'form-error-border': applicantName.dirty && applicantName.invalid}"
+                                            class="form-control" [(ngModel)]="starter.applicantName"
+                                            [required]="formrequired" #applicantName="ngModel"
+                                            placeholder="Enter Applicant Name">
+                                        <div class="row">
+                                            <div class="col-sm-12 form-validate-error">
+                                                <span
+                                                    *ngIf="applicantName.invalid && (applicantName.touched || applicantName.dirty)">
+                                                    Required field!
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group required">
+                                        <label class="control-label" for="position">Position Applied For</label>
+                                        <input type="text" class="form-control" id="position" name="position"
+                                            [ngClass]="{'form-error-border': position.dirty && position.invalid}"
+                                            class="form-control" [(ngModel)]="starter.position"
+                                            [required]="formrequired" #position="ngModel"
+                                            placeholder="Enter Position Name">
+                                        <div class="row">
+                                            <div class="col-sm-12 form-validate-error">
+                                                <span *ngIf="position.invalid && (position.touched || position.dirty)">
+                                                    Required field!
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <div class="form-section">
+                                        <h2>Confidential Disclosure of Criminal Convictions</h2>
+                                        <p>
+                                            As part of our recruitment process and in accordance with the Rehabilitation
+                                            of
+                                            Offenders Act 1974,
+                                            we ask all applicants to disclose whether they have any unspent criminal
+                                            convictions. This helps us
+                                            to assess your suitability for the position, while ensuring that we comply
+                                            with
+                                            relevant legislation.
+                                        </p>
+                                        <p>
+                                            You are only required to disclose unspent criminal convictions. An unspent
+                                            conviction is one that has
+                                            not yet been "spent" because a specific rehabilitation period has not passed
+                                            since the conviction was
+                                            handed
+                                            down.
+                                            If you are unsure, you can find guidance at:
+                                            <a href="https://www.gov.uk/tell-employer-or-college-about-criminal-record/check-your-conviction-caution"
+                                                target="_blank">
+                                                www.gov.uk/check-your-conviction-caution
+                                            </a>
+                                        </p>
+
+                                        <div class="card" style="border-radius: 10px;">
+                                            <div class="card-header trans-bg text-center">
+                                                <strong style="color: #971826;">
+                                                    <div class="form-group checkbox-group required">
+                                                        <label class="control-label">Do you have any unspent criminal
+                                                            convictions?</label>
+                                                        <label>
+                                                            <input type="radio" name="hasConvictions" value="Yes"
+                                                                [(ngModel)]="starter.hasConvictions"
+                                                                (change)="onConvictionChange('Yes')"> YES
+                                                        </label>
+                                                        <label>
+                                                            <input type="radio" name="hasConvictions" value="No"
+                                                                [(ngModel)]="starter.hasConvictions"
+                                                                (change)="onConvictionChange('No')"> NO
+                                                        </label>
+                                                    </div>
+                                                </strong>
+                                                <div class="btn-group declaration" role="group"
+                                                    aria-label="Button group with nested dropdown">
+                                                    <p>If you have answered “YES”, please provide the following details
+                                                        for each unspent conviction:</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="card-body">
+
+
+                                                <!-- Conditional Fields -->
+                                                <div *ngIf="starter.hasConvictions === 'Yes'" style="margin-top: 20px;">
+
+                                                    <div *ngFor="let offence of starter.offences; let i = index">
+                                                        <div
+                                                            class="d-flex flex-row align-items-center justify-content-between">
+                                                            <div style="width: 90%;">
+                                                                <div class="form-group required">
+                                                                    <label class="control-label">Nature of
+                                                                        Offence</label>
+                                                                    <textarea type="text" name="nature{{ i }}"
+                                                                        [(ngModel)]="starter.offences[i].nature"
+                                                                        class="form-control textarea"
+                                                                        required></textarea>
+                                                                </div>
+
+                                                                <div class="form-group required">
+                                                                    <label class="control-label">Date of
+                                                                        Conviction</label>
+
+                                                                    <input type="text" name="date{{ i }}"
+                                                                        class="form-control" bsDatepicker
+                                                                        placement="top" placeholder="DD/MM/YYYY"
+                                                                        [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers: false }"
+                                                                        [(ngModel)]="starter.offences[i].date"
+                                                                        (ngModelChange)="convertToTimestamp(i)"
+                                                                        required>
+                                                                </div>
+
+                                                            </div>
+
+                                                            <button type="button"
+                                                                class="btn btn-danger ui-gl-btn danger-border"
+                                                                (click)="removeOffence(i)"
+                                                                *ngIf="starter.offences.length > 1">
+                                                                <i class="icon-trash icon-s-style"></i>
+                                                            </button>
+                                                        </div>
+
+                                                        <hr>
+                                                    </div>
+
+                                                    <div class="w-100 d-flex justify-content-end">
+                                                        <button type="button"
+                                                            class="btn btn-danger ui-gl-btn danger-border"
+                                                            (click)="addOffence()">Add Offence</button>
+                                                    </div>
+
+                                                </div>
+                                                <hr>
+
+                                                <h2>Declaration</h2>
+
+                                                <div class="form-section declaration">
+                                                    <p>
+                                                        By signing below, you confirm that the information you have
+                                                        provided
+                                                        in this
+                                                        form is accurate and
+                                                        complete
+                                                        to the best of your knowledge. You understand that any false or
+                                                        misleading
+                                                        information may result in
+                                                        your
+                                                        disqualification from the recruitment process or termination of
+                                                        employment if
+                                                        discovered later.
+                                                    </p>
+
+
+
+
+                                                    <div class="signature-group form-group required">
+                                                        <div>
+                                                            <label class="control-label">Signature of Applicant</label>
+                                                            <button class="btn btn-pill btn-small btn-outline-primary"
+                                                                *ngIf="!starter.signUrl; else addSign"
+                                                                (click)="onSignPad()" type="button"> Add signature
+                                                                <i class="fa fa-plus fa-lg"></i>
+                                                            </button>
+
+                                                            <ng-template #addSign>
+                                                                <div class="sign-pad"
+                                                                    *ngIf="starter.signUrl != undefined">
+                                                                    <img [src]="starter.signUrl" alt="inducion sign"
+                                                                        height="70px;">
+                                                                </div>
+                                                            </ng-template>
+                                                        </div>
+                                                        <div *ngIf="starter.signUrl">
+                                                            <label class="control-label">Date</label>
+                                                            <div class="form-control">{{starter.signedDt | date:
+                                                                'dd/MM/yyyy'}}</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row" *ngIf="!starter.signUrl">
+                                                        <div class="col-sm-12 form-validate-error">
+                                                            <span>
+                                                                Required signature to proceed!
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-section">
+                                                    <p>
+                                                        We want to stress that having a criminal conviction will not
+                                                        automatically
+                                                        exclude you from
+                                                        consideration
+                                                        for employment. We will assess each case based on the nature of
+                                                        the
+                                                        offence, how
+                                                        long ago it occurred,
+                                                        and
+                                                        the relevance to the role applied for. Any information disclosed
+                                                        will be kept
+                                                        confidential and used
+                                                        solely
+                                                        for the purposes of assessing your application.
+                                                    </p>
+                                                    <p>
+                                                        If you are unsure about your rights or responsibilities
+                                                        concerning
+                                                        criminal
+                                                        conviction disclosure,
+                                                        please
+                                                        feel free to contact us for further clarification. We are
+                                                        committed
+                                                        to ensuring
+                                                        that this process is
+                                                        conducted
+                                                        fairly and transparently.
+                                                    </p>
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-6 col-sm-6 col-md-6 col-xl mb-3 text-right" style="padding-top: 1rem;">
+                                    <button class="btn btn-danger ui-gl-btn danger-border" type="submit">
+                                        Save <span>
+                                            <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                                        </span>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="print">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card" style="border-radius: 10px;">
+                <div class="card-header trans-bg text-center">
+                    <strong style="color: #971826;">
+                        CRIMINAL CONVICTIONS DISCLOSURE FORM
+                    </strong>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group required">
+                                <label class="control-label" for="applicantName">Applicant Name</label>
+                                <input type="text" class="form-control" id="applicantName" name="applicantName"
+                                    [ngClass]="{'form-error-border': applicantName.dirty && applicantName.invalid}"
+                                    class="form-control" [(ngModel)]="starter.applicantName" [required]="formrequired"
+                                    #applicantName="ngModel" placeholder="Enter Applicant Name">
+                                <div class="row">
+                                    <div class="col-sm-12 form-validate-error">
+                                        <span
+                                            *ngIf="applicantName.invalid && (applicantName.touched || applicantName.dirty)">
+                                            Required field!
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group required">
+                                <label class="control-label" for="position">Position Applied For</label>
+                                <input type="text" class="form-control" id="position" name="position"
+                                    [ngClass]="{'form-error-border': position.dirty && position.invalid}"
+                                    class="form-control" [(ngModel)]="starter.position" [required]="formrequired"
+                                    #position="ngModel" placeholder="Enter Position Name">
+                                <div class="row">
+                                    <div class="col-sm-12 form-validate-error">
+                                        <span *ngIf="position.invalid && (position.touched || position.dirty)">
+                                            Required field!
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <div class="form-section">
+                                <h2>Confidential Disclosure of Criminal Convictions</h2>
+                                <p>
+                                    As part of our recruitment process and in accordance with the Rehabilitation
+                                    of
+                                    Offenders Act 1974,
+                                    we ask all applicants to disclose whether they have any unspent criminal
+                                    convictions. This helps us
+                                    to assess your suitability for the position, while ensuring that we comply
+                                    with
+                                    relevant legislation.
+                                </p>
+                                <p>
+                                    You are only required to disclose unspent criminal convictions. An unspent
+                                    conviction is one that has
+                                    not yet been "spent" because a specific rehabilitation period has not passed
+                                    since the conviction was
+                                    handed
+                                    down.
+                                    If you are unsure, you can find guidance at:
+                                    <a href="https://www.gov.uk/tell-employer-or-college-about-criminal-record/check-your-conviction-caution"
+                                        target="_blank">
+                                        www.gov.uk/check-your-conviction-caution
+                                    </a>
+                                </p>
+
+                                <div class="card" style="border-radius: 10px;">
+                                    <div class="card-header trans-bg text-center">
+                                        <strong style="color: #971826;">
+                                            <div class="form-group checkbox-group required">
+                                                <label class="control-label">Do you have any unspent criminal
+                                                    convictions?</label>
+                                                <label>
+                                                    <input type="radio" name="hasConvictions" value="Yes"
+                                                        [(ngModel)]="starter.hasConvictions"
+                                                        (change)="onConvictionChange('Yes')"> YES
+                                                </label>
+                                                <label>
+                                                    <input type="radio" name="hasConvictions" value="No"
+                                                        [(ngModel)]="starter.hasConvictions"
+                                                        (change)="onConvictionChange('No')"> NO
+                                                </label>
+                                            </div>
+                                        </strong>
+                                        <div class="btn-group declaration" role="group"
+                                            aria-label="Button group with nested dropdown">
+                                            <p>If you have answered “YES”, please provide the following details
+                                                for each unspent conviction:</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body">
+
+
+                                        <!-- Conditional Fields -->
+                                        <div *ngIf="starter.hasConvictions === 'Yes'" style="margin-top: 20px;">
+
+                                            <div *ngFor="let offence of starter.offences; let i = index">
+                                                <div class="d-flex flex-row align-items-center justify-content-between">
+                                                    <div style="width: 100%;">
+                                                        <div class="form-group required">
+                                                            <label class="control-label">Nature of
+                                                                Offence</label>
+                                                            <textarea type="text" name="nature{{ i }}"
+                                                                [(ngModel)]="starter.offences[i].nature"
+                                                                class="form-control textarea" required></textarea>
+                                                        </div>
+
+                                                        <div class="form-group required">
+                                                            <label class="control-label">Date of
+                                                                Conviction</label>
+
+                                                            <input type="text" name="date{{ i }}" class="form-control"
+                                                                bsDatepicker placement="top" placeholder="DD/MM/YYYY"
+                                                                [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers: false }"
+                                                                [(ngModel)]="starter.offences[i].date"
+                                                                (ngModelChange)="convertToTimestamp(i)" required>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                        <hr>
+
+                                        <h2>Declaration</h2>
+
+                                        <div class="form-section declaration">
+                                            <p>
+                                                By signing below, you confirm that the information you have
+                                                provided
+                                                in this
+                                                form is accurate and
+                                                complete
+                                                to the best of your knowledge. You understand that any false or
+                                                misleading
+                                                information may result in
+                                                your
+                                                disqualification from the recruitment process or termination of
+                                                employment if
+                                                discovered later.
+                                            </p>
+
+
+
+
+                                            <div class="signature-group form-group required">
+                                                <div>
+                                                    <label class="control-label">Signature of Applicant</label>
+                                                    <button class="btn btn-pill btn-small btn-outline-primary"
+                                                        *ngIf="!starter.signUrl; else addSign" (click)="onSignPad()"
+                                                        type="button"> Add signature
+                                                        <i class="fa fa-plus fa-lg"></i>
+                                                    </button>
+
+                                                    <ng-template #addSign>
+                                                        <div class="sign-pad" *ngIf="starter.signUrl != undefined">
+                                                            <img [src]="starter.signUrl" alt="inducion sign"
+                                                                height="70px;">
+                                                        </div>
+                                                    </ng-template>
+                                                </div>
+                                                <div *ngIf="starter.signUrl">
+                                                    <label class="control-label">Date</label>
+                                                    <div class="form-control">{{starter.signedDt | date:
+                                                        'dd/MM/yyyy'}}</div>
+                                                </div>
+                                            </div>
+                                            <div class="row" *ngIf="!starter.signUrl">
+                                                <div class="col-sm-12 form-validate-error">
+                                                    <span>
+                                                        Required signature to proceed!
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-section">
+                                            <p>
+                                                We want to stress that having a criminal conviction will not
+                                                automatically
+                                                exclude you from
+                                                consideration
+                                                for employment. We will assess each case based on the nature of
+                                                the
+                                                offence, how
+                                                long ago it occurred,
+                                                and
+                                                the relevance to the role applied for. Any information disclosed
+                                                will be kept
+                                                confidential and used
+                                                solely
+                                                for the purposes of assessing your application.
+                                            </p>
+                                            <p>
+                                                If you are unsure about your rights or responsibilities
+                                                concerning
+                                                criminal
+                                                conviction disclosure,
+                                                please
+                                                feel free to contact us for further clarification. We are
+                                                committed
+                                                to ensuring
+                                                that this process is
+                                                conducted
+                                                fairly and transparently.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">WORKING TIME 48 HOUR WORKING WEEK  WAIVER</strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+              <label  >
+                I confirm that the statutory maximum average working time of 48 a
+                week shall not apply to my employment with Marlborough Highways Limited.
+                <br/>
+                <br/>
+                I have therefore exercised my right under the Working Time Regulations 1998
+                to opt out of the provisions and therefore I agree that my average working time may
+                therefore exceed 48 hours a week.
+                <br/>
+                <br/>
+                This Agreement shall apply with effect from the commencement of my contract.
+                It can be terminated by you giving 3 months’ notice in writing to the Employer at any time.
+              </label>
+              <br/>
+              <br/>
+              <div class="custom-control custom-checkbox" >
+                <input type="checkbox"
+                  class="custom-control-input"
+                  id="workAgreement1"
+                  name="workAgreement1"
+                  [required]="formrequired"
+                  #workAgreement1="ngModel"
+                  [(ngModel)]="starter.workAgreement1">
+                <label class="custom-control-label text-b-check" for="workAgreement1">
+                  I have seen and understood the Agreement
+                </label>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="workAgreement1.invalid && (workAgreement1.touched || workAgreement1.dirty)">
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label" for="agreeSignUrl">
+                    Employee Signature
+                  </label>
+                  <div class="col-md-7">
+                    <button class="btn btn-pill btn-small btn-outline-primary"
+                      *ngIf="!starter.agreeSignUrl; else addSign"
+                      (click)="onSignPad()" type="button"> Add signature
+                      <i class="fa fa-plus fa-lg"></i>
+                    </button>
+
+                    <ng-template #addSign>
+                      <div class="sign-pad" *ngIf="starter.agreeSignUrl != undefined">
+                        <img [src]="starter.agreeSignUrl"
+                        alt="inducion sign" height="70px;" >
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+                <div class="row" *ngIf="!starter.agreeSignUrl && extraValidate == false">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required signature to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="col-6 col-sm-4 col-md-6 col-xl mb-3 text-right"
+              style="padding-top: 1rem;">
+               <button class="btn btn-danger ui-gl-btn danger-border"
+                 type="submit">
+                   Save <span>
+                   <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                 </span>
+               </button>
+             </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="print" >
+  <div class="row" >
+    <div class="col-md-12">
+    <div class="card" style="border-radius: 10px;">
+      <div class="card-header trans-bg text-center">
+        <strong> <span style="color: #971826">WORKING TIME 48 HOUR WORKING WEEK WAIVER </span></strong>
+      </div>      
+      <div class="card-body" style="height:320mm;">
+        <label  >
+          I confirm that the statutory maximum average working time of 48 a
+          week shall not apply to my employment with Marlborough Highways Limited.
+          <br/>
+          <br/>
+          I have therefore exercised my right under the Working Time Regulations 1998
+          to opt out of the provisions and therefore I agree that my average working time may
+          therefore exceed 48 hours a week.
+          <br/>
+          <br/>
+          This Agreement shall apply with effect from the commencement of my contract.
+          It can be terminated by you giving 3 months’ notice in writing to the Employer at any time.
+        </label>
+        <br/>
+        <br/>
+        <div class="custom-control custom-checkbox" >
+          <input type="checkbox"
+            class="custom-control-input"
+            [(ngModel)]="starter.workAgreement1">
+          <label class="custom-control-label text-b-check" for="workAgreement1">
+            I have seen and understood the Agreement
+          </label>
+        </div> <br>
+          <div class="form-group required">
+            <div class="row">
+              <label class="col-md-5 col-form-label control-label"
+                for="pformSignUrl">Employee Signature</label>
+              <div class="col-md-7">
+                <div class="sign-pad" >
+                  <img [src]="starter.agreeSignUrl"
+                  alt="inducion sign" height="70px;" >
+                </div>
+              </div>
+            </div>
+          </div>  
+    </div>
+  </div>
+  </div>
+   
+ </div>
+</div>

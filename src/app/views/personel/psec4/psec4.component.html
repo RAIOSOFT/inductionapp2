@@ -1,0 +1,181 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong> <span style="color: #971826">NEXT OF KIN DETAILS</span></strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSave(kinform)" #kinform="ngForm" autocomplete="off">
+
+              <div class="form-group required">
+                <label class="control-label" for="kinName">Next of Kin</label>
+                <input type="text"
+                  class="form-control"
+                  id="kinName"
+                  name="kinName"
+                  class="form-control"
+                  [(ngModel)]="starter.kinName"
+                  [required]="formrequired"
+                  #kinName="ngModel"
+                  [ngClass]="{'form-error-border': kinName.dirty && kinName.invalid}"
+                  placeholder="Enter next of kin">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="kinName.invalid && (kinName.touched || kinName.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="relation">Relationship</label>
+                <input type="text"
+                  class="form-control"
+                  id="relation"
+                  name="relation"
+                  class="form-control"
+                  [(ngModel)]="starter.relation"
+                  [required]="formrequired"
+                  [ngClass]="{'form-error-border':relation.dirty && relation.invalid}"
+                  #relation="ngModel"
+                  placeholder="Enter relation">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="relation.invalid && (relation.touched || relation.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="Surname">Contact Number</label>
+                <input type="text"
+                  class="form-control"
+                  id="kincontactno"
+                  name="kincontactno"
+                  class="form-control"
+                  [(ngModel)]="starter.kincontactno"
+                  [required]="formrequired"
+                  [ngClass]="{'form-error-border':kincontactno.dirty && kincontactno.invalid}"
+                  #kincontactno="ngModel"
+                  placeholder="Emergency contact no">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="kincontactno.invalid && (kincontactno.touched || kincontactno.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <div class="form-group">
+                <div class="custom-control custom-checkbox">
+                  <input type="checkbox"
+                    class="custom-control-input"
+                    id="kinConsent"
+                    name="kinConsent"
+                    [required]="formrequired"
+                    #kinConsent="ngModel"
+                    [(ngModel)]="starter.kinConsent">
+                  <label class="custom-control-label text-b-check" for="kinConsent">
+                    *By filling in the form, you confirm that the next of kin is made aware that their details are passed to
+                    the employer and will be kept for the duration of the employment. It is recommeded to pass the office contact
+                    number <a class="text-info">Tel: 02077392976</a> to your Next to Kin.
+                  </label>
+                </div>
+                <div class="row" *ngIf="kinConsent.invalid && (kinConsent.touched || kinConsent.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required tick to consent option to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- <div class="custom-control custom-checkbox">
+                <input type="checkbox"
+                  class="custom-control-input"
+                  id="kinconsent"
+                  name="kinconsent"
+                  [required]="formrequired"
+                  #kinconsent="ngModel"
+                  [(ngModel)]="starter.kinconsent">
+                <label class="custom-control-label text-b-check" for="kinconsent"
+                 [ngClass]="{'form-error-concent':kinconsent.dirty && kinconsent.invalid}">
+                  *By filling in the form, you confirm that the next of kin is made aware that their details are passed to
+                  the employer and will be kept for the duration of the employment. It is recommeded to pass the office contact
+                  number <a class="text-info">Tel: {{starter.kincontactno}}</a> to your Next to Kin.
+                </label>
+              </div> <br> -->
+
+
+              <div class="col-6 col-sm-6 col-md-6 col-xl mb-3 text-right"
+               style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border"
+                  type="submit">
+                    Save <span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div><!--/.col-->
+    </div><!--/.row-->
+  </div>
+</div>
+
+
+<!-- print  -->
+
+<div class="print" >
+  <div class="row" >
+    <div class="col-md-12">
+    <div class="card" style="border-radius: 10px;">
+      <div class="card-header trans-bg text-center">
+        <strong> <span style="color: #971826">NEXT OF KIN DETAILS</span></strong>
+      </div>      
+      <div class="card-body" style="height:320mm;">
+          <div class="form-group required" >
+            <label class="control-label" >Next of Kin</label>
+            <div class="form-control"  >{{starter.kinName}}</div>
+          </div>
+
+          <div class="form-group required buttonIn"> 
+            <label class="control-label" >Relationship</label>
+            <div class="form-control"  >{{starter.relation}}</div>
+          </div>
+          
+          <div class="form-group required buttonIn" >
+            <label class="control-label"  >Contact Number</label>
+            <div class="form-control"  >{{starter.kincontactno}}</div>
+          </div>
+          <div class="custom-control custom-checkbox" >
+            <input type="checkbox"
+              class="custom-control-input"
+              [(ngModel)]="starter.kinConsent">
+            <label class="custom-control-label text-b-check" for="kinconsent">
+              *By filling in the form, you confirm that the next of kin is made aware that their details are passed to
+              the employer and will be kept for the duration of the employment. It is recommeded to pass the office contact
+              number <a class="text-info">Tel: 02077392976</a> to your Next to Kin.
+            </label>
+          </div>
+    </div>
+  </div>
+  </div>
+   
+ </div>
+</div>

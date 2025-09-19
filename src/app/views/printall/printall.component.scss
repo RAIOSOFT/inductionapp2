@@ -1,0 +1,43 @@
+.noprint {
+  display: none;
+}
+
+.print {
+  display: none;
+}
+
+.display {
+  display: block;
+}
+
+@media print {
+  body {
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .noprint {
+    display: none !important;
+  }
+
+  .print {
+    display: block;
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .display {
+    display: none !important;
+  }
+
+  .card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}

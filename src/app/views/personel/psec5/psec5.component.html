@@ -1,0 +1,628 @@
+
+<ng-container *ngIf="!newoppertunityform">
+  <div class="container noprint">
+    <div class="animated fadeIn">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card" style="border-radius: 10px;">
+            <div class="card-header trans-bg text-center">
+              <strong> <span style="color: #971826">Equal Opportunities Monitoring</span></strong>
+              <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+                <a class="btn" (click)="printPage()" >
+                  <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                  <span style="font-size: 16px;padding-left: 5px;">Print</span>
+                </a>
+              </div>
+
+              <br>
+              <div class="text-left">
+                <p><small>We want to meet the aims and commitments set out in our equality policy. This includes not discriminating under the Equality Act 2010, and building an accurate picture of the make-up of the workforce in encouraging equality and diversity.</small></p>
+                <p><small>The organisation needs your help and co-operation to enable it to do this but filling in this form is voluntary.</small></p>
+
+              </div>
+            </div>
+
+            <div class          ="card-body">
+              <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+                <div class="form-group required">
+                  <label class="control-label" for="gender">Gender</label>
+                  <select id="gender"
+                    name="gender"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': gender.dirty && gender.invalid,
+                    'selector-holder': !starter.gender}"
+                    [(ngModel)]="starter.gender"
+                    [required]="formrequired"
+                    #gender="ngModel">
+                    <option *ngIf="!starter.gender" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Intersex">Intersex</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+
+                  </select>
+                                    <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="gender.invalid && (gender.touched || gender.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required" *ngIf="starter.gender === 'Other'" >
+                  <label class="control-label" for="otherGenderDetails">
+                    If you prefer to use your own term, please specify here
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="otherGenderDetails"
+                    name="otherGenderDetails"
+                    [ngClass]="{'form-error-border': otherGenderDetails.dirty && otherGenderDetails.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.otherGenderDetails"
+                    #otherGenderDetails="ngModel"
+                    placeholder="">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="otherGenderDetails.invalid && (otherGenderDetails.touched || otherGenderDetails.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required">
+                  <label class="control-label" for="martialStatus">Martial Status</label>
+                  <select id="martialStatus"
+                    name="martialStatus"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': martialStatus.dirty && martialStatus.invalid,
+                    'selector-holder': !starter.martialStatus}"
+                    [(ngModel)]="starter.martialStatus"
+                    [required]="formrequired"
+                    #martialStatus="ngModel">
+                    <option *ngIf="!starter.martialStatus" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="Married">Married</option>
+                    <option value="civil partnership">Civil partnership</option>
+                    <option value="Single">Single</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="martialStatus.invalid && (martialStatus.touched || martialStatus.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="form-group required" *ngIf="starter.martialStatus === 'Other'" >
+                  <label class="control-label" for="otherMartialStatus">
+                    If you prefer to use your own term, please specify here
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="otherMartialStatus"
+                    name="otherMartialStatus"
+                    [ngClass]="{'form-error-border': otherMartialStatus.dirty && otherMartialStatus.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.otherMartialStatus"
+                    #otherMartialStatus="ngModel"
+                    placeholder="">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="otherMartialStatus.invalid && (otherMartialStatus.touched || otherMartialStatus.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required">
+                  <label class="control-label" for="age">Age</label>
+                  <select id="age"
+                    name="age"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': age.dirty && age.invalid,
+                    'selector-holder': !starter.age}"
+                    [(ngModel)]="starter.age"
+                    [required]="formrequired"
+                    #age="ngModel">
+                    <option *ngIf="!starter.age" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="16-24">16-24</option>
+                    <option value="25-29">25-29</option>
+                    <option value="30-34">30-34</option>
+                    <option value="35-39">35-39</option>
+                    <option value="40-44">40-44</option>
+                    <option value="45-49">45-49</option>
+                    <option value="50-54">50-54</option>
+                    <option value="55-59">55-59</option>
+                    <option value="60-64">60-64</option>
+                    <option value="65+">65+</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="age.invalid && (age.touched || age.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required" *ngIf="starter.age === 'Other'" >
+                  <label class="control-label" for="otherage">
+                    If you prefer to use your own term, please specify here
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="otherage"
+                    name="otherage"
+                    [ngClass]="{'form-error-border': otherage.dirty && otherage.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.otherage"
+                    #otherage="ngModel"
+                    placeholder="">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="otherage.invalid && (otherage.touched || otherage.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required">
+                  <label class="control-label" for="ethnicity">What is your ethnicity?</label>
+                  <select id="ethnicity"
+                    name="ethnicity"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': ethnicity.dirty && ethnicity.invalid,
+                    'selector-holder': !starter.ethnicity}"
+                    [(ngModel)]="starter.ethnicity"
+                    [required]="formrequired"
+                    #ethnicity="ngModel"
+                    (ngModelChange)="onChangeEthnicity($event)">
+                    <option *ngIf="!starter.ethnicity" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="White">White</option>
+                    <option value="Mixed/multiple ethnic groups">Mixed/multiple ethnic groups</option>
+                    <option value="Asian/Asian British">Asian/Asian British</option>
+                    <option value="Black/ African/ Caribbean/ Black British">Black/ African/ Caribbean/ Black British</option>
+                    <option value="Other ethnic group">Other ethnic group</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="ethnicity.invalid && (ethnicity.touched || ethnicity.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <ng-container *ngIf="starter.ethnicity" >
+                  <div class="form-group required">
+                    <label class="control-label" for="ethnicityDetail">Ethnicity Details</label>
+                    <select id="ethnicityDetail"
+                      name="ethnicityDetail"
+                      class="form-control"
+                      [ngClass]="{'form-error-border': ethnicityDetail.dirty && ethnicityDetail.invalid,
+                      'selector-holder': !starter.ethnicityDetail}"
+                      [(ngModel)]="starter.ethnicityDetail"
+                      [required]="formrequired"
+                      #ethnicityDetail="ngModel"
+                      (ngModelChange)="onChangeOtherEthnicity($event)">
+                      <option *ngIf="!starter.ethnicityDetail" [ngValue]="null" disabled  selected>Select any option</option>
+                      <option *ngFor="let option of ethnicityType" [value]="option.type">{{option.type}}</option>
+                      <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                    <div class="row">
+                      <div class="col-sm-12 form-validate-error">
+                        <span *ngIf="ethnicityDetail.invalid && (ethnicityDetail.touched || ethnicityDetail.dirty)">
+                          Required field!
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group required" *ngIf="starter.ethnicityDetail === 'Other'" >
+                    <label class="control-label" for="otherEthnicityDetails">
+                      {{otherEthnicityLabel}}
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="otherEthnicityDetails"
+                      name="otherEthnicityDetails"
+                      [ngClass]="{'form-error-border': otherEthnicityDetails.dirty && otherEthnicityDetails.invalid}"
+                      class="form-control"
+                      [(ngModel)]="starter.otherEthnicityDetails"
+                      #otherEthnicityDetails="ngModel"
+                      placeholder="Enter Ethnicity details">
+                    <div class="row">
+                      <div class="col-sm-12 form-validate-error">
+                        <span *ngIf="otherEthnicityDetails.invalid && (otherEthnicityDetails.touched || otherEthnicityDetails.dirty)">
+                          Required field!
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <div class="form-group required">
+                  <label class="control-label" for="isAnyhealthDisability">Do you consider yourself to have a disability or health condition?</label>
+                  <select id="isAnyhealthDisability"
+                    name="isAnyhealthDisability"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': isAnyhealthDisability.dirty && isAnyhealthDisability.invalid,
+                    'selector-holder': !starter.isAnyhealthDisability}"
+                    [(ngModel)]="starter.isAnyhealthDisability"
+                    [required]="formrequired"
+                    #isAnyhealthDisability="ngModel">
+                    <option *ngIf="!starter.isAnyhealthDisability" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="Yes">Yes </option>
+                    <option value="No">No</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="isAnyhealthDisability.invalid && (isAnyhealthDisability.touched || isAnyhealthDisability.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required" *ngIf="starter.isAnyhealthDisability === 'Yes'">
+                  <label class="control-label" for="healthissueDetails">
+                    What is the effect or impact of your disability or health condition on your ability to give your best at work? Please write in here:
+                  </label>
+                  <textarea
+                    type="text"
+                    style="min-height: 120px;"
+                    class="form-control"
+                    id="healthissueDetails"
+                    name="healthissueDetails"
+                    [ngClass]="{'form-error-border': healthissueDetails.dirty && healthissueDetails.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.healthissueDetails"
+                    [required]="formrequired"
+                    #healthissueDetails="ngModel"
+                    placeholder="Enter comments">
+                  </textarea>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="healthissueDetails.invalid && (healthissueDetails.touched || healthissueDetails.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required">
+                  <label class="control-label" for="sexualOrientation">What is your sexual orientation?</label>
+                  <select id="sexualOrientation"
+                    name="sexualOrientation"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': sexualOrientation.dirty && sexualOrientation.invalid,
+                    'selector-holder': !starter.sexualOrientation}"
+                    [(ngModel)]="starter.sexualOrientation"
+                    [required]="formrequired"
+                    #sexualOrientation="ngModel">
+                    <option *ngIf="!starter.sexualOrientation" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="Heterosexual">Heterosexual</option>
+                    <option value="Gay">Gay</option>
+                    <option value="Lesbian">Lesbian</option>
+                    <option value="Bisexual">Bisexual</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="sexualOrientation.invalid && (sexualOrientation.touched || sexualOrientation.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required" *ngIf="starter.sexualOrientation === 'Other'" >
+                  <label class="control-label" for="otherSexualOrientation">
+                    If you prefer to use your own term, please specify here
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="otherSexualOrientation"
+                    name="otherSexualOrientation"
+                    [ngClass]="{'form-error-border': otherSexualOrientation.dirty && otherSexualOrientation.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.otherSexualOrientation"
+                    #otherSexualOrientation="ngModel"
+                    placeholder="">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="otherSexualOrientation.invalid && (otherSexualOrientation.touched || otherSexualOrientation.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+
+
+                <div class="form-group required">
+                  <label class="control-label" for="religion">What is your religion or belief?</label>
+                  <select id="religion"
+                    name="religion"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': religion.dirty && religion.invalid,
+                    'selector-holder': !starter.religion}"
+                    [(ngModel)]="starter.religion"
+                    [required]="formrequired"
+                    #religion="ngModel">
+                    <option *ngIf="!starter.religion" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="No religion or belief">No religion or belief</option>
+                    <option value="Buddhist">Buddhist</option>
+                    <option value="Christian">Christian</option>
+                    <option value="Hindu">Hindu</option>
+                    <option value="Jewish">Jewish</option>
+                    <option value="Muslim">Muslim</option>
+                    <option value="Sikh">Sikh</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="religion.invalid && (religion.touched || religion.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required" *ngIf="starter.religion === 'Other'" >
+                  <label class="control-label" for="otherReligionDetails">
+                    If other religion or belief, please State
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="otherReligionDetails"
+                    name="otherReligionDetails"
+                    [ngClass]="{'form-error-border': otherReligionDetails.dirty && otherReligionDetails.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.otherReligionDetails"
+                    #otherReligionDetails="ngModel"
+                    placeholder="">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="otherReligionDetails.invalid && (otherReligionDetails.touched || otherReligionDetails.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required">
+                  <label class="control-label" for="isResponsibilities">Do you have caring responsibilities? If yes, please tick all that apply</label>
+                  <select id="isResponsibilities"
+                    name="isResponsibilities"
+                    class="form-control"
+                    [ngClass]="{'form-error-border': isResponsibilities.dirty && isResponsibilities.invalid,
+                    'selector-holder': !starter.isResponsibilities}"
+                    [(ngModel)]="starter.isResponsibilities"
+                    [required]="formrequired"
+                    #isResponsibilities="ngModel">
+                    <option *ngIf="!starter.isResponsibilities" [ngValue]="undefined" disabled  selected>Select any option</option>
+                    <option value="None">None</option>
+                    <option value="Primary carer of a child/children (under 18)">Primary carer of a child/children (under 18)</option>
+                    <option value="Primary carer of disabled child/children">Primary carer of disabled child/children</option>
+                    <option value="Primary carer of disabled adult (18 and over)">Primary carer of disabled adult (18 and over)</option>
+                    <option value="Primary carer of older person">Primary carer of older person</option>
+                    <option value="Secondary carer (another person carries out the main caring role)">Secondary carer (another person carries out the main caring role)</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="isResponsibilities.invalid && (isResponsibilities.touched || isResponsibilities.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group required" *ngIf="starter.isResponsibilities === 'Other'" >
+                  <label class="control-label" for="otherresponsibilities">
+                    If you prefer to use your own term, please specify here
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="otherresponsibilities"
+                    name="otherresponsibilities"
+                    [ngClass]="{'form-error-border': otherresponsibilities.dirty && otherresponsibilities.invalid}"
+                    class="form-control"
+                    [(ngModel)]="starter.otherresponsibilities"
+                    #otherresponsibilities="ngModel"
+                    placeholder="">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="otherresponsibilities.invalid && (otherresponsibilities.touched || otherresponsibilities.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <small style="color: #971826;font-size: 90%;">*The information in this form is for monitoring purposes only. If you believe you need a ‘reasonable adjustment’, then please discuss this with your manager.</small>
+
+                <div class="col-6 col-sm-6 col-md-6 col-xl mb-3 text-right"
+                 style="padding-top: 1rem;">
+                  <button class="btn btn-danger ui-gl-btn danger-border"
+                    type="submit">
+                      Save <span>
+                      <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                    </span>
+                  </button>
+                </div>
+
+
+              </form>
+            </div>
+          </div>
+        </div><!--/.col-->
+      </div><!--/.row-->
+    </div>
+  </div>
+
+  <!-- print  -->
+
+
+
+
+  <div class="print" style="margin-top: -20px">
+    <div class="row" >
+      <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">Equal Opportunities Monitoring</span></strong>
+          <br>
+            <div class="text-left">
+              <p><small>We want to meet the aims and commitments set out in our equality policy. This includes not discriminating under the Equality Act 2010, and building an accurate picture of the make-up of the workforce in encouraging equality and diversity.</small></p>
+              <p><small>The organisation needs your help and co-operation to enable it to do this but filling in this form is voluntary.</small></p>
+
+            </div>
+        </div>
+        <div class="card-body" style="height:320mm;;">
+          <div class="form-group required">
+            <label class="control-label" for="gender">Gender</label>
+            <div class="form-control"  >{{starter.gender}}</div>
+          </div>
+          <div class="form-group required" *ngIf="starter.gender === 'Other'" >
+            <label class="control-label" for="otherEthnicityDetails">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-c      ontrol"  >{{starter.otherGenderDetails}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="martialStatus">Martial Status</label>
+            <div class="form-control"  >{{starter.martialStatus}}</div>
+          </div>
+
+          <div class="form-group required" *ngIf="starter.martialStatus === 'Other'" >
+            <label class="control-label" for="otherEthnicityDetails">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-control"  >{{starter.otherMartialStatus}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="age">Age</label>
+            <div class="form-control"  >{{starter.age}}</div>
+          </div>
+
+          <div class="form-group required" *ngIf="starter.age === 'Other'" >
+            <label class="control-label" for="otherEthnicityDetails">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-control"  >{{starter.otherage}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="ethnicity">What is your ethnicity?</label>
+            <div class="form-control"  >{{starter.ethnicity}}</div>
+          </div>
+          <ng-container *ngIf="starter.ethnicity" >
+            <div class="form-group required">
+              <label class="control-label" for="ethnicityDetail">Ethnicity Details</label>
+              <div class="form-control"  >{{starter.ethnicityDetail}}</div>
+            </div>
+
+            <div class="form-group required" *ngIf="starter.ethnicityDetail === 'Other'" >
+              <label class="control-label" for="otherEthnicityDetails">
+                {{otherEthnicityLabel}}
+              </label>
+              <div class="form-control"  >{{starter.otherEthnicityDetails}}</div>
+            </div>
+          </ng-container>
+             <div class="form-group required" >
+               <label class="control-label" >Do you consider yourself to have a disability or health condition?</label>
+               <div class="form-control"  >{{starter.isAnyhealthDisability}}</div>
+             </div>
+
+             <div class="form-group required buttonIn">
+               <label class="control-label" >What is the effect or impact of your disability or health condition on your ability to give your best at work? Please write in here:</label>
+               <textarea
+                   type="text"
+                   style="min-height: 120px;"
+                   class="form-control"
+                   class="form-control"
+                   [(ngModel)]="starter.healthissueDetails"
+                   >
+                 </textarea>
+             </div>
+
+             <div class="for m-group required">
+              <label class="control-la bel" for="sexualOrientation">What is your sexual orientation?</label>
+              <div class="form-control"  >{{starter.sexualOrientation}}</div>
+            </div>
+
+            <div class="form-group required" *ngIf="starter.sexualOrientation === 'Other'" >
+              <label class="control-label" for="otherSexualOrientation">
+                If you prefer to use your own term, please specify here
+              </label>
+              <div class="form-control"  >{{starter.otherSexualOrientation}}</div>
+            </div>
+
+
+
+            <div class="form-group required">
+              <label class="control-label" for="religion">What is your religion or belief?</label>
+              <div class="form-control"  >{{starter.religion}}</div>
+            </div>
+
+            <div class="form-group required" *ngIf="starter.religion === 'Other'" >
+              <label class="control-label" for="otherEthnicityDetails">
+                If other religion or belief, please State
+              </label>
+              <div class="form-control"  >{{starter.otherReligionDetails}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label" for="isResponsibilities">Do you have caring responsibilities? If yes, please tick all that apply</label>
+              <div class="form-control"  >{{starter.isResponsibilities}}</div>
+            </div>
+
+            <div class="form-group required" *ngIf="starter.isResponsibilities === 'Other'" >
+              <label class="control-label" for="otherEthnicityDetails">
+                If you prefer to use your own term, please specify here
+              </label>
+              <div class="form-control"  >{{starter.otherresponsibilities}}</div>
+            </div>
+
+
+             <small style="color: #971826;font-size: 90%;">*The information in this form is for monitoring purposes only. If you believe you need a ‘reasonable adjustment’, then please discuss this with your manager.</small>
+       </div>
+    </div>
+    </div>
+
+   </div>
+
+  </div>
+
+</ng-container>
+
+<ng-container *ngIf="newoppertunityform">
+  <app-equalopportunities-v2></app-equalopportunities-v2>
+</ng-container>

@@ -1,0 +1,58 @@
+
+@media (min-width: 1200px){
+  .container {
+    max-width: 610px !important;
+    // border: 1px solid #ddd !important;
+    // padding-top: 15px !important;
+  }
+}
+
+@media (min-width: 1400px){
+  .container {
+    // max-width: 1200px !important;
+    border: 1px solid #ddd !important;
+    padding-top: 15px !important;
+  }
+}
+
+.card-h-cus{
+  text-align: center;
+  padding: 5px
+};
+
+.ad-btn-submit{
+  background-color: #ea203a;
+  // border-radius: 1em;
+  color: #fff;
+}
+select{
+  height: 50px;
+  font-size: 14px;
+}
+
+.err-msg{
+  position: absolute;
+  right: 8%;
+  font-size: 12px;
+  padding-top: 8px;
+  color: red;
+}
+
+.c-hdr-icn{
+  font-size: 18px;
+  float: right;
+  line-height: 1.2;
+  border: 1px solid lightgrey;
+  padding: 5px;
+  cursor: pointer;
+  // -webkit-box-shadow: inset 1px 6px 12px lightgrey, inset -1px -10px 5px darkgrey, 1px 2px 1px black;
+  // -moz-box-shadow: inset 1px 6px 12px lightgrey, inset -1px -10px 5px darkgrey, 1px 2px 1px black;
+  // box-shadow: inset 1px 6px 12px lightgrey, inset -1px -10px 5px darkgrey, 1px 2px 1px black;
+  // background-color: lightgrey;
+  // color: white;
+  // text-shadow: 1px 1px 1px black;
+}
+
+.pl-0 {
+padding-left: 0 !important;
+}

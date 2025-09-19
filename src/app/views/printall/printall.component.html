@@ -1,0 +1,1663 @@
+<div class="container display">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="my-3 trans-bg text-center">
+            <strong> <span style="color: #971826">Print All Pages</span></strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" style="cursor: pointer;">
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+            <!-- <div style="font-size: 12px;
+            font-style: italic;color: #971826bd;
+            margin-top: 0.5rem;">*Fill in only if you are a Marlborough Direct staff
+            </div> <br> -->
+            <!-- <div class="text-left">
+              <small>Please provide your bank account details to be which salary is paid.</small>
+            </div> -->
+          </div>
+
+          <!-- <div class="card-body">
+    
+          </div> -->
+        </div>
+      </div><!--/.col-->
+    </div><!--/.row-->
+  </div>
+</div>
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">PERSONAL DETAILS</span></strong>
+        </div>
+        <div class="card-body">
+          <div class="form-group required">
+
+            <div class="form-group required buttonIn">
+              <label class="control-label">Employed by </label>
+              <div class="form-control">{{getEmployer (starter.employer)}}</div>
+            </div>
+
+            <div class="form-group required buttonIn">
+              <label class="control-label"> Line Manager / Supervisor </label>
+              <div class="form-control">{{subobj.supervisor}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label"> Title </label>
+              <div class="form-control">{{starter.title}}</div>
+            </div>
+
+            <div class="form-group required" *ngIf="starter.title === 'Other'">
+              <label class="control-label" for="otherEthnicityDetails">
+                If you prefer to use your own term, please specify here
+              </label>
+              <div class="form-control">{{starter.othertitledetails}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label">Surname</label>
+              <div class="form-control">{{starter.surname}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label">First Name</label>
+              <div class="form-control">{{starter.displayName}}</div>
+            </div>
+
+            <div class="form-group " *ngIf="starter.middlename">
+              <label class="control-label">Middle Name(s)</label>
+              <div class="form-control">{{starter.middlename}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label">Preferred Name</label>
+              <div class="form-control">{{starter.preferredname}}</div>
+            </div>
+            <small style="font-size: 85%;display: block;font-weight: 500;font-style: italic;">
+              The above names must be your legal names. It is a legal requirement by HMRC that we as your employer hold
+              the correct details as per your birth certificate,
+              Deed of name change or marriage certificate. As of the 1st April 2013 Employers will not be able to pay
+              staff without the required information on this form.
+            </small> <br>
+
+            <div class="form-group required">
+              <label class="control-label">Address</label>
+              <textarea class="form-control" style="min-height: 110px;" [(ngModel)]="starter.address">
+         </textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- page2 -->
+
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">PERSONAL DETAILS</span></strong>
+        </div>
+        <div class="card-body">
+
+          <div class="form-group required">
+            <label class="control-label"> Post Code </label>
+            <div class="form-control">{{starter.zipcode}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Contact number </label>
+            <div class="form-control">{{starter.contactNo}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Official Email Address (Quest login ID </label>
+            <div class="form-control">{{starter.email}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Personal email / Supervisor email </label>
+            <div class="form-control">{{starter.secondaryMail}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Date of Birth </label>
+            <div class="form-control">{{starter.dob | date: 'dd/MM/yyyy'}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> National Insurance No</label>
+            <div class="form-control">{{starter.insuranceno}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Driving licence No </label>
+            <div class="form-control">{{starter.drivinglicenceno}}</div>`
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Require company vehicle </label>
+            <div class="form-control">{{starter.companyvehicle}}</div>`
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- page3 -->
+
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">BANK DETAILS</span></strong>
+          <br>
+          <div class="text-left">
+            <small>Please provide your bank account details to be which salary is paid.</small>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="col-sm-7">
+              <div class="form-group required">
+                <label class="control-label"> Bank A/C Number</label>
+                <div class="form-control">{{starter.accountnumber}}</div>
+              </div>
+            </div>
+            <div class="col-sm-5">
+              <div class="form-group required">
+                <label class="control-label"> Sort code</label>
+                <div class="form-control">{{starter.sortcode}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-7">
+              <div class="form-group required">
+                <label class="control-label"> A/C Name </label>
+                <div class="form-control">{{starter.accountname}}</div>`
+              </div>
+            </div>
+            <div class="col-sm-5">
+              <div class="form-group required">
+                <label class="control-label"> Bank Name</label>
+                <div class="form-control">{{starter.bankname}}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- page3 -->
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">ENTITLEMENT FOR WORK IN UK</span></strong>
+          <br>
+          <div class="text-left">
+            <!-- <p><small>I D Procedures needed before taking on a New Employee. Select Yes if copy provided </small></p> -->
+            <p><small>Please bring your original documents on your first day at work and show your supervisor/Manager
+                for verification.</small></p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="form-group required">
+            <label class="control-label">Passport No</label>
+            <div class="form-control">{{starter.passportno}}</div>
+          </div>
+
+          <div class="form-group required buttonIn">
+            <label class="control-label">Nationality</label>
+            <div class="form-control">{{starter.nationality}}</div>
+          </div>
+
+          <div class="form-group required buttonIn" *ngFor="let item of starter.idprocedure1; let k = index">
+            <label class="control-label">{{item.qtn}}</label>
+            <div class="form-control">{{item.option}}</div>
+          </div>
+
+          <div class="form-group required buttonIn" *ngFor="let item of starter.idprocedure2; let k = index">
+            <label class="control-label">{{item.qtn}}</label>
+            <div class="form-control">{{item.option}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- page 4 -->
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">NEXT OF KIN DETAILS</span></strong>
+        </div>
+        <div class="card-body">
+          <div class="form-group required">
+            <label class="control-label">Next of Kin</label>
+            <div class="form-control">{{starter.kinName}}</div>
+          </div>
+
+          <div class="form-group required buttonIn">
+            <label class="control-label">Relationship</label>
+            <div class="form-control">{{starter.relation}}</div>
+          </div>
+
+          <div class="form-group required buttonIn">
+            <label class="control-label">Contact Number</label>
+            <div class="form-control">{{starter.kincontactno}}</div>
+          </div>
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.kinConsent">
+            <label class="custom-control-label text-b-check" for="kinconsent">
+              *By filling in the form, you confirm that the next of kin is made aware that their details are passed to
+              the employer and will be kept for the duration of the employment. It is recommeded to pass the office
+              contact
+              number <a class="text-info">Tel: 02077392976</a> to your Next to Kin.
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- page 5 -->
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">Equal Opportunities Monitoring</span></strong>
+          <br>
+          <div class="text-left">
+            <p><small>We want to meet the aims and commitments set out in our equality policy. This includes not
+                discriminating under the Equality Act 2010, and building an accurate picture of the make-up of the
+                workforce in encouraging equality and diversity.</small></p>
+            <p><small>The organisation needs your help and co-operation to enable it to do this but filling in this
+                form is voluntary.</small></p>
+
+          </div>
+        </div>
+        <div class="card-body" *ngIf="opportunity">
+
+          <div class="form-group required">
+            <label class="control-label" for="pattern">What is your working pattern?</label>
+            <div class="form-control">{{opportunity.pattern}}</div>
+          </div>
+          <div class="form-group required" *ngIf="opportunity.pattern === 'Other'">
+            <label class="control-label" for="otherEthnicityDetails">
+              Other Pattern
+            </label>
+            <div class="form-control">{{opportunity.otherpatternDetails}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="gender">Which of the following describes how you think of yourself
+              and/or your gender identity?</label>
+            <div class="form-control">{{opportunity.gender}}</div>
+          </div>
+          <div class="form-group required" *ngIf="opportunity.gender === 'Prefer to self-describe'">
+            <label class="control-label" for="othergender">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-control">{{opportunity.othergender}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="responsibilities">Do you have caring responsibilities outside of work?
+              A carer is anyone who cares, unpaid, for a friend or family member who due to age, illness,
+              disability, a mental health problem or an addiction cannot cope without their support.</label>
+            <div class="form-control">{{opportunity.responsibilities}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="disability">Do consider yourself to have a disability? We define
+              disability as “a physical or mental impairment that is substantial, long term and with an adverse
+              impact on normal daily activities.” (Equality Act 2010)</label>
+            <div class="form-control">{{opportunity.disability}}</div>
+          </div>
+
+          <div class="form-group required" *ngIf="opportunity.disability === 'Yes'">
+            <label class="control-label" for="selectdisability">
+              If yes, please section those that apply to you.
+            </label>
+            <div class="form-control" *ngFor="let option of opportunity.selectdisability;let j = index">
+              <span>{{j+1}}. </span> {{option}}
+            </div>
+          </div>
+
+          <div class="form-group required"
+            *ngIf="opportunity.selectdisability && opportunity.selectdisability?.includes('Other type of disability, impairment or condition')">
+            <label class="control-label" for="otherdisability">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-control">{{opportunity.otherdisability}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="sexualoriantation">How would you describe your sexual
+              orientation?</label>
+            <div class="form-control">{{opportunity.sexualoriantation}}</div>
+          </div>
+          <div class="form-group required"
+            *ngIf="opportunity.sexualoriantation&&opportunity.sexualoriantation === 'Prefer to self-describe'">
+            <label class="control-label" for="othersexualoriantation">
+              Prefer to self-describe
+            </label>
+            <div class="form-control">{{opportunity.othersexualoriantation}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="ethnicity?">How would you describe your ethnicity?</label>
+            <div class="form-control">{{opportunity.ethnicity}}</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- page-6 -->
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+
+        <div style="padding: 15px;" *ngIf="opportunity">
+
+          <div class="form-group required">
+            <label class="control-label" for="nationality">What is your nationality? By telling us your nationality we
+              can make sure everyone is confident in celebrating who they are and where they come from, and in doing
+              so
+              connect with the communities we serve daily</label>
+            <div class="form-control">{{opportunity.nationality}}</div>
+          </div>
+          <div class="form-group required" *ngIf="opportunity.nationality&&opportunity.nationality === 'Other'">
+            <label class="control-label" for="othernationalityDetails">
+              Other
+            </label>
+            <div class="form-control">{{opportunity.othernationalityDetails}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="religion">What is your religion or belief, if any? </label>
+            <div class="form-control">{{opportunity.religion}}</div>
+          </div>
+          <div class="form-group required" *ngIf="opportunity.religion && opportunity.religion === 'Other'">
+            <label class="control-label" for="otherreligionDetails">
+              Other
+            </label>
+            <div class="form-control">{{opportunity.otherreligionDetails}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="education">What is your highest level of education?</label>
+            <div class="form-control">{{opportunity.education}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="schooltype">What type of school did you predominately attend between the
+              ages of 11 and 16?</label>
+            <div class="form-control">{{opportunity.schooltype}}</div>
+          </div>
+          <div class="form-group required" *ngIf="opportunity.schooltype&& opportunity.schooltype === 'Other'">
+            <label class="control-label" for="otherschooltypeDetails">
+              Other
+            </label>
+            <div class="form-control">{{opportunity.otherschooltypeDetails}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="armyserved">Have you previously served in the UK Armed Forces? Current
+              serving members should only tick ‘No’</label>
+            <div class="form-control">{{opportunity.armyserved}}</div>
+          </div>
+
+          <!-- <div class="form-group required">
+            <label class="control-label">Do you consider yourself to have a disability or health condition?</label>
+            <div class="form-control">{{starter.isAnyhealthDisability}}</div>
+          </div>
+
+          <div class="form-group required buttonIn">
+            <label class="control-label">What is the effect or impact of your disability or health condition on your
+              ability to give your best at work? Please write in here:</label>
+            <textarea type="text" style="min-height: 120px;" class="form-control" class="form-control"
+              [(ngModel)]="starter.healthissueDetails">
+             </textarea>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="sexualOrientation">What is your sexual orientation?</label>
+            <div class="form-control">{{starter.sexualOrientation}}</div>
+          </div>
+
+          <div class="form-group required" *ngIf="starter.sexualOrientation === 'Other'">
+            <label class="control-label" for="otherSexualOrientation">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-control">{{starter.otherSexualOrientation}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="religion">What is your religion or belief?</label>
+            <div class="form-control">{{starter.religion}}</div>
+          </div>
+
+          <div class="form-group required" *ngIf="starter.religion === 'Other'">
+            <label class="control-label" for="otherEthnicityDetails">
+              If other religion or belief, please State
+            </label>
+            <div class="form-control">{{starter.otherReligionDetails}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label" for="isResponsibilities">Do you have caring responsibilities? If yes, please
+              tick all that apply</label>
+            <div class="form-control">{{starter.isResponsibilities}}</div>
+          </div>
+
+          <div class="form-group required" *ngIf="starter.isResponsibilities === 'Other'">
+            <label class="control-label" for="otherEthnicityDetails">
+              If you prefer to use your own term, please specify here
+            </label>
+            <div class="form-control">{{starter.otherEthnicityDetails}}</div>
+          </div> -->
+
+
+          <small style="color: #971826;font-size: 90%;">*The information in this form is for monitoring purposes only.
+            If you believe you need a ‘reasonable adjustment’, then please discuss this with your manager.</small>
+        </div>
+
+        <div class="card-header trans-bg text-center mt-4">
+          <strong> <span style="color: #971826">REFRENCE</span></strong>
+
+        </div>
+        <div class="card-body">
+          <div class="form-group ">
+            <label class="control-label">Company Name</label>
+            <div class="form-control">{{starter.refrenceCompanyName}}</div>
+          </div>
+          <div class="form-group ">
+            <label class="control-label">Contact person Name</label>
+            <div class="form-control">{{starter.refrenceName}}</div>
+          </div>
+          <div class="form-group ">
+            <label class="control-label">contact person designation</label>
+            <div class="form-control">{{starter.refrenceDesignation}}</div>
+          </div>
+          <div class="form-group ">
+            <label class="control-label">Contact Number</label>
+            <div class="form-control">{{starter.refrenceContactno}}</div>
+          </div>
+          <div class="form-group ">
+            <label class="control-label">Email</label>
+            <div class="form-control">{{starter.refrenceEmail}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- page-7 -->
+
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">P45 FORM </span> </strong>
+        </div>
+        <div class="card-body">
+          <ng-container *ngIf="starter.formstatus === 'Yes'">
+
+          </ng-container>
+          <ng-container *ngIf="starter.formstatus === 'No'">
+            <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Instructions for
+              employers</h5> <br>
+            <div style="font-size:14px;font-weight:600;">This Starter Checklist can be used to gather information
+              about your new employee. You can use this information
+              to help fill in your first Full Payment Submission (FPS) for this employee. You need to keep the
+              information
+              recorded on the Starter Checklist record for the current and previous 3 tax years. Do not send this form
+              to
+              HM Revenue and Customs (HMRC).
+            </div> <br>
+            <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Instructions for
+              employees</h5> <br>
+            <div style="font-size:14px;font-weight:600;">As a new employee your employer needs the information on this
+              form before your first payday to tell HMRC about you
+              and help them use the correct tax code. Fill in this form then give it to your employer. Do not send
+              this form to HMRC.
+              It’s important that you choose the correct statement. If you do not choose the correct statement you may
+              pay too much
+              or too little tax. For help filling in this form watch our short youtube video, go to <a
+                href="https://www.youtube.com/hmrcgovuk" target="_self">www.youtube.com/hmrcgovuk</a></div> <br>
+
+
+            <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Employee’s personal
+              details</h5> <br>
+
+            <div class="form-group required">
+              <label class="control-label">Last name</label>
+              <div class="form-control">{{starter.lastname}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label">First Name</label>
+              <div class="form-control">{{starter.displayName}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label"> Are you male or female?</label>
+              <div class="form-control">{{starter.gender}}</div>
+            </div>
+            <div class="form-group required" *ngIf="starter.gender === 'Other'">
+              <label class="control-label" for="otherEthnicityDetails">
+                If you prefer to use your own term, please specify here
+              </label>
+              <div class="form-control">{{starter.otherGenderDetails}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label"> Date of Birth </label>
+              <div class="form-control">{{starter.dob | date: 'dd/MM/yyyy'}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label">Home Address</label>
+              <textarea class="form-control" style="min-height: 110px;" [(ngModel)]="starter.address">
+           </textarea>
+            </div>
+
+
+            <div class="form-group required">
+              <label class="control-label"> National Insurance No</label>
+              <div class="form-control">{{starter.insuranceno}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label"> Employment start date </label>
+              <div class="form-control">{{starter.emplystartdate | date: 'dd/MM/yyyy'}}</div>
+            </div>
+
+
+
+
+          </ng-container>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <ng-container *ngIf="starter.formstatus === 'No'">
+    <div class="row" style="padding-top: 80px;">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong> <span style="color: #971826">P45 FORM </span> </strong>
+          </div>
+          <div class="card-body">
+            <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Employee Statement</h5>
+            <br>
+            <div style="font-size:14px;font-weight:600;">Choose the statement that applies to you, either A, B or C
+            </div> <br>
+
+            <div class="form-group">
+              <label>
+                <b>( A )</b> Do not choose this statement ifyou’re in receipt of a State, Works or Private
+                Pension.<br>
+                Choose this statement if the following applies<br>
+                This is my first job since 6 April and since the 6 April I’ve not received payments from any of the
+                following:<br>
+                <li>Jobseeker’s Allowance</li>
+                <li>Employment and Support Allowance</li>
+                <li>Incapacity Benefit</li>
+              </label>
+              <div class="form-control">{{starter.employeStatment1}}</div>
+            </div>
+            <div class="form-group">
+              <label>
+                <b>( B )</b>Do not choose this statement if you’re in receipt of a State, Works or Private
+                Pension.<br>
+                Choose this statement if the following applies<br>
+                Since 6 April I have had another job but I do not have a P45. And/or since the 6 April I have received
+                payments from any of the following:<br>
+                <li>Jobseeker’s Allowance</li>
+                <li>Employment and Support Allowance</li>
+                <li>Incapacity Benefit</li>
+              </label>
+              <div class="form-control">{{starter.employeStatment2}}</div>
+            </div>
+
+            <div class="form-group">
+              <label>
+                <b>( C)</b>
+                Choose this statement if:<br>
+                <li>you have another job and/or</li>
+                <li>you’re in receipt of a State, Works or Private Pension</li>
+              </label>
+              <div class="form-control">{{starter.employeStatment3}}</div>
+            </div>
+
+            <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Student Loan</h5> <br>
+            <div class="form-group">
+              <label for="studentLoanNotfullyPaid">
+                Tell us if any of the following statements apply to you:
+                <br>
+                <li>you do not have any Student or Postgraduate Loans</li>
+                <li>you’re still studying full-time on a course that your Student Loan relates to</li>
+                <li>you completed or left your full-time course after the start of the current tax year, which started
+                  on 6 April</li>
+                <li>ou’re already making regular direct debit repayments from your bank, as agreed with the Student
+                  Loans Company</li>
+              </label>
+              <div class="form-control">{{starter.studentLoanNotfullyPaid}}</div>
+
+            </div>
+
+            <ng-container *ngIf="starter.studentLoanNotfullyPaid === 'Yes'">
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Declaration</h5> <br>
+
+              <div class="form-group required row">
+                <label class="col-md-5 col-form-label control-label" for="pformfilldate">Date</label>
+                <div class="col-md-7">
+                  <div class="form-control" style="background-color: #e4e7ea;">{{starter.p46formDt | date:
+                    'dd/MM/yyyy' }}</div>
+                </div>
+              </div>
+
+              <div class="form-group required row">
+                <label class="col-md-5 col-form-label control-label" for="starterfilldate">Full name</label>
+                <div class="col-md-7">
+                  <div class="form-control">{{starter.fullname}}</div>
+                </div>
+              </div>
+
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label">Employee Consent</label>
+                  <div class="col-md-7">
+                    <div class="custom-control custom-checkbox">
+                      <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.pformConsent">
+                      <label class="custom-control-label text-b-check" for="pformConsent">
+                        I confirm that this information is correct .
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label" for="pformSignUrl">Employee Signature</label>
+                  <div class="col-md-7">
+                    <div class="sign-pad">
+                      <img [src]="starter.pformSignUrl" alt="inducion sign" height="70px;">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="starter.studentLoanNotfullyPaid === 'No'">
+    <div class="row" style="padding-top: 80px;margin-top: 50px;">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong> <span style="color: #971826">P45 FORM </span> </strong>
+          </div>
+          <div class="card-body">
+            <div class="form-group required row" *ngIf="starter.studentLoanNotfullyPaid === 'No'">
+              <label class="col-md-12 col-form-label">
+                <h6>You have Plan 1 if any of the following apply:</h6>
+                <br>
+                <li>You lived in Northern Ireland when you started your course</li>
+                <li>You lived in England or Wales and started your course before 1 September 2012</li>
+              </label>
+              <br>
+              <label class="col-md-12 col-form-label">
+                <h6>You have a Plan 2 if:</h6>
+                <br>
+                <p>You lived in England or Wales and started your course on or after 1 September 2012.</p>
+              </label>
+              <br>
+              <label class="col-md-12 col-form-label">
+                <h6>You have a Plan 4 if:</h6>
+                <br>
+                <p>You lived in Scotland and applied through the Students Award Agency Scotland (SAAS) when you
+                  started your course.</p>
+              </label>
+              <label class="col-md-12 col-form-label">
+                <h6>You have a Postgraduate Loan if any of the following apply:</h6>
+                <br>
+                <li>You lived in England and started your Postgraduate Master’s course on or after 1 August 2016</li>
+                <li>You lived in Wales and started your Postgraduate Master’s course on or after 1 August 2017</li>
+                <li>You lived in England or Wales and started your Postgraduate Doctoral course on or after 1 August
+                  2018</li>
+              </label>
+              <br>
+              <label class="col-md-12 col-form-label control-label" for="starterSignUrl"> To avoid repaying more than
+                you need to, tick the correct Student Loans that you have - use the guidance on the right to help you
+              </label>
+              <div class="col-sm-12">
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="loantype1" [(ngModel)]="starter.studentLoanType" value="Plan1"
+                    name="loantype1" #loantype1="ngModel" class="custom-control-input">
+                  <label class="custom-control-label ui-text-label" for="loantype1"> Plan1 </label>
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="loantype2" [(ngModel)]="starter.studentLoanType" value="Plan2"
+                    name="loantype2" #loantype2="ngModel" class="custom-control-input">
+                  <label class="custom-control-label ui-text-label" for="loantype2"> Plan2 </label>
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="loantype4" [(ngModel)]="starter.studentLoanType" value="Plan4"
+                    name="loantype4" #loantype4="ngModel" class="custom-control-input">
+                  <label class="custom-control-label ui-text-label" for="loantype4"> Plan4 </label>
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio" id="loantype5" [(ngModel)]="starter.studentLoanType" value="Plan5"
+                    name="loantype5" #loantype5="ngModel" class="custom-control-input">
+                  <label class="custom-control-label ui-text-label" for="loantype5"> Postgraduate Loan (England and
+                    Wales only) </label>
+                </div>
+
+              </div>
+
+            </div>
+            <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Declaration</h5> <br>
+
+            <div class="form-group required row">
+              <label class="col-md-5 col-form-label control-label" for="pformfilldate">Date</label>
+              <div class="col-md-7">
+                <div class="form-control" style="background-color: #e4e7ea;">{{starter.p46formDt | date: 'dd/MM/yyyy'
+                  }}</div>
+              </div>
+            </div>
+
+            <div class="form-group required row">
+              <label class="col-md-5 col-form-label control-label" for="starterfilldate">Full name</label>
+              <div class="col-md-7">
+                <div class="form-control">{{starter.fullname}}</div>
+              </div>
+            </div>
+
+
+            <div class="form-group required">
+              <div class="row">
+                <label class="col-md-5 col-form-label control-label">Employee Consent</label>
+                <div class="col-md-7">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.pformConsent">
+                    <label class="custom-control-label text-b-check" for="pformConsent">
+                      I confirm that this information is correct .
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <div class="form-group required">
+              <div class="row">
+                <label class="col-md-5 col-form-label control-label" for="pformSignUrl">Employee Signature</label>
+                <div class="col-md-7">
+                  <div class="sign-pad">
+                    <img [src]="starter.pformSignUrl" alt="inducion sign" height="70px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+
+
+<!-- page 8 -->
+
+
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">WORKING TIME 48 HOUR WORKING WEEK WAIVER </span></strong>
+        </div>
+        <div class="card-body">
+          <label>
+            I confirm that the statutory maximum average working time of 48 a
+            week shall not apply to my employment with Marlborough Highways Limited.
+            <br />
+            <br />
+            I have therefore exercised my right under the Working Time Regulations 1998
+            to opt out of the provisions and therefore I agree that my average working time may
+            therefore exceed 48 hours a week.
+            <br />
+            <br />
+            This Agreement shall apply with effect from the commencement of my contract.
+            It can be terminated by you giving 3 months’ notice in writing to the Employer at any time.
+          </label>
+          <br />
+          <br />
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.workAgreement1">
+            <label class="custom-control-label text-b-check" for="workAgreement1">
+              I have seen and understood the Agreement
+            </label>
+          </div> <br>
+          <div class="form-group required">
+            <div class="row">
+              <label class="col-md-5 col-form-label control-label" for="pformSignUrl">Employee Signature</label>
+              <div class="col-md-7">
+                <div class="sign-pad">
+                  <img [src]="starter.agreeSignUrl" alt="inducion sign" height="70px;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- page-9 -->
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">HEALTH MONITORING FORM - FITNESS FOR WORK EVALUATION (ALL SECTIONS
+              MUST BE COMPLETED) </span></strong>
+        </div>
+        <div class="card-body" *ngIf="starter.isNewHealthQuestion === 'fitnessV2';else showoldform">
+          <div style="font-size: 12px;padding-bottom: 10px;">
+            Reasonable physical fitness is necessary on a construction site. It is therefore important to be accurate
+            with your answers. This form is designed to help assess your ability to perform the work you are asked to
+            undertake at any time and for us to understand any reasonable adjustments which may be required.
+          </div>
+          <table class="table table-responsive-sm table-bordered" style="font-size: 13px;">
+            <thead class="thead-light">
+              <th class="tble-head-todo text-center" colspan="3">Medical Questionnaire</th>
+            </thead>
+
+            <tbody style="background-color:#FFFFFF;">
+              <tr *ngFor="let medical of starter.medicalConditions; let k = index">
+                <td [ngStyle]="{'background-color':medical.option === 'Yes' ? 'rgb(255, 153, 0)' : '#FFFFFF' }"
+                  class="text-center">{{ medical.qnum }}</td>
+
+                <ng-container *ngIf="!medical.option; else showOption">
+                  <td class="table-todo-tr-other text-left td-text" colspan="2" style="font-weight: 600;">
+                    <div>
+                      {{medical.qtext}}
+                    </div>
+                    <div style="padding: 20px;" *ngIf="medical.iscomment">
+                      <div class="form-group required mb-0">
+                        <label *ngIf="medical.subquestion" class="control-label" for="subanswer"
+                          style="font-style: italic;">{{medical.subquestion}}</label>
+                        <textarea type="text" style="min-height: 100px;" class="form-control" id="subanswera"
+                          name="subanswera"
+                          [ngClass]="{'form-error-border': medical.subanswer.dirty && medical.subanswer.invalid}"
+                          class="form-control" [(ngModel)]="medical.subanswer" [required]="formrequired"
+                          #subanswera="ngModel" placeholder="Enter the details">
+                                                        </textarea>
+                      </div>
+                    </div>
+                  </td>
+                </ng-container>
+
+                <ng-template #showOption>
+                  <td class="table-todo-tr-other text-left td-text">
+                    <div>
+                      {{medical.qtext}}
+                    </div>
+                    <ng-container>
+                      <div *ngIf="medical.issubanswer">
+                        <div style="padding: 20px;">
+                          <div class="form-group required mb-0">
+                            <label *ngIf="medical.subquestion" class="control-label" for="subanswer"
+                              style="font-style: italic;">{{medical.subquestion}}</label>
+                            <textarea type="text" style="min-height: 100px;" class="form-control" id="subanswer"
+                              name="subanswer"
+                              [ngClass]="{'form-error-border': medical.subanswer.dirty && medical.subanswer.invalid}"
+                              class="form-control" [(ngModel)]="medical.subanswer" [required]="formrequired"
+                              #subanswer="ngModel" placeholder="Enter the details">
+                                                                </textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </td>
+
+                  <td class="td-text">
+                    <select id="option{{k+1}}" name="option{{k+1}}" class="form-control" style="padding: 0px 0px"
+                      [(ngModel)]="medical.option" [required]="true" #option="ngModel">
+                      <option value="Yes">Yes</option>
+                      <option value="No" selected>No</option>
+                    </select>
+                  </td>
+
+                </ng-template>
+              </tr>
+            </tbody>
+          </table>
+
+
+
+          <small style="font-size: 90%;display: block;font-weight: 600">If yes is answered to any of the above the H&S
+            team will discuss this further with you to understand any reasonable adjustments or actions required.
+          </small> <br>
+
+
+          <div class="text-center">
+            <small style="font-size: 98%;display: block;font-weight: 600;">THE INFORMATION ON THIS SHEET WILL BE
+              TREATED AS PRIVATE AND CONFIDENTIAL</small>
+            <small style="font-size: 98%;display: block;font-weight: 600;">IT IS KEPT IN CASE OF EMERGENCY FOR YOUR
+              BENEFIT</small> <br>
+          </div>
+
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.fitnessConsent">
+            <label class="custom-control-label text-b-check" for="fitnessConsent">
+              I am willing to undergo a medical examination if required and I declare that to the best of my knowledge
+              the information stated above is true and I further confirm that I will adhere to my company's Method
+              Statements and the requirements of the company as detailed in the Site Induction. I will report to work
+              supervisor if I am feeling unwell then at work or come across unsafe conditions.
+            </label>
+          </div>
+
+        </div>
+        <ng-template #showoldform>
+          <div class="card-body">
+            <div style="font-size: 12px;padding-bottom: 10px;">
+              Reasonable physical fitness is necessary on a construction site. It is therefore important to be accurate
+              with your answers.
+              This form is designed to help assess your ability to perform the work you are asked to undertake at any
+              time.
+            </div>
+            <table class="table table-responsive-sm table-bordered" style="font-size: 13px;">
+              <thead class="thead-light">
+                <th class="tble-head-todo text-left" colspan="2">DO YOU SUFFER FROM ANY OF THE FOLLOWING MEDICAL
+                  CONDITIONS?</th>
+                <th class="tble-head-todo text-center" style="width: 12%;">Yes / No</th>
+              </thead>
+
+              <tbody style="background-color:#FFFFFF;">
+                <tr *ngFor="let medical of starter.medicalConditions; let k = index">
+                  <td [ngStyle]="{'background-color':medical.option === 'Yes' ? 'rgb(255, 153, 0)' : '#FFFFFF' }"
+                    class="text-center">{{ k + 1}}</td>
+                  <td class="table-todo-tr-other text-left td-text">{{medical.condition}}</td>
+                  <td class="td-text">
+                    <div class="form-control">{{medical.option}}</div>
+                    <ng-container *ngIf="k === 10">
+                      <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                        <div class="form-group required">
+                          <label class="control-label" for="units">Units</label>
+                          <input type="text" class="form-control" id="units" name="units" [(ngModel)]="medical.units"
+                            [required]="true" #units="ngModel"
+                            [ngClass]="{'form-error-border':units.dirty && units.invalid}" placeholder="Units">
+                          <div class="row">
+                            <div class="col-sm-12 form-validate-error">
+                              <span *ngIf="units.invalid && (units.touched || units.dirty)">
+                                Required fieled!
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </ng-container>
+                    <ng-container *ngIf="k === 12">
+                      <div *ngIf="medical.option === 'Yes'" style="padding-top: 5px;">
+                        <div class="form-group required">
+                          <label class="control-label" for="surname">Units</label>
+                          <input type="text" class="form-control" id="times" name="times" [(ngModel)]="medical.times"
+                            [required]="true" #times="ngModel"
+                            [ngClass]="{'form-error-border':times.dirty && times.invalid}" placeholder="Units">
+                          <div class="row">
+                            <div class="col-sm-12 form-validate-error">
+                              <span *ngIf="times.invalid && (times.touched || times.dirty)">
+                                Required fieled!
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <small style="font-size: 90%;display: block;font-weight: 600;">You must declare any prescribed or over the
+              counter medications to the work Supervisor prior to commencing work.</small> <br>
+
+            <small style="font-size: 90%;display: block;font-weight: 600">Please Note: If answering YES to any of the
+              above questions, please give details below:</small> <br>
+
+            <small style="font-size: 90%;display: block;font-weight: 600">If yes is answered to any of the above the
+              Management will undertake further investigation and subsequently actions as appropriate. </small> <br>
+
+            <div class="form-group">
+              <textarea style="min-height: 110px;" class="form-control" [(ngModel)]="starter.fitnessDescription">
+        </textarea>
+            </div>
+
+            <div class="text-center">
+              <small style="font-size: 98%;display: block;font-weight: 600;">THE INFORMATION ON THIS SHEET WILL BE
+                TREATED AS PRIVATE AND CONFIDENTIAL</small>
+              <small style="font-size: 98%;display: block;font-weight: 600;">IT IS KEPT IN CASE OF EMERGENCY FOR YOUR
+                BENEFIT</small> <br>
+            </div>
+
+            <div class="custom-control custom-checkbox">
+              <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.fitnessConsent">
+              <label class="custom-control-label text-b-check" for="fitnessConsent">
+                I confirm that to the best of my knowledge and belief the information stated above is true and
+                I further confirm that I will adhere to my company’s Method Statements and the requirements of the
+                company as detailed in the Site Induction. I will report to work supervisor if I am feeling unwell when
+                at work or come across unsafe conditions.
+              </label>
+            </div>
+
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- page-10 -->
+
+
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">CRIMINAL CONVICTIONS DISCLOSURE FORM</span></strong>
+          <!-- <br>
+          <div class="text-left">
+            <small>Please provide any relevant/training qualifications if applicable for the role.</small>
+          </div> -->
+        </div>
+        <div class="card-body" *ngIf="starter.criminalform">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="form-group required">
+                <label class="control-label" for="applicantName">Applicant Name</label>
+                <input type="text" class="form-control" id="applicantName" name="applicantName" class="form-control"
+                  [(ngModel)]="starter.criminalform.applicantName" #applicantName="ngModel"
+                  placeholder="Enter Applicant Name">
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group required">
+                <label class="control-label" for="position">Position Applied For</label>
+                <input type="text" class="form-control" id="position" name="position" class="form-control"
+                  [(ngModel)]="starter.criminalform.position" #position="ngModel" placeholder="Enter Position Name">
+              </div>
+            </div>
+
+            <div class="col-sm-12">
+              <div class="form-section">
+                <h2>Confidential Disclosure of Criminal Convictions</h2>
+                <p>
+                  As part of our recruitment process and in accordance with the Rehabilitation
+                  of
+                  Offenders Act 1974,
+                  we ask all applicants to disclose whether they have any unspent criminal
+                  convictions. This helps us
+                  to assess your suitability for the position, while ensuring that we comply
+                  with
+                  relevant legislation.
+                </p>
+                <p>
+                  You are only required to disclose unspent criminal convictions. An unspent
+                  conviction is one that has
+                  not yet been "spent" because a specific rehabilitation period has not passed
+                  since the conviction was
+                  handed
+                  down.
+                  If you are unsure, you can find guidance at:
+                  <a href="https://www.gov.uk/tell-employer-or-college-about-criminal-record/check-your-conviction-caution"
+                    target="_blank">
+                    www.gov.uk/check-your-conviction-caution
+                  </a>
+                </p>
+
+                <div class="card" style="border-radius: 10px;">
+                  <div class="card-header trans-bg text-center">
+                    <strong style="color: #971826;">
+                      <div class="form-group checkbox-group required">
+                        <label class="control-label">Do you have any unspent criminal
+                          convictions?</label>
+                        <label>
+                          <input type="radio" name="hasConvictions" value="Yes"
+                            [(ngModel)]="starter.criminalform.hasConvictions"> YES
+                        </label>
+                        <label>
+                          <input type="radio" name="hasConvictions" value="No"
+                            [(ngModel)]="starter.criminalform.hasConvictions"> NO
+                        </label>
+                      </div>
+                    </strong>
+                    <div class="btn-group declaration" role="group" aria-label="Button group with nested dropdown">
+                      <p>If you have answered “YES”, please provide the following details
+                        for each unspent conviction:</p>
+                    </div>
+                  </div>
+
+                  <div class="card-body">
+
+                    <div *ngIf="starter.criminalform.hasConvictions === 'Yes'" style="margin-top: 20px;">
+
+                      <div *ngFor="let offence of starter.criminalform.offences; let i = index">
+                        <div class="d-flex flex-row align-items-center justify-content-between">
+                          <div style="width: 100%;">
+                            <div class="form-group required">
+                              <label class="control-label">Nature of
+                                Offence</label>
+                              <textarea type="text" name="nature{{ i }}"
+                                [(ngModel)]="starter.criminalform.offences[i].nature" class="form-control textarea"
+                                required></textarea>
+                            </div>
+
+                            <div class="form-group required">
+                              <label class="control-label">Date of
+                                Conviction</label>
+                              <div class="form-control" style="background-color: #e4e7ea;">
+                                {{starter.criminalform.offences[i].timestamp | date: 'dd/MM/yyyy'}}</div>
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+                    <hr>
+
+                    <h2>Declaration</h2>
+
+                    <div class="form-section declaration">
+                      <p>
+                        By signing below, you confirm that the information you have
+                        provided
+                        in this
+                        form is accurate and
+                        complete
+                        to the best of your knowledge. You understand that any false or
+                        misleading
+                        information may result in
+                        your
+                        disqualification from the recruitment process or termination of
+                        employment if
+                        discovered later.
+                      </p>
+
+
+
+
+                      <div class="signature-group form-group required">
+                        <div>
+                          <label class="control-label">Signature of Applicant</label>
+                          <div class="sign-pad" *ngIf="starter.criminalform.signUrl != undefined">
+                            <img [src]="starter.criminalform.signUrl" alt="inducion sign" height="70px;">
+                          </div>
+
+                        </div>
+                        <div *ngIf="starter.criminalform.signUrl">
+                          <label class="control-label">Date</label>
+                          <div class="form-control">{{starter.criminalform.signedDt | date:
+                            'dd/MM/yyyy'}}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-section">
+                      <p>
+                        We want to stress that having a criminal conviction will not
+                        automatically
+                        exclude you from
+                        consideration
+                        for employment. We will assess each case based on the nature of
+                        the
+                        offence, how
+                        long ago it occurred,
+                        and
+                        the relevance to the role applied for. Any information disclosed
+                        will be kept
+                        confidential and used
+                        solely
+                        for the purposes of assessing your application.
+                      </p>
+                      <p>
+                        If you are unsure about your rights or responsibilities
+                        concerning
+                        criminal
+                        conviction disclosure,
+                        please
+                        feel free to contact us for further clarification. We are
+                        committed
+                        to ensuring
+                        that this process is
+                        conducted
+                        fairly and transparently.
+                      </p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">PERSONNEL INDIVIDUAL QUALIFICATIONS/ CERTIFICATES</span></strong>
+          <br>
+          <div class="text-left">
+            <small>Please provide any relevant/training qualifications if applicable for the role.</small>
+          </div>
+        </div>
+        <div class="card-body">
+          <table class="table table-responsive-sm table-bordered table-responsive table-hover"
+            style="border: none;display: table;background-color: #ffffff;">
+
+            <thead class="thead-light">
+              <tr>
+                <th style="width:7%">SL</th>
+                <th>Certificate Name</th>
+                <th style="width:15%">Certificates</th>
+                <th style="width:15%">Expiry Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="userdocs.length != 0; else nullarray">
+                <tr *ngFor="let doc of userdocs; let i = index;">
+
+                  <td class="text-center" style="vertical-align: middle;">
+                    <div>{{i+1}}</div>
+                  </td>
+
+                  <td class="text-left" style="vertical-align: middle;">
+                    <div>{{doc.title}}</div>
+                  </td>
+                  <td style="text-align: center;">
+                    <ng-container *ngIf="doc.imageURL; else nullImg">
+                      <div *ngFor="let img of doc.imageURL; let i = index" style="display: inline;">
+                        <i class="fa fa-file-pdf-o fa-lg"
+                          style="color: red;font-size: 1.6rem !important;cursor: pointer;margin-right: 1rem;margin-top: -10px"></i>
+                      </div>
+                    </ng-container>
+                    <ng-template #nullImg>
+                      <div>No image available</div>
+                    </ng-template>
+                  </td>
+                  <td class="tble-center" style="vertical-align: middle;">
+                    <div>{{doc.exdate | date: 'MMM d, y'}}</div>
+                  </td>
+                </tr>
+
+              </ng-container>
+              <ng-template #nullarray>
+                <tr class="text-left">
+                  <td colspan="5">
+                    No items to show
+                  </td>
+                </tr>
+              </ng-template>
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- page -11 -->
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">DRUG AND ALCOHOL TEST </span> </strong>
+        </div>
+        <div class="card-body">
+          <h5 class="text-center" style="color: #971826;text-decoration: underline;">DRUG INFORMED CONSENT TO TEST
+            FORM</h5> <br>
+          <div class="form-group required">
+            <label class="control-label">Date</label>
+            <div class="form-control">{{starter.drugTestDt | date: 'dd/MM/yyyy'}}</div>
+          </div>
+          <div class="form-group required">
+            <label class="control-label">Name</label>
+            <div class="form-control">{{starter.displayName}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label">Purpose of test</label>
+            <div class="form-control">{{starter.purposeofTest}}</div>
+          </div>
+
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.drugConsent1">
+            <label class="custom-control-label text-b-check" for="drugConsent1">
+              I consent to be tested for drugs. I understand that should the initial sample fail the in house test a
+              further
+              sample will be required and that chemical analysis of this sample will be conducted by a qualified
+              laboratory
+              and that the results of the analysis will be evaluated by a Medical Officer.
+            </label>
+          </div> <br>
+
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.drugConsent2">
+            <label class="custom-control-label text-b-check" for="drugConsent2">
+              The purpose of these procedures is to identify or exclude alcohol or drug abuse and to assess fitness
+              for the job.
+              I understand and consent to the medical staff reporting results of the tests to the appropriate
+              management,
+              in compliance with the Marlborough Highways Drug and Alcohol Policy.
+            </label>
+          </div> <br>
+
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.drugConsent3">
+            <label class="custom-control-label text-b-check" for="drugConsent3">
+              I understand the importance of accurately providing the medication list below so that the results may be
+              appropriately interpreted.
+            </label>
+          </div> <br>
+          <h5 class="text-center" style="color: #971826;text-decoration: underline;">ALCOHOL BREATH TEST PROCEDURE
+          </h5> <br>
+
+
+          <div class="form-group" style="font-style: italic;">
+            <label>
+              1) Insert a new mouth-piece into the holder.
+            </label>
+          </div>
+
+          <div class="form-group" style="font-style: italic;">
+            <label>
+              2) Switch Breath Alcohol Monitor on. After ten to around thirty seconds the ‘ready light’ is lit and a
+              short signal tone sounds.
+              This means that the Breath Alcohol Monitor is ready.
+            </label>
+          </div>
+
+          <div class="form-group" style="font-style: italic;">
+            <label>
+              3) Ask the subject to breathe in deeply and blow hard and evenly into the Breath Alcohol Monitor.
+              Correct blowing is indicated by a continuous tone. (A valid test is terminated by ceasing of ‘ready
+              light’ and continuous signal tone).
+            </label>
+          </div>
+
+          <div class="form-group" style="font-style: italic;">
+            <label>
+              4) After five to twenty five seconds the measured value will be displayed. Record the result below and
+              switch off the Breath Alcohol Monitor.
+            </label>
+          </div>
+          <ng-container *ngIf="starter.testResult === 'Yes'">
+            <div class="form-group required row ">
+              <label class="col-md-4 col-form-label control-label" for="alcoholBreathResult"> Result mg/L</label>
+              <div class="col-md-8">
+                <div class="form-control">{{starter.alcoholBreathResult}}</div>
+              </div>
+            </div>
+
+            <div class="form-group required row">
+              <label class="col-md-4 col-form-label control-label" for="alcoholTestResult">Test Result</label>
+              <div class="col-md-8">
+                <div class="form-control">{{starter.alcoholTestResult}}</div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 120px; width: 990px;padding-top: 30px;" *ngIf="starter.testResult === 'Yes'">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong> <span style="color: #971826">DRUG AND ALCOHOL TEST </span> </strong>
+          </div>
+          <div class="card-body">
+            <h5 class="text-center" style="color: #971826;text-decoration: underline;">DRUG INFORMED CONSENT TO TEST
+              FORM</h5> <br>
+            <div class="form-group required">
+              <div class="row">
+                <label class="col-md-4 col-form-label control-label" for="alcoholConsent">Subjects's Consent</label>
+                <div class="col-md-8">
+                  <div class="custom-control custom-checkbox">
+                    <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.alcoholConsent">
+                    <label class="custom-control-label text-b-check" for="alcoholConsent">
+                      I read and understood this form.
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group required">
+              <div class="row">
+                <label class="col-md-4 col-form-label control-label" for="employeeSignUrl">Employees Signature</label>
+                <div class="col-md-8">
+                  <div class="sign-pad">
+                    <img [src]="starter.employeeSignUrl" alt="inducion sign" height="70px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group required row">
+              <label class="col-md-4 col-form-label control-label" for="alcoholTestCarriedBy">Test Carried out
+                by</label>
+              <div class="col-md-8">
+                <div class="form-control">{{starter.alcoholTestCarriedBy}}</div>
+              </div>
+            </div>
+
+            <div class="form-group required">
+              <div class="row">
+                <label class="col-md-4 col-form-label control-label" for="alcoholTestCarriedSignUrl">Signature</label>
+                <div class="col-md-8">
+                  <div class="sign-pad">
+                    <img [src]="starter.alcoholTestCarriedSignUrl" alt="inducion sign" height="70px;">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<div class="print">
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">CONTRACT FILE </span></strong>
+        </div>
+        <div class="card-body">
+          <ng-container *ngIf="starter.pdfurls && starter.pdfurls.length>0">
+
+
+            <div class="row" *ngFor="let item of starter.pdfurls; let i = index">
+              <div class="offse-1 ion-chip doc-div" style="margin-left: 15px;width: 500px">
+                <ul style="margin-bottom: 0;padding-left: 20px;">
+                  <ng-container *ngIf="item.imguri;else oldfilewithurionly">
+                    <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item.imguri)">
+                      <a class="link-text"> {{item.filename}}</a>
+                    </li>
+                  </ng-container>
+                  <ng-template #oldfilewithurionly>
+                    <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item)">
+                      <a class="link-text"> {{getFileName(item)}}</a>
+                    </li>
+                  </ng-template>
+                </ul>
+              </div>
+            </div>
+          </ng-container>
+
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.contractviewConform">
+            <label class="custom-control-label text-b-check" for="contractviewConform">
+              I have read and accept the terms and conditions as stated above
+            </label>
+          </div> <br>
+          <div class="form-group required">
+            <div class="row">
+              <label class="col-md-5 col-form-label control-label" for="contractSignUrl">Employee
+                Signature</label>
+              <div class="col-md-7 d-flex justify-content-center align-items-center">
+                <div class="sign-pad">
+                  <ng-container *ngIf="starter.contractSignUrl; else nosign6">
+                    <img [src]="starter.contractSignUrl" alt="inducion sign" height="70px;">
+                  </ng-container>
+                  <ng-template #nosign6>
+                    <div style="color: #cc1f34;">Not Signed</div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ng-container *ngIf="starter.contractSignUrl">
+            <div class="form-group required row">
+              <label class="col-md-5 col-form-label control-label" for="starterfilldate">Date</label>
+              <div class="col-md-7 d-flex justify-content-center align-items-center">
+                <div class="form-control">{{ starter.contractSignUrldate | date: 'dd/MM/yyyy' }}</div>
+              </div>
+            </div>
+          </ng-container>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row" style="padding-top: 30px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">INDUCTION VIDEO </span></strong>
+        </div>
+        <div class="card-body">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" [(ngModel)]="starter.viewConform">
+            <label class="custom-control-label text-b-check" for="viewConform">
+              I have watched and understood the induction video
+            </label>
+          </div> <br>
+          <div class="form-group required">
+            <div class="row">
+              <label class="col-md-5 col-form-label control-label" for="videoSignUrl">Employee
+                Signature</label>
+              <div class="col-md-7 d-flex justify-content-center align-items-center">
+                <div class="sign-pad">
+                  <ng-container *ngIf="starter.videoSignUrl; else nosign7">
+                    <img [src]="starter.videoSignUrl" alt="inducion sign" height="70px;">
+                  </ng-container>
+                  <ng-template #nosign7>
+                    <div style="color: #cc1f34;">Not Signed</div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

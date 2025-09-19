@@ -1,0 +1,30 @@
+{
+  "projects": {
+    "default": "marlboroughquest-uk",
+    "staging": "quest-uk898"
+  },
+  "targets": {
+    "quest-uk898": {
+      "hosting": {
+        "app": [
+          "marlboroughquest-induction"
+        ]
+      }
+    },
+    "marlboroughquest": {
+      "hosting": {
+        "app": [
+          "marlboroughquest-inductionapp"
+        ]
+      }
+    },
+    "marlboroughquest-uk": {
+      "hosting": {
+        "app": [
+          "marlboroughquest-uk-inductionapp"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

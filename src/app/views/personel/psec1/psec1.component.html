@@ -1,0 +1,555 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row" #getHeight>
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <!-- <strong> <span style="color: #971826">PERSONAL DETAILS FORM  Height of above tag : {{ getHeight.offsetHeight }}</span> (Section1)</strong> -->
+            <strong> <span style="color: #971826">PERSONAL DETAILS</span></strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()">
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+              <!-- <div class="form-group required">
+                <label class="control-label" for="company">Date</label>
+                <div class="form-control">
+                  {{ starter.psec1filldt | date: 'dd/MM/yyyy' }}</div>
+              </div> -->
+
+
+              <div class="form-group required buttonIn">
+                <label class="control-label"> Employed by </label>
+                <div class="form-control">
+                  {{ getEmployer (starter.employer) }}
+                </div>
+              </div>
+
+              <div class="form-group required buttonIn">
+                <label class="control-label"> Line Manager / Supervisor </label>
+                <div class="form-control">
+                  {{ subobj.supervisor }}
+                </div>
+              </div>
+
+              <!-- <div class="form-group required buttonIn">
+                <label class="control-label"> Induction Provided by </label>
+                <div class="form-control">
+                  {{ subobj.indName }}
+                </div>
+              </div> -->
+
+
+              <div class="form-group required">
+                <label class="control-label" for="title"> Title </label>
+                <select id="title" name="title" [ngClass]="{'form-error-border':title.dirty && title.invalid,
+                  'selector-holder': !starter.title}" class="form-control" [(ngModel)]="starter.title"
+                  [required]="formrequired" #title="ngModel">
+                  <option *ngIf="starter.title == undefined" [ngValue]="undefined" disabled selected>Title not defined
+                  </option>
+                  <option value="Mr.">Mr.</option>
+                  <option value="Miss.">Miss.</option>
+                  <option value="Mrs.">Mrs.</option>
+                  <option value="Ms.">Ms.</option>
+                  <option value="null">Prefer not to say</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="title.invalid && (title.touched || title.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required" *ngIf="starter.title === 'Other'">
+                <label class="control-label" for="othertitledetails">
+                  If you prefer to use your own term, please specify here
+                </label>
+                <input type="text" class="form-control" id="othertitledetails" name="othertitledetails"
+                  [ngClass]="{'form-error-border': othertitledetails.dirty && othertitledetails.invalid}"
+                  class="form-control" [(ngModel)]="starter.othertitledetails" #othertitledetails="ngModel"
+                  placeholder="">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="othertitledetails.invalid && (othertitledetails.touched || othertitledetails.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="surname">Surname</label>
+                <input type="text" class="form-control" id="surname" name="surname" [(ngModel)]="starter.surname"
+                  [required]="formrequired" #surname="ngModel"
+                  [ngClass]="{'form-error-border':surname.dirty && surname.invalid}" placeholder="Surname">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="surname.invalid && (surname.touched || surname.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="firstname">First Name</label>
+                <input type="text" class="form-control" id="firstname" name="firstname"
+                  [ngClass]="{'form-error-border':firstname.dirty && firstname.invalid}" [(ngModel)]="starter.firstname"
+                  [required]="formrequired" #firstname="ngModel" placeholder="First Name">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="firstname.invalid && (firstname.touched || firstname.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label" for="middlename">Middle Name(s)</label>
+                <input type="text" class="form-control" id="middlename" name="middlename"
+                  [ngClass]="{'form-error-border':middlename.dirty && middlename.invalid}"
+                  [(ngModel)]="starter.middlename" [required]="false" #middlename="ngModel" placeholder="Middle Name">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="middlename.invalid && (middlename.touched || middlename.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="displayname">Display Name</label>
+                <input type="text" class="form-control" id="displayname" name="displayname"
+                  [ngClass]="{'form-error-border':displayname.dirty && displayname.invalid}"
+                  [(ngModel)]="starter.displayName" [required]="formrequired" #displayname="ngModel"
+                  placeholder="Preferred Name">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="displayname.invalid && (displayname.touched || displayname.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="preferredname">Preferred Name</label>
+                <input type="text" class="form-control" id="preferredname" name="preferredname"
+                  [ngClass]="{'form-error-border':preferredname.dirty && preferredname.invalid}"
+                  [(ngModel)]="starter.preferredname" [required]="formrequired" #preferredname="ngModel"
+                  placeholder="Preferred Name">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="preferredname.invalid && (preferredname.touched || preferredname.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <small style="font-size: 85%;display: block;font-weight: 500;font-style: italic;">
+                The above names must be your legal names. It is a legal requirement by HMRC that we as your employer
+                hold the correct details as per your birth certificate,
+                Deed of name change or marriage certificate. As of the 1st April 2013 Employers will not be able to pay
+                staff without the required information on this form.
+              </small> <br>
+
+              <div class="form-group required">
+                <label class="control-label" for="address">Address</label>
+                <textarea type="text" class="form-control" id="address"
+                  [ngClass]="{'form-error-border':address.dirty && address.invalid}" style="min-height: 110px;"
+                  name="address" [ngClass]="{'selector-holder': !starter.address}" [(ngModel)]="starter.address"
+                  [required]="formrequired" #address="ngModel" placeholder="Enter address">
+                </textarea>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="address.invalid && (address.touched || address.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="zipcode"> Post Code </label>
+                <input type="text" class="form-control" id="zipcode"
+                  [ngClass]="{'form-error-border':zipcode.dirty && zipcode.invalid}" name="zipcode"
+                  [(ngModel)]="starter.zipcode" [required]="formrequired" #zipcode="ngModel"
+                  placeholder="Enter Post Code">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="zipcode.invalid && (zipcode.touched || zipcode.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="contactNo"> Contact number </label>
+                <input type="text" class="form-control" id="contactNo"
+                  [ngClass]="{'form-error-border':contactNo.dirty && contactNo.invalid}" name="contactNo"
+                  [(ngModel)]="starter.contactNo" [required]="formrequired" #contactNo="ngModel"
+                  placeholder="Enter contact no">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="contactNo.invalid && (contactNo.touched || contactNo.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="email"> Official Email Address (Quest login ID) </label>
+                <input type="email" class="form-control" id="email" [disabled]="true" name="email"
+                  [ngClass]="{'form-error-border':email.dirty && email.invalid}" pattern=".+@.+\..+"
+                  [(ngModel)]="starter.email" [required]="formrequired" #email="ngModel" placeholder="Email">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="email.invalid && (email.touched || email.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="font-size: 12px;
+            font-style: italic;color: #971826bd;
+            margin-top: 0.5rem;">*By providing your email ID, you consent to receive payslips / P60’s by email. Leave
+                box blank if you don’t.</div> <br>
+              <div class="form-group required">
+                <label class="control-label" for="email"> Personal email / Supervisor email </label>
+                <input type="email" class="form-control" id="secondarymail" [disabled]="false" name="secondarymail"
+                  [ngClass]="{'form-error-border':secondarymail.dirty && secondarymail.invalid}" pattern=".+@.+\..+"
+                  [(ngModel)]="starter.secondaryMail" [required]="formrequired" #secondarymail="ngModel"
+                  placeholder="Email">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="secondarymail.invalid && (secondarymail.touched || secondarymail.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="form-group required">
+                <label class="control-label" for="maritalstatus"> Marital Status </label>
+                <select id="maritalstatus"
+                  name="maritalstatus"
+                  class="form-control"
+                  [(ngModel)]="starter.maritalstatus"
+                  [required]="formrequired"
+                  [ngClass]="{'form-error-border':maritalstatus.dirty && maritalstatus.invalid,
+                  'selector-holder': !starter.maritalstatus}"
+                  #maritalstatus="ngModel">
+                  <option *ngIf="!starter.maritalstatus" [ngValue]="undefined" disabled  selected> Status not defined</option>
+                  <option value="Single">Single</option>
+                  <option value="Married">Married</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Widowed">Widowed</option>
+                  <option value="Civil Partnership">Civil Partnership</option>
+                  <option value="Civil Partnership">Prefer not to say</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="maritalstatus.invalid && (maritalstatus.touched || maritalstatus.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- <div class="form-group required" *ngIf="starter.maritalstatus === 'Other'" >
+                <label class="control-label" for="otherMartialStatus">
+                  If you prefer to use your own term, please specify here
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="otherMartialStatus"
+                  name="otherMartialStatus"
+                  [ngClass]="{'form-error-border': otherMartialStatus.dirty && otherMartialStatus.invalid}"
+                  class="form-control"
+                  [(ngModel)]="starter.otherMartialstatus"
+                  #otherMartialStatus="ngModel"
+                  placeholder="">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="otherMartialStatus.invalid && (otherMartialStatus.touched || otherMartialStatus.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- <div class="form-group required">
+                <label class="control-label" for="sex"> Sex</label>
+                <select id="sex"
+                  name="sex"
+                  class="form-control"
+                  [(ngModel)]="starter.sex"
+                  [required]="formrequired"
+                  [ngClass]="{'form-error-border':sex.dirty && sex.invalid,
+                  'selector-holder': !starter.sex}"
+                  #sex="ngModel">
+                  <option *ngIf="!starter.sex" [ngValue]="undefined" disabled  selected> Gender not defined</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="null">Prefer not to say</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="sex.invalid && (sex.touched || sex.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> -->
+
+              <!-- <div class="form-group required" *ngIf="starter.sex === 'Other'" >
+                <label class="control-label" for="othersexdetails">
+                  If you prefer to use your own term, please specify here
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="othersexdetails"
+                  name="othersexdetails"
+                  [ngClass]="{'form-error-border': othersexdetails.dirty && othersexdetails.invalid}"
+                  class="form-control"
+                  [(ngModel)]="starter.othersexdetails"
+                  #othersexdetails="ngModel"
+                  placeholder="">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="othersexdetails.invalid && (othersexdetails.touched || othersexdetails.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> -->
+
+              <div class="form-group required">
+                <label class="control-label" for="dob"> Date of Birth </label>
+                <input type="text" name="dob" class="form-control" #dob="bsDatepicker"
+                  [ngClass]="{'form-error-border': dob.dirty && dob.invalid}" (ngModelChange)="fromdtChange($event)"
+                  placeholder="DD-MM-YYYY" bsDatepicker placement="top" [(ngModel)]="newdate.dob"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers:false }"
+                  [bsValue]="newdate.dob">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="dob.invalid && (dob.touched || dob.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="insuranceno"> National Insurance No. </label>
+                <input type="text" id="insuranceno" name="insuranceno"
+                  [ngClass]="{'form-error-border':insuranceno.dirty && insuranceno.invalid}" class="form-control"
+                  [(ngModel)]="starter.insuranceno" [required]="formrequired"
+                  oninput="this.value = this.value.toUpperCase()" #insuranceno="ngModel" placeholder="Insurance no">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="insuranceno.invalid && (insuranceno.touched || insuranceno.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label for="drivinglicenceno"> Driving licence No. </label>
+                <input type="text" class="form-control" id="drivinglicenceno" name="drivinglicenceno"
+                  [ngClass]="{'form-error-border':drivinglicenceno.dirty && drivinglicenceno.invalid}"
+                  [(ngModel)]="starter.drivinglicenceno" [required]="false"
+                  oninput="this.value = this.value.toUpperCase()" #drivinglicenceno="ngModel"
+                  placeholder="Enter Driving licence No.">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="drivinglicenceno.invalid && (drivinglicenceno.touched || drivinglicenceno.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="companyvehicle">Require company vehicle</label>
+                <select id="companyvehicle" name="companyvehicle" [ngClass]="{'form-error-border':companyvehicle.dirty && companyvehicle.invalid,
+                  'selector-holder': !starter.companyvehicle}" class="form-control"
+                  [(ngModel)]="starter.companyvehicle" [required]="formrequired" #companyvehicle="ngModel">
+                  <option *ngIf="!starter.companyvehicle" [ngValue]="undefined" disabled selected>Select any option
+                  </option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                </select>
+                <div class="row" *ngIf="companyvehicle.invalid && (companyvehicle.touched || companyvehicle.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-6 col-sm-4 col-md-6 col-xl mb-3 text-right" style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border" type="submit">
+                  Save <span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div><!--/.col-->
+    </div><!--/.row-->
+  </div>
+</div>
+
+
+
+<!-- print  -->
+
+
+
+<div class="print">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">PERSONAL DETAILS</span></strong>
+        </div>
+        <div class="card-body" style="height:330mm;">
+          <div class="form-group required">
+
+            <div class="form-group required buttonIn">
+              <label class="control-label">Employed by </label>
+              <div class="form-control">{{getEmployer (starter.employer)}}</div>
+            </div>
+
+            <div class="form-group required buttonIn">
+              <label class="control-label"> Line Manager / Supervisor </label>
+              <div class="form-control">{{subobj.supervisor}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label"> Title </label>
+              <div class="form-control">{{starter.title}}</div>
+            </div>
+
+            <div class="form-group required" *ngIf="starter.title === 'Other'">
+              <label class="control-label" for="otherEthnicityDetails">
+                If you prefer to use your own term, please specify here
+              </label>
+              <div class="form-control">{{starter.othertitledetails}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label">Surname</label>
+              <div class="form-control">{{starter.surname}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label">First Name</label>
+              <div class="form-control">{{starter.firstname}}</div>
+            </div>
+
+            <div class="form-group " *ngIf="starter.middlename">
+              <label class="control-label">Middle Name(s)</label>
+              <div class="form-control">{{starter.middlename}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label">Display Name</label>
+              <div class="form-control">{{starter.displayName}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label">Preferred Name</label>
+              <div class="form-control">{{starter.preferredname}}</div>
+            </div>
+            <small style="font-size: 85%;display: block;font-weight: 500;font-style: italic;">
+              The above names must be your legal names. It is a legal requirement by HMRC that we as your employer hold
+              the correct details as per your birth certificate,
+              Deed of name change or marriage certificate. As of the 1st April 2013 Employers will not be able to pay
+              staff without the required information on this form.
+            </small> <br>
+
+            <div class="form-group required">
+              <label class="control-label">Address</label>
+              <textarea class="form-control" style="min-height: 110px;" [(ngModel)]="starter.address">
+         </textarea>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label"> Post Code </label>
+              <div class="form-control">{{starter.zipcode}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label"> Contact number </label>
+              <div class="form-control">{{starter.contactNo}}</div>
+            </div>
+
+            <div class="form-group required">
+              <label class="control-label"> Official Email Address (Quest login ID </label>
+              <div class="form-control">{{starter.email}}</div>
+            </div>
+            <div class="form-group required">
+              <label class="control-label"> Personal email / Supervisor email </label>
+              <div class="form-control">{{starter.secondaryMail}}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="padding-top: 80px;">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">PERSONAL DETAILS</span></strong>
+        </div>
+        <div class="card-body" style="height:320mm;">
+
+          <div class="form-group required">
+            <label class="control-label"> Date of Birth </label>
+            <div class="form-control">{{starter.dob | date: 'dd/MM/yyyy'}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> National Insurance No</label>
+            <div class="form-control">{{starter.insuranceno}}</div>
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Driving licence No </label>
+            <div class="form-control">{{starter.drivinglicenceno}}</div>`
+          </div>
+
+          <div class="form-group required">
+            <label class="control-label"> Require company vehicle </label>
+            <div class="form-control">{{starter.companyvehicle}}</div>`
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

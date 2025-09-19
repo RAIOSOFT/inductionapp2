@@ -1,0 +1,258 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong> <span style="color: #971826">ENTITLEMENT FOR WORK IN UK</span></strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()">
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div> <br>
+            <div class="text-left">
+              <!-- <p><small>I D Procedures needed before taking on a New Employee. Select Yes if copy provided </small></p> -->
+              <p><small>Please bring your original documents on your first day at work and show your supervisor/Manager
+                  for verification.</small></p>
+            </div>
+
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+              <small style="color: #971826; font-size: 100%;"> Please provide one of the following documentation from
+                first section.</small>
+              <br />
+              <br />
+
+
+              <div class="form-group">
+                <label for="passportno"> Passport No. (if available) </label>
+                <input type="text" class="form-control" id="passportno" name="passportno"
+                  [(ngModel)]="starter.passportno" [required]="false"
+                  [ngClass]="{'form-error-border':passportno.dirty && passportno.invalid}" #passportno="ngModel"
+                  oninput="this.value = this.value.toUpperCase()" placeholder="Enter Passport No.">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="passportno.invalid && (passportno.touched || passportno.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="nationality"> Nationality </label>
+                <input type="text" class="form-control" id="nationality" name="nationality"
+                  [ngClass]="{'form-error-border':nationality.dirty && nationality.invalid}"
+                  [(ngModel)]="starter.nationality" [required]="formrequired" #nationality="ngModel"
+                  placeholder="Enter nationality">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="nationality.invalid && (nationality.touched || nationality.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1rem;"
+                *ngFor="let item of starter.idprocedure1; let k = index">
+                <div class="row">
+                  <div [ngClass]="item.option === 'Yes' ? 'col-sm-8' :'col-sm-12'">
+                    <label for="isBritishCitizen"> {{item.qtn}} </label>
+                    <select id="option{{k+1}}" name="option{{k+1}}" class="form-control"
+                      [ngClass]="{'selector-holder': !item.option}" [(ngModel)]="item.option" #option="ngModel">
+                      <option *ngIf="!item.option" [ngValue]="undefined" disabled selected>Select any option</option>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-4" *ngIf="item.option === 'Yes'">
+                    <label style="font-size: 11px;"> Upload documents(PDF,JPG,PNG) </label>
+                    <button class="btn btn-square btn-block btn-primary" type="button" (click)="onAddImage(item)">
+                      <i class="fa fa-cloud-upload"></i>
+                      Upload documents
+                    </button>
+                  </div>
+                </div>
+
+                <!-- <ng-container *ngIf="item.option === 'Yes'">
+                  <div style="text-align: right;
+                  font-weight: 400;margin-top: 0.5rem;
+                  font-style: italic;cursor: pointer;"
+                   (click)="onAddImage(item)">
+                   <i class="fa fa-cloud-upload"></i>
+                   <label for="">Upload documents(PDF,JPG,PNG)</label>
+                  </div>
+                </ng-container> -->
+
+                <ng-container *ngIf="item.docUrl.length !== 0">
+                  <div class="row">
+                    <div class="offse-1 ion-chip doc-div">
+                      <ul style="margin-bottom: 0;padding-left: 20px;">
+                        <li *ngFor="let img of item.docUrl; let n = index" style="margin-top: 0.6rem;"
+                          (click)="onPdfSelect(img)">
+                          <a class="link-text"> {{item.qtn}} {{ n+1 }} </a>
+                          <i (click)="onRemoveImg(k,n,'id1')" class="fa fa-times-circle rm-icn"></i>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </ng-container>
+                <!-- <div class="row" style="margin-top: 0.5rem;"
+                  *ngIf="item.docUrl.length !== 0">
+                  <div class="col-sm-4 col-lg-3"
+                    *ngFor="let img of item.docUrl">
+                    <div class="card text-black ui-bg-custom-white mb-0">
+                      <div class="card-body text-center"
+                        style="padding-top: 0.75rem !important;">
+                        <i class="fa fa-file-pdf-o fa-lg"
+                        style="color: red;font-size: 1.6rem !important;cursor: pointer;margin-right: 1rem;"
+                        (click)="onPdfSelect(img)"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                </div> -->
+
+              </div>
+
+              <!-- <div class="col-sm-12 form-validate-error" style=" font-size:15px"
+                *ngIf="(!checkAnyOneIds() && !checkAnyTwoIds()) && extraValid == false">
+               <span>
+                 Required 1 items from above list or 2 items from below list!
+               </span>
+             </div> -->
+
+              <small style="color: #971826; font-size: 100%;">OR Please provide two of the following documentation from
+                second section.</small> <br>
+
+              <div class="form-group" style="margin-top: 1rem;"
+                *ngFor="let item of starter.idprocedure2; let m = index">
+                <div class="row">
+                  <div [ngClass]="item.option === 'Yes' ? 'col-sm-8' :'col-sm-12'">
+                    <label for="isP45">{{item.qtn}} </label>
+                    <select id="option{{m+1}}" name="option{{m+1}}" class="form-control"
+                      [ngClass]="{'selector-holder': !item.option}" [(ngModel)]="item.option" #option="ngModel">
+                      <option *ngIf="!item.option" [ngValue]="undefined" disabled selected>Select any option</option>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-4" *ngIf="item.option === 'Yes'">
+                    <label style="font-size: 11px;"> Upload documents(PDF,JPG,PNG) </label>
+                    <button class="btn btn-square btn-block btn-primary" type="button" (click)="onAddImage(item)">
+                      <i class="fa fa-cloud-upload"></i>
+                      Upload documents
+                    </button>
+                  </div>
+                </div>
+
+                <!-- <ng-container *ngIf="item.option === 'Yes'">
+                  <div style="text-align: right;
+                  font-weight: 400;cursor: pointer;
+                  font-style: italic;" (click)="onAddImage(item)">
+                   <i class="fa fa-cloud-upload"></i>
+                   <label for="">Upload documents(PDF,JPG,PNG)</label>
+                  </div>
+                </ng-container> -->
+
+                <ng-container *ngIf="item.docUrl.length !== 0">
+                  <div class="row">
+                    <div class="offset-1 ion-chip doc-div">
+                      <ul style="margin-bottom: 0;padding-left: 20px;">
+                        <li *ngFor="let img of item.docUrl; let p = index" (click)="onPdfSelect(img)"
+                          style="margin-top: 0.6rem;">
+                          <a class="link-text"> {{item.qtn}} {{ p+1 }} </a>
+                          <i (click)="onRemoveImg(m,p,'id2')" class="fa fa-times-circle rm-icn"></i>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </ng-container>
+
+                <!-- <div class="row" style="margin-top: 0.5rem;"  *ngIf="item.docUrl.length !== 0">
+                  <div class="col-sm-4 col-lg-3"
+                    *ngFor="let img of item.docUrl">
+                    <div class="card text-black ui-bg-custom-white mb-0">
+                        <div class="card-body text-center"
+                          style="padding-top: 0.75rem !important;">
+                          <i class="fa fa-file-pdf-o fa-lg"
+                          style="color: red;font-size: 1.6rem !important;cursor: pointer;margin-right: 1rem;"
+                          (click)="onPdfSelect(img)"></i>
+                        </div>
+                      </div>
+                  </div>
+                </div> -->
+              </div>
+
+
+              <!-- <div class="col-sm-12 form-validate-error"
+                *ngIf="(!checkAnyTwoIds() && !checkAnyOneIds()) && extraValid == false">
+               <span>
+                 Required 2 items from above list or required 1 items from above list
+               </span>
+             </div> -->
+
+              <div class="col-6 col-sm-6 col-md-6 col-xl mb-3 text-right" style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border" type="submit">
+                  Save <span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div><!--/.col-->
+    </div><!--/.row-->
+  </div>
+</div>
+
+<!-- print  -->
+
+
+
+<div class="print">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong> <span style="color: #971826">ENTITLEMENT FOR WORK IN UK</span></strong>
+          <br>
+          <div class="text-left">
+            <!-- <p><small>I D Procedures needed before taking on a New Employee. Select Yes if copy provided </small></p> -->
+            <p><small>Please bring your original documents on your first day at work and show your supervisor/Manager
+                for verification.</small></p>
+          </div>
+        </div>
+        <div class="card-body" style="height:320mm;">
+          <div class="form-group required">
+            <label class="control-label">Passport No</label>
+            <div class="form-control">{{starter.passportno}}</div>
+          </div>
+
+          <div class="form-group required buttonIn">
+            <label class="control-label">Nationality</label>
+            <div class="form-control">{{starter.nationality}}</div>
+          </div>
+
+          <div class="form-group required buttonIn" *ngFor="let item of starter.idprocedure1; let k = index">
+            <label class="control-label">{{item.qtn}}</label>
+            <div class="form-control">{{item.option}}</div>
+          </div>
+
+          <div class="form-group required buttonIn" *ngFor="let item of starter.idprocedure2; let k = index">
+            <label class="control-label">{{item.qtn}}</label>
+            <div class="form-control">{{item.option}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

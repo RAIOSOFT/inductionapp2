@@ -1,0 +1,84 @@
+<div class="app-body">
+  <main class="main d-flex align-items-center" >
+    <div class="container" style="margin-top:7%;">
+      <div class="row">
+
+        <div class="col-md-4 mx-auto">
+          <div class="card-group" style="width: 380px;">
+            <div class="card p-4">
+              <div class="card-body" style="width:300px;">
+                 <div class="text-center" style="margin-top: -25px;"><img src="assets/img/brand/quest_logo.svg" class="rounded" alt="..." style="height:100px"></div>
+
+                <p class="text-muted text-center">Sign In to your account</p>
+
+                <form (ngSubmit)="tryLogin(form)" #form="ngForm" autocomplete="nope">
+
+                  <div class="input-group mb-4">
+                    <input name="email"
+                      [(ngModel)]="user.email"
+                      pattern=".+@.+\..+"
+                      class="form-control ui-login-round"
+                      placeholder="Email"
+                      #email="ngModel"
+                      required
+                      style="min-height:40px;">
+                  </div>
+                  <span class="form-text error error-font" *ngIf="email.invalid && email.touched && email.errors?.required" style="bottom: 19px;">
+                    Email is required!
+                  </span>
+                  <small class="form-text error error-font" *ngIf="email.invalid && email.touched && email.errors?.pattern" style="bottom: 19px;">
+                    Email should be the real one!
+                  </small>
+
+                  <div class="input-group mb-4">
+                    <input name="password"
+                      [(ngModel)]="user.password"
+                      type="password"
+                      class="form-control ui-login-round"
+                      placeholder="Password"
+                      #password="ngModel"
+                      [required]="true"
+                      minlength="5"
+                      maxlength="40"
+                      style="min-height:40px;">
+                  </div>
+                  <div class="error-font" *ngIf="password.errors && (password.dirty || password.touched)">
+                    <small class="form-text error error-font" [hidden]="!password.errors.required" >
+                      Password is required!
+                    </small>
+                    <small class="form-text error error-font" [hidden]="!password.errors.minlength" >
+                      Password must contain atleast 4 characters
+                    </small>
+                    <small class="form-text error error-font" [hidden]="!password.errors.maxlength">
+                      Password long 40
+                    </small>
+                  </div>
+
+
+                  <div class="row">
+                    <div class="col-12">
+                      <button class="btn btn-danger btn-lg btn-block"
+                        type="submit" [disabled]="utilityService._loading"
+                        style="background-color:#ea203a;">
+                        <span *ngIf="utilityService._loading == false">Login</span>
+                        <div *ngIf="utilityService._loading">
+                          <i class="fa fa-spinner fa-spin"></i> Loading
+                        </div>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

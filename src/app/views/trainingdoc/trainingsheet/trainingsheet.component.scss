@@ -1,0 +1,32 @@
+.tbl{
+    background-color: white;
+    color: black;
+}
+.cui-circle-x:hover{
+   color:red;
+   cursor: pointer;
+}
+
+.cui-cloud-upload:hover{
+  color:green;
+  cursor: pointer;
+}
+
+.tble-center {
+  text-align: center;
+  vertical-align: middle;
+}
+.noprint {
+  display: block;
+}
+.print {
+  display: none;
+}
+@media print {
+  .noprint {
+      display: none;
+  }
+  .print {
+      display: block;
+  }
+}

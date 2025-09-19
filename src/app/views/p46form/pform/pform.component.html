@@ -1,0 +1,1118 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <!-- <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">P46: EMPLOYEE WITH A FORM P45</strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+            <div style="font-size: 12px;
+            font-style: italic;color: #971826bd;
+            margin-top: 0.5rem;">*This form to be filled in for Direct Staff only</div>
+          </div>
+        <div>
+      </div>
+    </div>   
+    </div>   
+    </div> -->
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">P45 FORM OR P46 FORM</strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()" >
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+            <!-- <div style="font-size: 12px;
+            font-style: italic;color: #971826bd;
+            margin-top: 0.5rem;">*This form to be filled in for Direct Staff only</div> -->
+          </div>
+
+          <div class="card-body">
+
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+
+          <div class="form-group">
+            <div class="row">
+              <div [ngClass]="starter.formstatus === 'Yes' ? 'col-sm-8' :'col-sm-12'">
+                <label for="formstatus">
+                  If You have P45 Form Please Upload
+                </label>
+                <select id="formstatus"
+                  name="formstatus"
+                  [ngClass]="{'form-error-border':formstatus.dirty && formstatus.invalid,
+                  'selector-holder': !starter.formstatus}"
+                  class="form-control"
+                  [(ngModel)]="starter.formstatus"
+                  [required]="formrequired"
+                  (change)="changeformstatus(starter.formstatus)"
+                  #formstatus="ngModel"
+                 >
+                  <option *ngIf="!starter.formstatus" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                </select>
+                <div class="row" *ngIf="formstatus.invalid && (formstatus.touched || formstatus.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span >
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-4" *ngIf="starter.formstatus === 'Yes'">
+                <label style="font-size: 11px;"> Upload documents(PDF,JPG,PNG) </label>
+                <button class="btn btn-square btn-block btn-primary"
+                 type="button" (click)="onAddImage()">
+                  <i class="fa fa-cloud-upload"></i>
+                    Upload documents
+                </button>
+              </div>
+            </div>  
+            <ng-container *ngIf="starter.p46formDoc && starter.formstatus === 'Yes'">
+              <div class="row">
+                <div class="offse-1 ion-chip doc-div" style="margin-left: 15px">
+                  <ul style="margin-bottom: 0;padding-left: 20px;">
+                    <li
+                      style="margin-top: 0.6rem;" (click)="onPdfSelect(starter.p46formDoc)">
+                      <a class="link-text"> P45 Form Document</a>
+                      <!-- <i (click)="onRemoveImg(k,n,'id1')" class="fa fa-times-circle rm-icn"></i> -->
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+
+              <!-- <div class="form-group" style="margin-top: 1rem;">
+                <div class="row">
+                  <div [ngClass]="starter.formstatus === 'Yes' ? 'col-sm-8' :'col-sm-12'">
+                    <label for="isBritishCitizen"> EMPLOYEE WITHOUT A FORM P45 </label>
+                    <select id="option{{k+1}}"
+                      name="option{{k+1}}"
+                      class="form-control"
+                      [ngClass]="{'selector-holder': !starter.formstatus}"
+                      [(ngModel)]="starter.formstatus"
+                      #option="ngModel">
+                      <option *ngIf="!starter.formstatus" [ngValue]="undefined" disabled  selected>Select any option</option>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
+                    </select>
+                  </div>
+                  <div class="col-sm-4" *ngIf="starter.formstatus === 'Yes'">
+                    <label style="font-size: 11px;"> Upload documents(PDF,JPG,PNG) </label>
+                    <button class="btn btn-square btn-block btn-primary"
+                     type="button" (click)="onAddImage(item)">
+                      <i class="fa fa-cloud-upload"></i>
+                        Upload documents
+                    </button>
+                  </div>
+                </div>
+                <ng-container *ngIf="item.docUrl.length !== 0">
+                  <div class="row">
+                    <div class="offse-1 ion-chip doc-div">
+                      <ul style="margin-bottom: 0;padding-left: 20px;">
+                        <li *ngFor="let img of item.docUrl; let n = index"
+                          style="margin-top: 0.6rem;" (click)="onPdfSelect(img)">
+                          <a class="link-text"> {{item.qtn}} {{ n+1 }} </a>
+                          <i (click)="onRemoveImg(k,n,'id1')" class="fa fa-times-circle rm-icn"></i>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </ng-container>
+              </div> -->
+            <ng-container *ngIf="starter.formstatus === 'No'" >
+              <h5 class="text-center" style="font-weight: bold;color: #971826">{{this.formname}}</h5> <br>
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Instructions for employers</h5> <br>
+              <div style="font-size:14px;font-weight:600;">This Starter Checklist can be used to gather information about your new employee. You can use this information
+                to help fill in your first Full Payment Submission (FPS) for this employee. You need to keep the information
+                recorded on the Starter Checklist record for the current and previous 3 tax years. Do not send this form to
+                HM Revenue and Customs (HMRC).
+              </div> <br>
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Instructions for employees</h5> <br>
+              <div style="font-size:14px;font-weight:600;">As a new employee your employer needs the information on this form before your first payday to tell HMRC about you
+                and help them use the correct tax code. Fill in this form then give it to your employer. Do not send this form to HMRC.
+                It’s important that you choose the correct statement. If you do not choose the correct statement you may pay too much
+                or too little tax. For help filling in this form watch our short youtube video, go to <a href = "https://www.youtube.com/hmrcgovuk" target = "_self">www.youtube.com/hmrcgovuk</a></div> <br>
+
+
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Employee’s personal details</h5> <br>
+
+              <div class="form-group required">
+                <label class="control-label" for="lastname"> Last name</label>
+                <input type="text"
+                  class="form-control"
+                  id="lastname"
+                  name="lastname"
+                  class="form-control"
+                  [(ngModel)]="starter.lastname"
+                  [required]="formrequired"
+                  #lastname="ngModel"
+                  placeholder="Last name">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="lastname.invalid && (lastname.touched || lastname.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="firstname"> First Name </label>
+                <input type="text"
+                  class="form-control"
+                  id="firstname"
+                  name="First Name"
+                  class="form-control"
+                  [(ngModel)]="starter.firstname"
+                  [required]="formrequired"
+                  #firstname="ngModel"
+                  placeholder="firstname">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="firstname.invalid && (firstname.touched || firstname.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="sex"> Are you male or female?</label>
+                <select id="sex"
+                  name="sex"
+                  class="form-control"
+                  [(ngModel)]="starter.gender"
+                  [required]="formrequired"
+                  [ngClass]="{'form-error-border':sex.dirty && sex.invalid,
+                  'selector-holder': !starter.gender}"
+                  #sex="ngModel">
+                  <option *ngIf="!starter.gender" [ngValue]="undefined" disabled  selected>Role not defined</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <!-- <option value="Intersex">Intersex</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option> -->
+                </select>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="sex.invalid && (sex.touched || sex.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required" *ngIf="starter.gender === 'Other'" >
+                <label class="control-label" for="otherGenderDetails">
+                  If you prefer to use your own term, please specify here
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="otherGenderDetails"
+                  name="otherGenderDetails"
+                  [ngClass]="{'form-error-border': otherGenderDetails.dirty && otherGenderDetails.invalid}"
+                  class="form-control"
+                  [(ngModel)]="starter.otherGenderDetails"
+                  #otherGenderDetails="ngModel"
+                  placeholder="">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="otherGenderDetails.invalid && (otherGenderDetails.touched || otherGenderDetails.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="dob"> Date of Birth </label>
+                <input type="text"
+                  name="dob"
+                  class="form-control"
+                  #dob="bsDatepicker"
+                  [ngClass]="{'form-error-border': dob.dirty && dob.invalid}"
+                  (ngModelChange)="fromdtChange($event, 'dob')"
+                  placeholder="DD-MM-YYYY"
+                  bsDatepicker
+                  placement="top"
+                  [(ngModel)]="newdate.dob"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers:false }"
+                  [bsValue]="newdate.dob">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="dob.invalid && (dob.touched || dob.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="address"> Home Address </label>
+                <textarea type="text"
+                  class="form-control"
+                  style="min-height: 90px;"
+                  id="address"
+                  name="address"
+                  class="form-control"
+                  [(ngModel)]="starter.address"
+                  [required]="formrequired"
+                  #address="ngModel"
+                  placeholder="Home Address">
+                </textarea>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="address.invalid && (address.touched || address.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label" for="insuranceno"> National Insurance number </label>
+                <input type="text"
+                  class="form-control"
+                  id="insuranceno"
+                  name="insuranceno"
+                  class="form-control"
+                  oninput="this.value = this.value.toUpperCase()"
+                  [(ngModel)]="starter.insuranceno"
+                  [required]="formrequired"
+                  #insuranceno="ngModel"
+                  placeholder="Insurance No">
+                  <div class="row">
+                    <div class="col-sm-12 form-validate-error">
+                      <span *ngIf="insuranceno.invalid && (insuranceno.touched || insuranceno.dirty)">
+                        Required field!
+                      </span>
+                    </div>
+                  </div>
+              </div>
+
+              <div class="form-group required">
+                <label class="control-label" for="emplystartdate">Employment start date</label>
+                <input type="text"
+                  name="emplystartdate"
+                  class="form-control"
+                  #emplystartdate="bsDatepicker"
+                  [ngClass]="{'form-error-border': emplystartdate.dirty && emplystartdate.invalid}"
+                  (ngModelChange)="fromdtChange($event, 'emplydate')"
+                  placeholder="DD-MM-YYYY"
+                  bsDatepicker
+                  placement="top"
+                  [(ngModel)]="newdate.emplystartdate"
+                  [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY', containerClass: 'theme-red', showWeekNumbers:false }"
+                  [bsValue]="newdate.emplystartdate">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="emplystartdate.invalid && (emplystartdate.touched || emplystartdate.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              
+
+              <!-- <div class="form-group required">
+                <label class="control-label" for="title"> Title </label>
+                <select id="title"
+                  name="title"
+                  [ngClass]="{'form-error-border':title.dirty && title.invalid,
+                  'selector-holder': !starter.title}"
+                  class="form-control"
+                  [(ngModel)]="starter.title"
+                  [required]="formrequired"
+                  #title="ngModel">
+                  <option *ngIf="starter.title == undefined" [ngValue]="undefined" disabled  selected>Title not defined</option>
+                  <option value="Mr.">Mr.</option>
+                  <option value="Miss.">Miss.</option>
+                  <option value="Mrs.">Mrs.</option>
+                  <option value="Ms.">Ms.</option>
+                  <option value="null">Prefer not to say</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="title.invalid && (title.touched || title.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group required" *ngIf="starter.title === 'Other'" >
+                <label class="control-label" for="othertitledetails">
+                  If you prefer to use your own term, please specify here
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="othertitledetails"
+                  name="othertitledetails"
+                  [ngClass]="{'form-error-border': othertitledetails.dirty && othertitledetails.invalid}"
+                  class="form-control"
+                  [(ngModel)]="starter.othertitledetails"
+                  #othertitledetails="ngModel"
+                  placeholder="">
+                <div class="row">
+                  <div class="col-sm-12 form-validate-error">
+                    <span *ngIf="othertitledetails.invalid && (othertitledetails.touched || othertitledetails.dirty)">
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> -->
+
+              
+
+              <!-- <div class="form-group">
+                <label for="surname"> Surname</label>
+                <input type="text"
+                  class="form-control"
+                  id="surname"
+                  name="surname"
+                  class="form-control"
+                  [(ngModel)]="starter.surname"
+                  [required]="formrequired"
+                  #surname="ngModel"
+                  placeholder="Surname">
+              </div> -->
+
+              
+
+              <!-- <div class="form-group ">
+                <label  for="zipcode"> Post Code </label>
+                <input type="text"
+                  class="form-control"
+                  id="zipcode"
+                  name="zipcode"
+                  [(ngModel)]="starter.zipcode"
+                  [required]="formrequired"
+                  #zipcode="ngModel"
+                  placeholder="Enter Post Code">
+              </div> -->
+
+              
+
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Employee Statement</h5> <br>
+              <div style="font-size:14px;font-weight:600;">Choose the statement that applies to you, either A, B or C</div> <br>
+
+              <div class="form-group">
+                <label for="employeStatment1">
+                 <b>( A )</b> Do not choose this statement ifyou’re in receipt of a State, Works or Private Pension.<br>
+                 Choose this statement if the following applies<br>
+                 This is my first job since 6 April and since the 6 April I’ve not received payments from any of the following:<br>
+                 <li>Jobseeker’s Allowance</li>
+                 <li>Employment and Support Allowance</li>
+                 <li>Incapacity Benefit</li>
+                </label>
+                <select id="employeStatment1"
+                  name="employeStatment1"
+                  class="form-control"
+                  [ngClass]="{'selector-holder': !starter.employeStatment1}"
+                  [(ngModel)]="starter.employeStatment1"
+                  #employeStatment1="ngModel">
+                  <option *ngIf="!starter.employeStatment1" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                  <option value="N/A">N/A </option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="employeStatment2">
+                  <b>( B )</b>Do not choose this statement if you’re in receipt of a State, Works or Private Pension.<br>
+                  Choose this statement if the following applies<br>
+                  Since 6 April I have had another job but I do not have a P45. And/or since the 6 April I have received payments from any of the following:<br>
+                  <li>Jobseeker’s Allowance</li>
+                  <li>Employment and Support Allowance</li>
+                  <li>Incapacity Benefit</li>
+                </label>
+                <select id="employeStatment2"
+                  name="employeStatment2"
+                  class="form-control"
+                  [(ngModel)]="starter.employeStatment2"
+                  [ngClass]="{'selector-holder': !starter.employeStatment2}"
+                  #employeStatment2="ngModel">
+                  <option *ngIf="!starter.employeStatment2" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                  <option value="N/A">N/A </option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="employeStatment3">
+                  <b>( C)</b>
+                  Choose this statement if:<br>
+                  <li>you have another job and/or</li>
+                  <li>you’re in receipt of a State, Works or Private Pension</li>
+                 </label>
+                <select id="employeStatment3"
+                  name="employeStatment3"
+                  class="form-control" [ngClass]="{'selector-holder': !starter.employeStatment3}"
+                  [(ngModel)]="starter.employeStatment3"
+                  #employeStatment3="ngModel">
+                  <option *ngIf="!starter.employeStatment3" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                  <option value="N/A">N/A </option>
+                </select>
+              </div>
+
+              <div class="row" *ngIf="extraValidate == false">
+                <div class="col-sm-12 form-validate-error" style="margin-bottom: 1rem;">
+                  <span *ngIf="!starter.employeStatment1 && !starter.employeStatment2 && !starter.employeStatment3">
+                    Required to select only one of the above statements A,B or C!
+                  </span>
+                </div>
+              </div>
+
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Student Loan</h5> <br>
+
+              <div class="form-group">
+                <label for="studentLoanNotfullyPaid">
+                  Tell us if any of the following statements apply to you:
+                  <br>
+                  <li>you do not have any Student or Postgraduate Loans</li>
+                  <li>you’re still studying full-time on a course that your Student Loan relates to</li>
+                  <li>you completed or left your full-time course after the start of the current tax year, which started on 6 April</li>
+                  <li>ou’re already making regular direct debit repayments from your bank, as agreed with the Student Loans Company</li>
+                </label>
+                <select id="studentLoanNotfullyPaid"
+                  name="studentLoanNotfullyPaid"
+                  [ngClass]="{'form-error-border':studentLoanNotfullyPaid.dirty && studentLoanNotfullyPaid.invalid,
+                  'selector-holder': !starter.studentLoanNotfullyPaid}"
+                  class="form-control"
+                  [(ngModel)]="starter.studentLoanNotfullyPaid"
+                  [required]="formrequired"
+                  (change)="changeStudentLoan(starter.studentLoanNotfullyPaid)"
+                  #studentLoanNotfullyPaid="ngModel">
+                  <option *ngIf="!starter.studentLoanNotfullyPaid" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                  <option value="N/A">N/A </option>
+                </select>
+                <div class="row" *ngIf="studentLoanNotfullyPaid.invalid && (studentLoanNotfullyPaid.touched || studentLoanNotfullyPaid.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span >
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- <div class="form-group" *ngIf="starter.studentLoanNotfullyPaid === 'Yes'">
+                <label for="isAgreestudentLoanRepayAsperTerm">
+                  Are you repaying your Student Loan direct to the Student Loans Company by agreed monthly payments? </label>
+                <select id="isAgreestudentLoanRepayAsperTerm"
+                  name="isAgreestudentLoanRepayAsperTerm"
+                  [ngClass]="{'form-error-border':isAgreestudentLoanRepayAsperTerm.dirty && isAgreestudentLoanRepayAsperTerm.invalid,
+                  'selector-holder': !starter.isAgreestudentLoanRepayAsperTerm}"
+                  [required]="starter.studentLoanNotfullyPaid === 'Yes'"
+                  class="form-control"
+                  [(ngModel)]="starter.isAgreestudentLoanRepayAsperTerm"
+                  [required]="formrequired"
+                  #isAgreestudentLoanRepayAsperTerm="ngModel">
+                  <option *ngIf="starter.isAgreestudentLoanRepayAsperTerm == undefined" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                </select>
+                <div class="row" *ngIf="isAgreestudentLoanRepayAsperTerm.invalid && (isAgreestudentLoanRepayAsperTerm.touched || isAgreestudentLoanRepayAsperTerm.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required field!
+                    </span>
+                  </div>
+                </div>
+              </div> -->
+              <!-- <div class="row radio-row">
+                
+              </div> -->
+              <!-- <p style="font-weight: bold">Types of Student Loan</p>
+              <h6>You have Plan 1 if any of the following apply:</h6>
+              <div>
+               <li>you lived in Northern Ireland when you started your course</li>
+               <li>you lived in England or Wales and started your course before 1 September 2012</li>
+              </div>
+              <br>
+              <h6>You have a Plan 2 if:</h6>
+              <div>
+               <p>You lived in England or Wales and started your course on or after 1 September 2012.</p>
+              </div>
+              <br>
+              <h6>You have a Plan 4 if:</h6>
+              <div>
+               <p>You lived in Scotland and applied through the Students Award Agency Scotland (SAAS) when you started your course.</p>
+              </div>
+              <br>
+              <h6>You have a Postgraduate Loan if any of the following apply:</h6>
+              <div>
+               <li>you lived in England and started your Postgraduate Master’s course on or after 1 August 2016</li>
+               <li>you lived in Wales and started your Postgraduate Master’s course on or after 1 August 2017</li>
+               <li> you lived in England or Wales and started your Postgraduate Doctoral course on or after 1 August 2018</li>
+      
+              </div> -->
+              <div class="form-group required row"
+                *ngIf="starter.studentLoanNotfullyPaid === 'No'">
+                <label class="col-md-12 col-form-label">
+                  <h6>You have Plan 1 if any of the following apply:</h6>
+                  <br>
+                  <li>You lived in Northern Ireland when you started your course</li>
+                  <li>You lived in England or Wales and started your course before 1 September 2012</li>
+                </label>
+                <br>
+                <label class="col-md-12 col-form-label">
+                  <h6>You have a Plan 2 if:</h6>
+                  <br>
+                  <p>You lived in England or Wales and started your course on or after 1 September 2012.</p>
+                </label>
+                <br>
+                <label class="col-md-12 col-form-label">
+                  <h6>You have a Plan 4 if:</h6>
+                  <br>
+                  <p>You lived in Scotland and applied through the Students Award Agency Scotland (SAAS) when you started your course.</p>
+                </label>
+                <label class="col-md-12 col-form-label">
+                  <h6>You have a Postgraduate Loan if any of the following apply:</h6>
+                  <br>
+                  <li>You lived in England and started your Postgraduate Master’s course on or after 1 August 2016</li>
+                  <li>You lived in Wales and started your Postgraduate Master’s course on or after 1 August 2017</li>
+                  <li>You lived in England or Wales and started your Postgraduate Doctoral course on or after 1 August 2018</li>
+                </label>
+                <br>
+                 <label class="col-md-12 col-form-label control-label"
+                  for="starterSignUrl"> To avoid repaying more than you need to, tick the correct Student Loans that you have - use the guidance on the right to help you </label>
+                <div class="col-sm-12">
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio"
+                    id="loantype1"
+                    [(ngModel)]="starter.studentLoanType"
+                    value="Plan1"
+                    name="loantype1"
+                    #loantype1="ngModel"
+                    (click)="planSelector('Plan1')"
+                    class="custom-control-input">
+                    <label class="custom-control-label ui-text-label"
+                    for="loantype1"> Plan1 </label>
+                  </div>
+
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio"
+                    id="loantype2"
+                    [(ngModel)]="starter.studentLoanType"
+                     value="Plan2"
+                     name="loantype2"
+                     #loantype2="ngModel"
+                     (click)="planSelector('Plan2')"
+                    class="custom-control-input">
+                    <label class="custom-control-label ui-text-label"
+                    for="loantype2"> Plan2 </label>
+                  </div>
+
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio"
+                    id="loantype4"
+                    [(ngModel)]="starter.studentLoanType"
+                     value="Plan4"
+                     name="loantype4"
+                     #loantype4="ngModel"
+                     (click)="planSelector('Plan4')"
+                    class="custom-control-input">
+                    <label class="custom-control-label ui-text-label"
+                    for="loantype4"> Plan4 </label>
+                  </div>
+
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio"
+                    id="loantype5"
+                    [(ngModel)]="starter.studentLoanType"
+                     value="Plan5"
+                     name="loantype5"
+                     #loantype5="ngModel"
+                     (click)="planSelector('Plan5')"
+                    class="custom-control-input">
+                    <label class="custom-control-label ui-text-label"
+                    for="loantype5"> Postgraduate Loan (England and Wales only) </label>
+                  </div>
+
+                </div>
+    
+              </div>
+
+              <!-- <div class="form-group" *ngIf="starter.studentLoanNotfullyPaid === 'No'">
+                <label for="studyFinishBeforeApril6">
+                  Did you finish your studies before the last 6 April?</label>
+                <select id="studyFinishBeforeApril6"
+                  name="studyFinishBeforeApril6"
+                  class="form-control"
+                  [(ngModel)]="starter.studyFinishBeforeApril6"
+                  [required]="formrequired" [ngClass]="{'selector-holder': !starter.studyFinishBeforeApril6}"
+                  #studyFinishBeforeApril6="ngModel">
+                  <option *ngIf="!starter.studyFinishBeforeApril6" [ngValue]="undefined" disabled  selected>Select any option</option>
+                  <option value="Yes">Yes </option>
+                  <option value="No">No </option>
+                </select>
+              </div> <br> -->
+
+              <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Declaration</h5> <br>
+
+              <div class="form-group required row">
+                <label class="col-md-5 col-form-label control-label"
+                for="starterfilldate">Date</label>
+                <div class="col-md-7">
+                  <div class="form-control">{{ starter.p46formDt | date: 'dd/MM/yyyy' }}</div>
+                </div>
+              </div>
+
+              <div class="form-group required row">
+                <label class="col-md-5 col-form-label control-label"
+                for="starterfilldate">Full name</label>
+                <div class="col-md-7">
+                  <div class="form-control"  >{{ starter.displayName }}</div>
+                </div>
+              </div>
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label"
+                    for="pformConsent">Employee Consent</label>
+                  <div class="col-md-7">
+                    <div class="custom-control custom-checkbox">
+                      <input type="checkbox"
+                        class="custom-control-input"
+                        id="pformConsent"
+                        name="pformConsent"
+                        [required]="formrequired"
+                        #pformConsent="ngModel"
+                        [(ngModel)]="starter.pformConsent">
+                      <label class="custom-control-label text-b-check" for="pformConsent">
+                        I confirm that this information is correct .
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row" *ngIf="pformConsent.invalid && (pformConsent.touched || pformConsent.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required tick to consent option to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label"
+                    for="pformSignUrl">Employee Signature</label>
+                  <div class="col-md-7">
+                    <button class="btn btn-pill btn-small btn-outline-primary"
+                      *ngIf="!starter.pformSignUrl; else addSign"
+                      (click)="onSignPad()" type="button"> Add signature
+                      <i class="fa fa-plus fa-lg"></i>
+                    </button>
+
+                    <ng-template #addSign>
+                      <div class="sign-pad" *ngIf="starter.pformSignUrl != undefined">
+                        <img [src]="starter.pformSignUrl"
+                        alt="inducion sign" height="70px;" >
+                      </div>
+                    </ng-template>
+                  </div>
+                </div>
+
+                <div class="row" *ngIf="!starter.pformSignUrl && extraValidate == false">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required signature to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+              <div class="col-6 col-sm-4 col-md-6 col-xl mb-3 text-right"
+               style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border"
+                  type="submit">
+                    Save <span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+
+
+            </form>
+          </div>
+        </div>
+      </div><!--/.col-->
+    </div><!--/.row-->
+  </div>
+</div>
+
+<!-- print  -->
+
+
+
+<!-- print  -->
+
+
+<div class="print" >
+  <div class="row" >
+   <div class="col-md-12">
+   <div class="card" style="border-radius: 10px;">
+     <div class="card-header trans-bg text-center">
+       <strong> <span style="color: #971826">P45 FORM OR P46 FORM</span> </strong>
+     </div>      
+     <div class="card-body" style="height:320mm;">
+      <ng-container *ngIf="starter.formstatus === 'Yes'">
+
+      </ng-container>
+      <ng-container *ngIf="starter.formstatus === 'No'" >
+
+        <h5 class="text-center" style="font-weight: bold;color: #971826">{{this.formname}}</h5> <br>
+        <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Instructions for employers</h5> <br>
+        <div style="font-size:14px;font-weight:600;">This Starter Checklist can be used to gather information about your new employee. You can use this information
+          to help fill in your first Full Payment Submission (FPS) for this employee. You need to keep the information
+          recorded on the Starter Checklist record for the current and previous 3 tax years. Do not send this form to
+          HM Revenue and Customs (HMRC).
+        </div> <br>
+        <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Instructions for employees</h5> <br>
+        <div style="font-size:14px;font-weight:600;">As a new employee your employer needs the information on this form before your first payday to tell HMRC about you
+          and help them use the correct tax code. Fill in this form then give it to your employer. Do not send this form to HMRC.
+          It’s important that you choose the correct statement. If you do not choose the correct statement you may pay too much
+          or too little tax. For help filling in this form watch our short youtube video, go to <a href = "https://www.youtube.com/hmrcgovuk" target = "_self">www.youtube.com/hmrcgovuk</a></div> <br>
+
+
+        <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Employee’s personal details</h5> <br>
+
+        <div class="form-group required">
+          <label class="control-label" >Last name</label>
+          <div class="form-control"  >{{starter.lastname}}</div>
+        </div>
+        <div class="form-group required">
+          <label class="control-label" >First Name</label>
+          <div class="form-control"  >{{starter.firstname}}</div>
+        </div>
+        <div class="form-group required">
+          <label class="control-label" > Are you male or female?</label>
+          <div class="form-control"  >{{starter.gender}}</div>
+        </div> 
+        <div class="form-group required" *ngIf="starter.gender === 'Other'" >
+         <label class="control-label" for="otherEthnicityDetails">
+           If you prefer to use your own term, please specify here
+         </label>
+         <div class="form-control"  >{{starter.otherGenderDetails}}</div>
+       </div>
+       <div class="form-group required">
+        <label class="control-label" > Date of Birth </label>
+        <div class="form-control"  >{{starter.dob | date: 'dd/MM/yyyy'}}</div>
+       </div>
+       <div class="form-group required">
+        <label class="control-label" >Home Address</label>
+        <textarea
+             class="form-control"
+             style="min-height: 110px;"
+             [(ngModel)]="starter.address"
+           >
+           </textarea>
+       </div>
+
+         
+      <div class="form-group required">
+        <label class="control-label" > National Insurance No</label>
+        <div class="form-control"  >{{starter.insuranceno}}</div>
+      </div>
+      <div class="form-group required">
+        <label class="control-label" > Employment start date </label>
+        <div class="form-control"  >{{starter.emplystartdate | date: 'dd/MM/yyyy'}}</div>
+      </div>
+
+
+      
+
+      </ng-container>
+   </div>
+ </div>
+ </div>
+  
+</div>
+<ng-container *ngIf="starter.formstatus === 'No'" >
+<div class="row" style="padding-top: 80px;">
+ <div class="col-md-12">
+ <div class="card" style="border-radius: 10px;">
+   <div class="card-header trans-bg text-center">
+    <strong> <span style="color: #971826">P45 FORM OR P46 FORM</span> </strong>
+   </div>      
+   <div class="card-body" style="height:320mm;">
+    <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Employee Statement</h5> <br>
+    <div style="font-size:14px;font-weight:600;">Choose the statement that applies to you, either A, B or C</div> <br>
+       
+    <div class="form-group">
+      <label >
+        <b>( A )</b> Do not choose this statement ifyou’re in receipt of a State, Works or Private Pension.<br>
+        Choose this statement if the following applies<br>
+        This is my first job since 6 April and since the 6 April I’ve not received payments from any of the following:<br>
+        <li>Jobseeker’s Allowance</li>
+        <li>Employment and Support Allowance</li>
+        <li>Incapacity Benefit</li>
+      </label>
+      <div class="form-control"  >{{starter.employeStatment1}}</div>
+    </div>
+    <div class="form-group">
+      <label>
+        <b>( B )</b>Do not choose this statement if you’re in receipt of a State, Works or Private Pension.<br>
+        Choose this statement if the following applies<br>
+        Since 6 April I have had another job but I do not have a P45. And/or since the 6 April I have received payments from any of the following:<br>
+        <li>Jobseeker’s Allowance</li>
+        <li>Employment and Support Allowance</li>
+        <li>Incapacity Benefit</li>
+      </label>
+      <div class="form-control"  >{{starter.employeStatment2}}</div>
+    </div>
+
+    <div class="form-group">
+      <label >
+        <b>( C)</b>
+        Choose this statement if:<br>
+        <li>you have another job and/or</li>
+        <li>you’re in receipt of a State, Works or Private Pension</li>
+       </label>
+       <div class="form-control"  >{{starter.employeStatment3}}</div>
+    </div>
+    
+    <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Student Loan</h5> <br>
+    <div class="form-group">
+      <label for="studentLoanNotfullyPaid">
+        Tell us if any of the following statements apply to you:
+        <br>
+        <li>you do not have any Student or Postgraduate Loans</li>
+        <li>you’re still studying full-time on a course that your Student Loan relates to</li>
+        <li>you completed or left your full-time course after the start of the current tax year, which started on 6 April</li>
+        <li>ou’re already making regular direct debit repayments from your bank, as agreed with the Student Loans Company</li>
+      </label>
+      <div class="form-control"  >{{starter.studentLoanNotfullyPaid}}</div>
+ 
+    </div>
+
+    <ng-container *ngIf="starter.studentLoanNotfullyPaid === 'Yes'">
+      <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Declaration</h5> <br>
+  
+      <div class="form-group required row">
+        <label class="col-md-5 col-form-label control-label"
+        for="pformfilldate">Date</label>
+        <div class="col-md-7">
+          <div class="form-control"
+            style="background-color: #e4e7ea;">{{starter.p46formDt | date: 'dd/MM/yyyy'  }}</div>
+        </div>
+      </div>
+  
+      <div class="form-group required row">
+        <label class="col-md-5 col-form-label control-label"
+        for="starterfilldate">Full name</label>
+        <div class="col-md-7">
+          <div class="form-control"  >{{ starter.displayName }}</div>
+        </div>
+      </div>
+  
+  
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-5 col-form-label control-label"
+           >Employee Consent</label>
+          <div class="col-md-7">
+            <div class="custom-control custom-checkbox">
+              <input type="checkbox"
+                class="custom-control-input"
+                [(ngModel)]="starter.pformConsent">
+              <label class="custom-control-label text-b-check" for="pformConsent">
+                I confirm that this information is correct .
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+  
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-5 col-form-label control-label"
+            for="pformSignUrl">Employee Signature</label>
+          <div class="col-md-7">
+            <div class="sign-pad" >
+              <img [src]="starter.pformSignUrl"
+              alt="inducion sign" height="70px;" >
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  
+   </div>  
+ </div>
+ </div>
+</div>
+</ng-container> 
+
+<ng-container *ngIf="starter.formstatus === 'No'" >
+  <div class="row" style="padding-top: 80px;margin-top: 50px;" >
+   <div class="col-md-12">
+   <div class="card" style="border-radius: 10px;">
+     <div class="card-header trans-bg text-center">
+      <strong> <span style="color: #971826">P45 FORM OR P46 FORM</span> </strong>
+     </div>      
+     <div class="card-body" style="height:320mm;">
+      <div class="form-group required row"
+              *ngIf="starter.studentLoanNotfullyPaid === 'No'">
+              <label class="col-md-12 col-form-label">
+                <h6>You have Plan 1 if any of the following apply:</h6>
+                <br>
+                <li>You lived in Northern Ireland when you started your course</li>
+                <li>You lived in England or Wales and started your course before 1 September 2012</li>
+              </label>
+              <br>
+              <label class="col-md-12 col-form-label">
+                <h6>You have a Plan 2 if:</h6>
+                <br>
+                <p>You lived in England or Wales and started your course on or after 1 September 2012.</p>
+              </label>
+              <br>
+              <label class="col-md-12 col-form-label">
+                <h6>You have a Plan 4 if:</h6>
+                <br>
+                <p>You lived in Scotland and applied through the Students Award Agency Scotland (SAAS) when you started your course.</p>
+              </label>
+              <label class="col-md-12 col-form-label">
+                <h6>You have a Postgraduate Loan if any of the following apply:</h6>
+                <br>
+                <li>You lived in England and started your Postgraduate Master’s course on or after 1 August 2016</li>
+                <li>You lived in Wales and started your Postgraduate Master’s course on or after 1 August 2017</li>
+                <li>You lived in England or Wales and started your Postgraduate Doctoral course on or after 1 August 2018</li>
+              </label>
+              <br>
+               <label class="col-md-12 col-form-label control-label"
+                for="starterSignUrl"> To avoid repaying more than you need to, tick the correct Student Loans that you have - use the guidance on the right to help you </label>
+              <div class="col-sm-12">
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio"
+                  id="loantype1"
+                  [(ngModel)]="starter.studentLoanType"
+                  value="Plan1"
+                  name="loantype1"
+                  #loantype1="ngModel"
+                  class="custom-control-input">
+                  <label class="custom-control-label ui-text-label"
+                  for="loantype1"> Plan1 </label>
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio"
+                  id="loantype2"
+                  [(ngModel)]="starter.studentLoanType"
+                   value="Plan2"
+                   name="loantype2"
+                   #loantype2="ngModel"
+                  class="custom-control-input">
+                  <label class="custom-control-label ui-text-label"
+                  for="loantype2"> Plan2 </label>
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio"
+                  id="loantype4"
+                  [(ngModel)]="starter.studentLoanType"
+                   value="Plan4"
+                   name="loantype4"
+                   #loantype4="ngModel"
+                  class="custom-control-input">
+                  <label class="custom-control-label ui-text-label"
+                  for="loantype4"> Plan4 </label>
+                </div>
+
+                <div class="custom-control custom-radio custom-control-inline">
+                  <input type="radio"
+                  id="loantype5"
+                  [(ngModel)]="starter.studentLoanType"
+                   value="Plan5"
+                   name="loantype5"
+                   #loantype5="ngModel"
+                  class="custom-control-input">
+                  <label class="custom-control-label ui-text-label"
+                  for="loantype5"> Postgraduate Loan (England and Wales only) </label>
+                </div>
+
+              </div>
+  
+    </div>
+      <h5 class="text-center" style="font-weight: bold;text-decoration-line: underline;">Declaration</h5> <br>
+  
+      <div class="form-group required row">
+        <label class="col-md-5 col-form-label control-label"
+        for="pformfilldate">Date</label>
+        <div class="col-md-7">
+          <div class="form-control"
+            style="background-color: #e4e7ea;">{{starter.p46formDt | date: 'dd/MM/yyyy' }}</div>
+        </div>
+      </div>
+  
+      <div class="form-group required row">
+        <label class="col-md-5 col-form-label control-label"
+        for="starterfilldate">Full name</label>
+        <div class="col-md-7">
+          <div class="form-control"  >{{ starter.displayName }}</div>
+        </div>
+      </div>
+  
+  
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-5 col-form-label control-label"
+           >Employee Consent</label>
+          <div class="col-md-7">
+            <div class="custom-control custom-checkbox">
+              <input type="checkbox"
+                class="custom-control-input"
+                [(ngModel)]="starter.pformConsent">
+              <label class="custom-control-label text-b-check" for="pformConsent">
+                I confirm that this information is correct .
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+  
+      <div class="form-group required">
+        <div class="row">
+          <label class="col-md-5 col-form-label control-label"
+            for="pformSignUrl">Employee Signature</label>
+          <div class="col-md-7">
+            <div class="sign-pad" >
+              <img [src]="starter.pformSignUrl"
+              alt="inducion sign" height="70px;" >
+            </div>
+          </div>
+        </div>
+      </div>
+     </div>  
+   </div>
+   </div>
+  </div>
+  </ng-container> 
+</div>

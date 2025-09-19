@@ -1,0 +1,225 @@
+<div class="container noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">Contract File </strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn" (click)="printPage()">
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;">Print</span>
+              </a>
+            </div>
+            <!-- <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+                <a class="btn" >
+                  <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                  <span style="font-size: 16px;padding-left: 5px;">Print</span>
+                </a>
+              </div> -->
+            <!-- <div style="font-size: 12px;
+              font-style: italic;color: #971826bd;
+              margin-top: 0.5rem;">*This form to be filled in for Direct Staff only</div> -->
+          </div>
+
+          <div class="card-body">
+            <ng-container *ngIf="starter.pdfurls && starter.pdfurls.length>0">
+
+
+              <div class="row" *ngFor="let item of starter.pdfurls; let i = index">
+                <div class="offse-1 ion-chip doc-div" style="margin-left: 15px;width: 500px">
+                  <ul style="margin-bottom: 0;padding-left: 20px;">
+                    <ng-container *ngIf="item.imguri;else oldfilewithurionly">
+                      <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item.imguri)">
+                        <a class="link-text"> {{item.filename}}</a>
+                      </li>
+                    </ng-container>
+                    <ng-template #oldfilewithurionly>
+                      <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item)">
+                        <a class="link-text"> {{getFileName(item)}}</a>
+                      </li>
+                    </ng-template>
+
+
+                    <!-- <li
+                   style="margin-top: 0.6rem;"(click)="onPdfSelect(item)">
+                  <a class="link-text"> {{getFileName(item)}}</a>
+                    </li> -->
+                  </ul>
+                </div>
+              </div>
+            </ng-container>
+            <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+              <div class="custom-control custom-checkbox">
+                <input type="checkbox" class="custom-control-input" id="contractviewConform" name="contractviewConform"
+                  [required]="formrequired" #contractviewConform="ngModel" [(ngModel)]="starter.contractviewConform">
+                <label class="custom-control-label text-b-check" for="contractviewConform">
+                  I have read and accept the terms and conditions of my contract of employment.
+                </label>
+
+                <div class="row"
+                  *ngIf="contractviewConform.invalid && (contractviewConform.touched || contractviewConform.dirty)">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required to tick to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div> <br>
+
+              <div class="form-group required">
+                <div class="row">
+                  <label class="col-md-5 col-form-label control-label" for="videoSignUrl">
+                    Employee Signature
+                  </label>
+                  <div class="col-md-7">
+                    <button class="btn btn-pill btn-small btn-outline-primary"
+                      *ngIf="!starter.contractSignUrl; else addSign" (click)="onSignPad()" type="button"> Add signature
+                      <i class="fa fa-plus fa-lg"></i>
+                    </button>
+
+                    <ng-template #addSign>
+                      <div class="sign-pad" *ngIf="starter.contractSignUrl != undefined">
+                        <img [src]="starter.contractSignUrl" alt="inducion sign" height="70px;">
+                      </div>
+
+                    </ng-template>
+                  </div>
+                </div>
+
+
+                <div class="row" *ngIf="!starter.contractSignUrl && extraValidate == false">
+                  <div class="col-sm-12 form-validate-error">
+                    <span>
+                      Required signature to proceed!
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <ng-container *ngIf="starter.contractSignUrl">
+                <div class="form-group required row">
+                  <label class="col-md-5 col-form-label control-label" for="starterfilldate">Date</label>
+                  <div class="col-md-7">
+                    <div class="form-control">{{ starter.contractSignUrldate | date: 'dd/MM/yyyy' }}</div>
+                  </div>
+                </div>
+              </ng-container>
+              <div class="col-6 col-sm-4 col-md-6 col-xl mb-3 text-right" style="padding-top: 1rem;">
+                <button class="btn btn-danger ui-gl-btn danger-border" type="submit">
+                  Save<span>
+                    <i *ngIf="utilityService._loading" class="fa fa-check fa-lg"></i>
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="print">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card" style="border-radius: 10px;">
+        <div class="card-header trans-bg text-center">
+          <strong style="color: #971826">Contract File </strong>
+          <!-- <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+            <a class="btn" >
+              <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+              <span style="font-size: 16px;padding-left: 5px;">Print</span>
+            </a>
+          </div> -->
+          <!-- <div style="font-size: 12px;
+          font-style: italic;color: #971826bd;
+          margin-top: 0.5rem;">*This form to be filled in for Direct Staff only</div> -->
+        </div>
+
+        <div class="card-body">
+          <ng-container *ngIf="starter.pdfurls && starter.pdfurls.length>0">
+
+
+            <div class="row" *ngFor="let item of starter.pdfurls; let i = index">
+              <div class="offse-1 ion-chip doc-div" style="margin-left: 15px;width: 500px">
+                <ul style="margin-bottom: 0;padding-left: 20px;">
+                  <ng-container *ngIf="item.imguri;else oldfilewithurionly">
+                    <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item.imguri)">
+                      <a class="link-text"> {{item.filename}}</a>
+                    </li>
+                  </ng-container>
+                  <ng-template #oldfilewithurionly>
+                    <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item)">
+                      <a class="link-text"> {{getFileName(item)}}</a>
+                    </li>
+                  </ng-template>
+                </ul>
+              </div>
+            </div>
+          </ng-container>
+
+
+
+
+          <!-- <div class="row" *ngFor="let item of starter.pdfurls let i = index">
+                      <div class="offse-1 ion-chip doc-div" style="margin-left: 15px;width: 500px">
+                        <ul style="margin-bottom: 0;padding-left: 20px;">
+                          <li style="margin-top: 0.6rem;" (click)="onPdfSelect(item)">
+                            <a class="link-text"> {{getFileName(item)}}</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div> -->
+
+          <form (ngSubmit)="onSave(form)" #form="ngForm" autocomplete="off">
+            <div class="custom-control custom-checkbox">
+              <input type="checkbox" class="custom-control-input" id="contractviewConform" name="contractviewConform"
+                [required]="formrequired" #contractviewConform="ngModel" [(ngModel)]="starter.contractviewConform">
+              <label class="custom-control-label text-b-check" for="contractviewConform">
+                I have read and accept the terms and conditions as stated above
+              </label>
+
+              <div class="row"
+                *ngIf="contractviewConform.invalid && (contractviewConform.touched || contractviewConform.dirty)">
+                <div class="col-sm-12 form-validate-error">
+                  <span>
+                    Required to tick to proceed!
+                  </span>
+                </div>
+              </div>
+            </div> <br>
+
+            <div class="form-group required">
+              <div class="row">
+                <label class="col-md-5 col-form-label control-label" for="pformSignUrl">Employee Signature</label>
+                <div class="col-md-7">
+                  <div class="sign-pad">
+                    <img [src]="starter?.contractSignUrl" alt="inducion sign" height="70px;">
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="row" *ngIf="!starter.contractSignUrl && extraValidate == false">
+                <div class="col-sm-12 form-validate-error">
+                  <span>
+                    Required signature to proceed!
+                  </span>
+                </div>
+              </div>
+            </div>
+            <ng-container *ngIf="starter.contractSignUrl">
+              <div class="form-group required row">
+                <label class="col-md-5 col-form-label control-label" for="starterfilldate">Date</label>
+                <div class="col-md-7">
+                  <div class="form-control">{{ starter.contractSignUrldate | date: 'dd/MM/yyyy' }}</div>
+                </div>
+              </div>
+            </ng-container>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

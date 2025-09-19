@@ -1,0 +1,87 @@
+<div class="container" class="noprint">
+  <div class="animated fadeIn">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card" style="border-radius: 10px;">
+          <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">Induction Certificate </strong>
+            <div class="btn-group" role="group" aria-label="Button group with nested dropdown">
+              <a class="btn">
+                <i class="icon-printer icons" style="font-size: 1.2rem;"></i>
+                <span style="font-size: 16px;padding-left: 5px;" (click)="print()">Print</span>
+              </a>
+            </div>
+            <!-- <div style="font-size: 12px;
+              font-style: italic;color: #971826bd;
+              margin-top: 0.5rem;">*This form to be filled in for Direct Staff only</div> -->
+          </div>
+
+          <div class="card-body certificate">
+            <div class="row" style=" position: relative;top: 350px;left: 30px;">
+              <div class="col-sm-5">
+                <h6 style="color: black;padding-left: 271px;">{{ starter.inductioncompletetime | date: 'dd/MM/yyyy'}}
+                </h6>
+              </div>
+              <div class="col-sm-7">
+                <h6 style="color: black;padding-left: 4.5rem;font-style: italic;">{{ starter.displayName}}</h6>
+              </div>
+
+            </div>
+            <div class="row" style="padding-top: 205px;">
+              <div class="col-sm-12" style="text-align: center;">
+                <!-- <p style="color: rgb(145, 77, 77);font-style: italic;
+                      font-family: Georgia ;font-size: 50px;" *ngIf="!starter.surname">{{starter.displayName}}</p> -->
+                <p style="color: rgb(145, 77, 77);font-style: italic;
+                      font-family: Georgia ;font-size: 50px;" *ngIf="starter.firstname">{{ starter.firstname }} {{
+                  starter?.surname }}</p>
+
+                <p style="color: rgb(145, 77, 77);font-style: italic;
+                      font-family: Georgia ;font-size: 50px;" *ngIf="!starter.firstname">{{ starter.displayName }} {{
+                  starter?.surname }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- print  -->
+
+
+<div class="print">
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <!-- <div class="card-header trans-bg text-center">
+            <strong style="color: #971826">Induction Certificate </strong>
+        </div>  -->
+
+        <div class="card-body certificate">
+          <div class="row" style=" position: relative;top: 350px;left: 30px;">
+            <div class="col-sm-6">
+              <h4 style="color: black;padding-left: 240px;">{{ starter.inductioncompletetime | date: 'dd/MM/yyyy'}}</h4>
+            </div>
+            <div class="col-sm-6">
+              <h6 style="color: black;padding-left: 0px;font-style: italic;">{{ starter.displayName}}</h6>
+            </div>
+
+          </div>
+          <div class="row" style="padding-top: 205px;">
+            <div class="col-sm-12" style="text-align: center;">
+              <p style="color: rgb(145, 77, 77);font-style: italic;
+                     font-family: Georgia ;font-size: 50px;" *ngIf="starter.firstname">{{ starter.firstname }} {{
+                starter?.surname }}</p>
+
+              <p style="color: rgb(145, 77, 77);font-style: italic;
+                     font-family: Georgia ;font-size: 50px;" *ngIf="!starter.firstname">{{ starter.displayName }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
